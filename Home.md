@@ -1,6 +1,8 @@
 # Welcome to the Kristal wiki!
 
-Kristal is a powerful [Deltarune](https://deltarune.com/) fangame and battle engine. **It is strongly recommended to have Lua coding experience before making mods with Kristal.** (to-do: make this sound cooler) (to-do: also link the discord)
+Kristal is a powerful [Deltarune](https://deltarune.com/) fangame and battle engine. **_It is strongly recommended to have Lua coding experience before making mods with Kristal._** (to-do: make this sound cooler) (to-do: also link the discord)
+
+Mods can be placed either inside the Kristal directory itself (in `kristal/mods`) or at `AppData/roaming/LOVE/kristal`.
 
 # Index
 
