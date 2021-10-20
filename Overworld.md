@@ -50,7 +50,7 @@ OR
 `x` and `y`: the pixel coordinates from the topleft of the screen, indicating where you spawn in the room from this transition.
 
 ## Step 6: Exporting
-Once your room is finished, you can export it for usage in Kristal. Go to File -> Export As, and export the file as a .lua file to `YourMod/maps`.
+Once your room is finished, you can export it for usage in Kristal. Go to File -> Export As, and export the file as a .lua file to `YourMod/maps`. After you've done this once, you can then press CTRL+E (or File -> Export) to export the map without having to specify the location.
 
 # Using rooms in your mod
 
