@@ -1,3 +1,6 @@
+## [**Home**](Home)
+[Index](Home#index)
+
 ## [**Basic Setup**](Basic-Setup)
 [File structure](Basic-setup#file-structure)  
 [mod.json](Basic-Setup#modjson)
