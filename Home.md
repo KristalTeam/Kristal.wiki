@@ -5,8 +5,8 @@ Kristal is a powerful [Deltarune](https://deltarune.com/) fangame and battle eng
 # Index
 
 (to-do: make links for each of these)
-* Basic Setup: Describes how Kristal mods are structured.
-* Overworld: Process for making overworld rooms and using them.
+* [Basic Setup](https://github.com/SylviBlossom/kristal/wiki/Basic-Setup): Describes how Kristal mods are structured.
+* [Overworld](https://github.com/SylviBlossom/kristal/wiki/Overworld): Process for making overworld rooms and using them.
 * Cutscenes: Writing cutscene code, and listing formatting options for text.
 * Objects: How to create and use objects.
 * Characters: NPC and party member setup.
