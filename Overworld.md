@@ -2,7 +2,7 @@
 
 Kristal uses the tool [Tiled](https://www.mapeditor.org/) for making rooms for the overworld. They have [in-depth docs](https://doc.mapeditor.org/en/stable/) describing how to use them. For making a new room for usage in Kristal:
 
-### Step 1: New Map and New Tileset
+## Step 1: New Map and New Tileset
 In Tiled, go to File -> New -> New Map (Ctrl+N), and create a new map with the room width and height that you want (though this can be easily adjusted later, through Map -> Resize Map). The minimum recommended room size is 16x12, which fills exactly 1 screen. Make sure to change Tile Size to be 40px by 40px, as this is the standard tile size for Deltarune.
 
 _to-do: insert image for map settings_
@@ -13,24 +13,24 @@ _to-do: insert image for tileset settings_
 
 You can have multiple tilesets for one map by repeating the above process for making a new tileset.
 
-### Step 2: Room Layout
+## Step 2: Room Layout
 Using the tileset(s) made before, construct the room however you like. The Stamp Brush tool (B) is the recommended tool to use for painting tiles.
 
-### Step 3: Collision
+## Step 3: Collision
 Go to the Layers tab (if it's not visible, enable it in View -> Views and Toolbars -> Layers), and click the New Layer button. Select Object Layer, and name this layer `collision` (case-sensitive). This is the layer you will define where walls are.
 
 _to-do: insert image for collision layer_
 
 On this layer, select the Insert Rectangle tool (R), and place rectangles where the player should collide with walls. Hold Ctrl to snap the tool to the grid to assist doing this, or Ctrl+Shift to snap to 1/4th grid. Additionally, if you want to use slopes, you can use the Insert Polygon tool (P).
 
-### Step 4: Markers
+## Step 4: Markers
 Create another Object Layer, and name this one `markers`. This layer will be used to indicate entrances to rooms, as well as the start position if you spawn in the room, or load the room from a save.
 
 For each position you want to indicate, select either the Insert Rectangle tool (R) or the Insert Point tool (I). If the position is a rectangle, the position will be the center of the rectangle; otherwise, it'll be placed at the point.
 
 The spawn point object used to indicate the starting position of the room when loaded via entering the mod or from loading a save must be called `spawn`. To give an object a name, select the object (it is automatically selected when you first place it), go to the Properties tab (if it's not visible, enable it in View -> Views and Toolbars -> Properties), and change `Name` to be what you want. All markers other than this initial spawn point (eg. points indicating where you enter a room when transitioning into it) can be named whatever you like; the name will be referenced later in a transition object (to-do: link to transitions section).
 
-### Step 5: Objects
+## Step 5: Objects
 Create a new Object Layer called `objects`. This layer is where all NPCs, items, interactable objects, events, and transitions go; basically everything that the player has a special interaction with (excluding enemies (to-do: link to enemies section)). Its placement follows similar rules to markers, where either rectangles or points are valid; however, some objects, such as transitions, need to be rectangles.
 
 When a room loads objects, it will attempt 3 different methods, in order (moving on to the next method if one fails):
@@ -40,7 +40,7 @@ When a room loads objects, it will attempt 3 different methods, in order (moving
 
 Objects can have custom data attached to them, via editing its Custom Properties. To add a custom property to an object, right click in the Custom Properties section of the Properties tab, and click Add Property. Some objects, such as transitions, need data passed into them to function.
 
-### Step 5a: Transitions
+## Step 5a: Transitions
 To make a transition to another room, make an object in the `objects` layer (make sure you make it using the Insert Rectangle tool (R)), and name it `transition`. In its Custom Properties, add the following properties:
 
 `map`: the name of the map file to load.
@@ -49,7 +49,7 @@ To make a transition to another room, make an object in the `objects` layer (mak
 OR
 `x` and `y`: the pixel coordinates from the topleft of the screen, indicating where you spawn in the room from this transition.
 
-### Step 6: Exporting
+## Step 6: Exporting
 Once your room is finished, you can export it for usage in Kristal. Go to File -> Export As, and export the file as a .lua file to `YourMod/maps`.
 
 # Using rooms in your mod
