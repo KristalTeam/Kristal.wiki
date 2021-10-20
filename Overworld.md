@@ -7,11 +7,11 @@ In Tiled, go to File -> New -> New Map (Ctrl+N), and create a new map with the r
 
 ![](https://raw.githubusercontent.com/SylviBlossom/kristal/main/docs/overworld/tiled_map_settings.png)
 
-Once this is done, you'll need to also create a new tileset, through File -> New -> New Tileset. Make sure Tile Width and Tile Height are both 40, and enable `Embed in map`. If you're using a tileset directly from Deltarune, you'll also need to change the Margin and Spacing to match the following image. Custom tileset images should go in `YourMod/assets/sprites`.
+Once this is done, you'll need to either create a new tileset or use an existing one. You can create a new tileset through File -> New -> New Tileset. Make Tile Width and Tile Height 40, and make sure `Embed in map` is disabled. If you're using a tileset directly from Deltarune, you'll also need to change the Margin and Spacing to match the following image. Custom tileset images should go in `YourMod/assets/sprites`.
 
 ![](https://raw.githubusercontent.com/SylviBlossom/kristal/main/docs/overworld/tiled_tileset_settings.png)
 
-You can have multiple tilesets for one map by repeating the above process for making a new tileset.
+After clicking Save As, it will prompt you to save your tileset. It doesn't matter where you save it to. When making future rooms, instead of making a new tileset, you can use tilesets you've already made by going to Map -> Add External Tileset. You can have multiple tilesets for one room by repeating the above process for making or adding a tileset. 
 
 ## Step 2: Room Layout
 Using the tileset(s) made before, construct the room however you like. The Stamp Brush tool (B) is the recommended tool to use for painting tiles.
@@ -50,7 +50,11 @@ OR
 `x` and `y`: the pixel coordinates from the topleft of the screen, indicating where you spawn in the room from this transition.
 
 ## Step 6: Exporting
-Once your room is finished, you can export it for usage in Kristal. Go to File -> Export As, and export the file as a .lua file to `YourMod/maps`. After you've done this once, you can then press CTRL+E (or File -> Export) to export the map without having to specify the location.
+Before exporting, make sure you have the Embed Tilesets export option enabled (Edit -> Preferences -> General -> Export Options -> Embed Tilesets to check).
+
+![](https://raw.githubusercontent.com/SylviBlossom/kristal/main/docs/overworld/tiled_export_settings.png)
+
+Once your room is finished, you can export it for usage in Kristal. Go to File -> Export As, and export the file as a .lua file to `YourMod/maps`. After you've done this once, you can then do File -> Export (Ctrl+E) to export the map without having to specify the location.
 
 # Using rooms in your mod
 
