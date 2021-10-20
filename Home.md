@@ -4,7 +4,7 @@ Kristal is a powerful [Deltarune](https://deltarune.com/) fangame and battle eng
 
 **_It is strongly recommended to have Lua coding experience before making mods with Kristal._**
 
-Mods can be placed either inside the Kristal directory itself (in `kristal/mods`) or at `AppData/roaming/LOVE/kristal`.
+Mods can be placed either inside the Kristal directory itself (in `kristal/mods`) or at `AppData/roaming/LOVE/kristal/mods`.
 
 # Index
 
