@@ -17,4 +17,4 @@ When making dialog in Kristal, you're able to input commands directly within the
 
 `stopinstant`: Stops the textbox from advancing immediately if `instant` was called earlier. Takes no arguments.
 
-`wait`: Pauses the text progressing. The argument is the number of seconds to wait.
+`wait`: Pauses the text progressing. The argument is the number of characters to wait; in other words, it pauses for as long as it would take to type x characters at the current speed.
