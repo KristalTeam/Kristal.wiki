@@ -5,18 +5,24 @@
 [File structure](Basic-setup#file-structure)  
 [mod.json](Basic-Setup#modjson)
 
+## [**Objects**](Objects)
+
 ## [**Overworld**](Overworld)
 [Making rooms](Overworld#making-rooms)  
 [Using rooms in your mod](Overworld#using-rooms-in-your-mod)
 
 ## [**Cutscenes**](Cutscenes)
 
-## [**Objects**](Objects)
+## [**Actors**](Actors)
 
-## [**Characters**](Characters)
+## [**Party Members**](Party-Members)
 
 ## [**Encounters**](Encounters)
 
 ## [**Enemies**](Enemies)
 
 ## [**Waves**](Waves)
+
+## [**Items**](Items)
+
+## [**Spells**](Spells)
