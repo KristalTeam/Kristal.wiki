@@ -15,12 +15,12 @@ Mods can be placed either inside the Kristal directory itself (in `kristal/mods`
 ### Overworld
 * [Overworld](https://github.com/SylviBlossom/kristal/wiki/Overworld): Process for making overworld rooms and using them.
 * [Cutscenes](https://github.com/SylviBlossom/kristal/wiki/Cutscenes): Writing cutscene code, and listing formatting options for text.
-* [Actors](https://github.com/SylviBlossom/kristal/wiki/Characters): Setting up characters, such as NPCs and enemies.
-* Party Members: Party member setup (continued from Actors).
+* [Actors](https://github.com/SylviBlossom/kristal/wiki/Actors): Setting up characters, such as NPCs and enemies.
+* [Party Members](https://github.com/SylviBlossom/kristal/wiki/Party-Members): Party member setup (continued from Actors).
 
 ### Battle
 * [Encounters](https://github.com/SylviBlossom/kristal/wiki/Encounters): How to set up and initiate encounters with enemies.
 * [Enemies](https://github.com/SylviBlossom/kristal/wiki/Enemies): Setting up ACTs, dialog, wave choices, etc. for enemies.
 * [Waves](https://github.com/SylviBlossom/kristal/wiki/Waves): Making attacks for enemies to use.
-* Items: Making usable items.
-* Spells: Making spells for party members.
+* [Items](https://github.com/SylviBlossom/kristal/wiki/Items): Making usable items.
+* [Spells](https://github.com/SylviBlossom/kristal/wiki/Spells): Making spells for party members.
