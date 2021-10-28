@@ -20,6 +20,7 @@
 [Default animations](Actors#default-animations)
 
 ## [**Party Members**](Party-Members)
+[Creating a party member](Party-Members#creating-a-party-member)
 
 ## [**Encounters**](Encounters)
 
