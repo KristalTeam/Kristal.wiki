@@ -52,11 +52,13 @@ To extend a class, you'll want to make a new .lua file in `YourMod/objects`. Obj
 -- Create a new class which extends Object
 local MyObject, super = Class(Object)
 -- A class that extends a different class contains all of the functions of the class it extends.
--- Class(classname) returns two values: the new class you'll be changing, and a copy of the class you're extending.
+-- Class(classname) returns two values: the new class you'll be changing,
+-- and a copy of the class you're extending.
 
 -- By setting MyObject:init, we replace the function Object:init for this class.
 function MyObject:init(x, y, width, height)
-  -- This is what 'super' is used for: we need to still call the original function, so we call super:init(...) to call the original Object:init(...).
+  -- This is what 'super' is used for: we need to still call the original function,
+  -- so we call super:init(...) to call the original Object:init(...).
   super:init(self, x, y, width, height)
 end
 
@@ -93,7 +95,7 @@ As mentioned earlier, in order for new instances of objects to be recognized by 
 
 ```lua
 local object = MyObject(...)
-someParent:addChild(object) -- where someParent is an already existing object that's been added to something else
+someParent:addChild(object) -- someParent is an already existing object that's been added to something else
 ```
 
 Common objects to be parents are:
