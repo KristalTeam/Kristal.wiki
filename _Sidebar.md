@@ -16,7 +16,7 @@
 ## [**Cutscenes**](Cutscenes)
 
 ## [**Actors**](Actors)
-[Making an actor](Actors#making-an-actor)
+[Making an actor](Actors#making-an-actor)  
 [Default animations](Actors#default-animations)
 
 ## [**Party Members**](Party-Members)
