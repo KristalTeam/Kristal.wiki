@@ -16,6 +16,7 @@
 ## [**Cutscenes**](Cutscenes)
 
 ## [**Actors**](Actors)
+[Making an actor](Actors#making-an-actor)
 
 ## [**Party Members**](Party-Members)
 
