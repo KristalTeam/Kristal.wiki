@@ -85,7 +85,7 @@ end
 return MyObject
 ```
 
-Other overridable functions are:
+Other overridable functions are:  
 `onAdd(parent)`: Called when the object is added as a child to a parent.  
 `onRemove(parent)`: Called when the object is no longer a child of a parent (either as a result of the object being removed via `remove()`, or as a result of its parent being changed via a new `addChild(object)` or `removeChild(object)`).
 
