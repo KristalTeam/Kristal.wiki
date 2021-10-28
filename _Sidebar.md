@@ -6,6 +6,8 @@
 [mod.json](Basic-Setup#modjson)
 
 ## [**Objects**](Objects)
+[Using objects](Objects#using-objects)  
+[Creating new object](Objects#creating-new-objects)
 
 ## [**Overworld**](Overworld)
 [Making rooms](Overworld#making-rooms)  
