@@ -4,7 +4,7 @@ Actors are used to define basic information for characters. NPCs, enemies, and p
 All actor files should be located in `YourMod/actors`. These files are .lua files that return a table with all information actors need. The following are fields that the table can contain:
 
 `id`: The ID that other files use to refer to this actor.  
-`width`, `height`: Refers to the size of the character's default sprite. Used to determine the entity's center.  
+`width`, `height`: Refers to the size of the character's default sprite. Used to determine the actor's center. The actor's position is at the bottom center of the rectangle defined by these values.  
 `hitbox`: A table containing 4 values, in the format of {x, y, width, height}. x and y are relative to the topleft of the `width` and `height` previously defined. The hitbox is used to check collision with other objects.  
 `path`: The base path, relative to `YourMod/assets/sprites`, that all sprite definitions use.  
 `default`: The sprite path or animation ID that the actor will start with when first created.  
@@ -21,4 +21,5 @@ The index for each animation is its ID, and animations can be played by referrin
 * `temp`: If true, then when the animation ends, it will go back to the animation that was playing previously.  
 * `callback`: A function that will be called when the animation ends.  
 
-`offsets`: A table similar to `animations`, which defines how far offset a sprite is from the default position. Each index refers to an animation ID from `animations`, and the value is a table of 2 values, representing the x and y offset.
+Alternatively, this table can be a function instead, via defining `animations(sprite, wait)`. This function will get called when a new animation is played, passing in the animation ID, and a function called `wait(num)` that waits for the specified amount of seconds before continuing in the code. However, this is very complicated, and unnecessary for most practical use cases, so making `animations` a table is the recommended approach.  
+`offsets`: A table similar to `animations`, which defines how far offset a sprite is from the default sprite's position. Each index refers to an animation ID from `animations`, and the value is a table of 2 values, representing the x and y offset.
