@@ -22,6 +22,6 @@ If neither `preview.png` or `preview.lua` are provided, the mod loader will disp
 
 `name`: The name that appears in the mod loader to represent your mod. Defaults to the name of the folder if unspecified.  
 `map`: The name of the .lua file representing the first room of your mod. If you want to start in `YourMod/maps/alley.lua`, for example, this field would be `alley`.  
-`party`: An array of strings, containing a list of party members that your mod starts with. Each string refers to the ID of a party member (see [Party Members](Party-Members) for more details.).  
+`party`: An array of strings, containing a list of party members that your mod starts with. Each string refers to the ID of a party member (see [Party Members](Party-Members) for more detail.).  
 `transition`: A boolean value that determines whether your mod will start with the Kris and Susie falling into the dark world. False by default.  
 `hidden`: If true, the mod will not appear in the mod list.
