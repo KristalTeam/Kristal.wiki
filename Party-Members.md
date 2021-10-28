@@ -1,4 +1,4 @@
-_Before reading this page, it is recommended to read [Actors](Actors) first._
+### _Before reading this page, it is recommended to read [Actors](Actors) first._
 
 # Creating a Party Member
 Party members are special actors that the player can control. They do a lot more than actors do by default, and as such, making one is slightly more complicated than making an actor. Party members are made through making an instance of the PartyMember class.
