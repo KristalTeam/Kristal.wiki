@@ -21,7 +21,7 @@ The index for each animation is its ID, and animations can be played by referrin
 * `temp`: If true, then when the animation ends, it will go back to the animation that was playing previously.  
 * `callback`: A function that will be called when the animation ends.  
 
-Alternatively, the table for an ID can be a function instead, with the format `function(sprite, wait)`. This function will become a coroutine when the animation is called, passing in the Sprite class the animation is using, and a function called `wait(num)` that waits for the specified amount of seconds before continuing in the code. However, this is very complicated, and unnecessary for most practical use cases, so making `animations` a table is the recommended approach.  
+Alternatively, the table for an ID can be a function instead, with the format `function(sprite, wait)`. This function will become a coroutine when the animation is called, passing in the Sprite class the animation is using, and a function called `wait(num)` that waits for the specified amount of seconds before continuing in the code. However, this is very complicated, and unnecessary for most practical use cases, so making animations with tables is the recommended approach.  
 `offsets`: A table similar to `animations`, which defines how far offset a sprite is from the default sprite's position. Each index refers to an animation ID from `animations`, and the value is a table of 2 values, representing the x and y offset.
 
 # Default Animations
