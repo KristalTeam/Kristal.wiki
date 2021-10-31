@@ -1,12 +1,10 @@
 # Creating an Enemy
-Enemies are special actors that can be used to initiate encounters. The process for creating one is more complicated than making a party member. Making a party member is done by making an instance of a PartyMember class, but making an enemy is done by *extending* the EnemyBattler class. (If you're unsure how to extend classes, the [Objects](Objects#creating-new-objects) page explains it.) This is because enemies require a lot more information to be defined for them, like functions that need to be overridden. A basic enemy file looks something like this:
+Enemies are special actors that can be used to initiate encounters. Similar to [encounters](Encounters), enemy files are made through extending the EnemyBattler class. This is necessary not only because functions need to be called during instantiation, but also because they have many functions that need to be overridden. A basic enemy file looks something like this:
 
 ```lua
 local EnemyName, super = Class(EnemyBattler)
 
-function EnemyName:init() -- does not take arguments
-  -- needs to be the first line, otherwise values you set
-  -- will be changed back to default by this
+function EnemyName:init()
   super:init(self)
 
   self.name = "Enemy Name"
