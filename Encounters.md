@@ -1,1 +1,40 @@
-(to-do: this)
+# Making an Encounter
+Encounters are what the game uses to create battles against enemies. They contain information about what enemies are present, what the environment is like (background, music, etc), and so on.
+
+Encounter files do not require a lot to function. However, due to the fact that calling functions is required for setting up an encounter properly, it cannot be made just through instantiating a class; instead, each encounter *extends* the Encounter class. (If you're unsure how to extend classes, the [Objects](Objects#creating-new-objects) page explains it.) A basic encounter looks something like this:
+
+```lua
+local EncounterName, super = Class(Encounter)
+
+function EncounterName:init() -- does not take arguments
+  -- needs to be the first line, otherwise values you set
+  -- will be changed back to default by this
+  super:init(self)
+
+  self:addEnemy("enemyName", 500, 200)
+
+  -- define the rest of the default variables (listed below)
+end
+
+-- remember to return the class at the end
+return EncounterName
+```
+
+The following variables and functions can be used to set information for the encounter:
+`text`: The message that first appears when you enter the battle.  
+`background`: Whether the game draws the default background.  
+`music`: idk  
+`default_xactions`: Determines whether the battle has the default X-Actions? Currently unimplemented.  
+`addEnemy(enemy, x, y)`: Adds an enemy to the battle at the x and y positions. `enemy` is a string referring to the file name of an enemy file (see [Enemies](Enemies) for more detail).  
+
+# `Game.battle` Functions
+Beyond functions that the Encounter class has for itself, there are also variables and functions in the state `Game.battle`. These are generally used by encounters, enemies, and waves. These include:
+`arena`: Refers to the Arena instance when it exists.  
+`timer`: A timer from the [hump timer library](https://hump.readthedocs.io/en/latest/timer.html) included in Kristal, starting when the battle starts.  
+`party`: A table of the party members in the battle.  
+`enemies`: A table of the enemies in the battle.  
+`registerXAction()`: Adds an X-Action to a party member. Currently unimplemented.  
+`finishAction(action)`: Marks an action as processed and moves on. If `action` is not specified, it will refer to the current action being processed.  
+`checkSolidCollision(collider)`: Returns whether the collider is colliding with the arena. If true, it also returns the arena itself.  
+`hurt(amount, element)`: Damages a random player. Currently half-implemented.  
+`setActText(text, dont_finish)`: Sets the current message, I think. If `dont_finish` is true, it won't end the current act.
