@@ -20,6 +20,9 @@ function EnemyName:onAct(battler, name)
   -- at the end, call super:onAct, which handles Check
   return super:onAct(self, battler, name)
 end
+
+-- remember to return the class at the end
+return EnemyName
 ```
 
 The following are fields that can be defined in the init function:
