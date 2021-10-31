@@ -45,7 +45,7 @@ Additionally, functions that should be called in the init function are:
 `registerShortAct(name, description, party, tp)`: Same as `registerAct()`, but for short actions. Short actions all occur at the same time, instead of giving each act their own message.  
 
 # Overridable Functions
-Due to the complexity of battles, enemies have several functions that they can override to define behavior. Many of these functions contain overlap in variable names: `battler` is the party member that is performing the action, and `name` is the name of the action. Note that `battler` refers to the instance of the PartyMember class, and not just its name; to get the name of the party member, you can check `battler.id`.
+Due to the complexity of battles, enemies have several functions that they can override to define behavior. Many of these functions contain overlap in variable names: `battler` is the party member that is performing the action, and `name` is the name of the action. Note that `battler` refers to the instance of a *PartyBattler* class, and not the PartyMember; to get the PartyMember instance, you use `battler.chara`, and to get the name of the PartyBattler, you can check `battler.chara.id`.
 
 Functions that can be overridden include:
 
