@@ -24,7 +24,7 @@
 
 ## [**Encounters**](Encounters)
 [Making an encounter](Encounters#making-an-encounter)  
-[Game.battle functions](Encounters#game-battle-functions)
+[Game.battle functions](Encounters#gamebattle-functions)
 
 ## [**Enemies**](Enemies)
 [Creating an enemy](Enemies#creating-an-enemy)  
