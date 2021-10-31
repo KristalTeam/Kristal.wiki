@@ -1,36 +1,36 @@
 ## [**Home**](Home)
 [Index](Home#index)
 
-## **Basic Setup**
+## [**Basic Setup**](Basic-Setup)
 [File structure](Basic-setup#file-structure)  
 [mod.json](Basic-Setup#modjson)
 
-## **Objects**
+## [**Objects**](Objects)
 [Using objects](Objects#using-objects)  
 [Creating new object](Objects#creating-new-objects)
 
-## **Overworld**
+## [**Overworld**](Overworld)
 [Making rooms](Overworld#making-rooms)  
 [Using rooms in your mod](Overworld#using-rooms-in-your-mod)
 
-## **Cutscenes**
+## [**Cutscenes**](Cutscenes)
 
-## **Actors**
+## [**Actors**](Actors)
 [Making an actor](Actors#making-an-actor)  
 [Default animations](Actors#default-animations)
 
-## **Party Members**
+## [**Party Members**](Party-Members)
 [Creating a party member](Party-Members#creating-a-party-member)
 
-## **Encounters**
+## [**Encounters**](Encounters)
 
-## **Enemies**
+## [**Enemies**](Enemies)
 [Creating an enemy](Enemies#creating-an-enemy)  
 [Overridable functions](Enemies#overridable-functions)  
 [Misc. functions and variables](Enemies#misc-functions-and-variables)
 
-## **Waves**
+## [**Waves**](Waves)
 
-## **Items**
+## [**Items**](Items)
 
-## **Spells**
+## [**Spells**](Spells)
