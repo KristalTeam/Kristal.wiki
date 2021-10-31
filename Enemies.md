@@ -40,7 +40,7 @@ The following are fields that can be defined in the init function:
 
 Additionally, functions that should be called in the init function are:
 
-`setCharacter(id)`: Sets the actor for the enemy.  
+`setActor(id)`: Sets the actor for the enemy to use.  
 `registerAct(name, description, party, tp)`: Adds an act that the player can use for the enemy. `name` is a mandatory argument, and is the name that will be displayed in the act menu, as well as what is passed into `onAct` (see [Overridable Functions](Enemies#overridable-functions) below). `description` is an optional string that displays when hovering over the act, briefly describing it. `party` is a table of IDs that refer to party members; if defined, the listed party members will be included in the act. `tp` is the TP cost of the act, defaulting to 0 if undefined.  
 `registerShortAct(name, description, party, tp)`: Same as `registerAct()`, but for short actions. Short actions all occur at the same time, instead of giving each act their own message.  
 
