@@ -26,7 +26,7 @@
 
 ## [**Enemies**](Enemies)
 [Creating an enemy](Enemies#creating-an-enemy)  
-[Overridable functions](Enemies#overridable-functions)
+[Overridable functions](Enemies#overridable-functions)  
 [Misc. functions and variables](Enemies#misc-functions-and-variables)
 
 ## [**Waves**](Waves)
