@@ -9,8 +9,6 @@ function EnemyName:init()
 
   self.name = "Enemy Name"
   self:setCharacter("actorID")
-
-  -- set the rest of default values here (listed below)
 end
 
 function EnemyName:onAct(battler, name)
@@ -19,7 +17,6 @@ function EnemyName:onAct(battler, name)
   return super:onAct(self, battler, name)
 end
 
--- remember to return the class at the end
 return EnemyName
 ```
 
