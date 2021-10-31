@@ -23,6 +23,8 @@
 [Creating a party member](Party-Members#creating-a-party-member)
 
 ## [**Encounters**](Encounters)
+[Making an encounter](Encounters#making-an-encounter)  
+[Game.battle functions](Encounters#game-battle-functions)
 
 ## [**Enemies**](Enemies)
 [Creating an enemy](Enemies#creating-an-enemy)  
