@@ -56,6 +56,7 @@ local MyObject, super = Class(Object)
 -- and a copy of the class you're extending.
 
 -- By setting MyObject:init, we replace the function Object:init for this class.
+-- This is called overriding a function, and it's important to understand for extending classes.
 function MyObject:init(x, y, width, height)
   -- This is what 'super' is used for: we need to still call the original function,
   -- so we call super:init(...) to call the original Object:init(...).
