@@ -23,7 +23,7 @@ The essential properties of an object are its position, width and height, and pa
 `children`: A table of objects, if the object itself is a parent. Should not be changed directly, see `addChild()` and `removeChild()` below in [Functions](Objects#Functions).
 
 ## Functions
-All functions for objects require that you pass the object into them. While this could be done by doing `Object.move(self, x, y, speed)`, Lua has simpler syntax for this, in the form of `Object:move(x, y, speed)`. Unless specified otherwise, **all** functions for any objects on this wiki should be called in this way.
+All functions for objects require that you pass the object into them. While this could be done by doing `Object.move(self, x, y, speed)`, Lua has simpler syntax for this, in the form of `Object:move(x, y, speed)`. Unless specified otherwise, _**all**_ functions for any objects on this wiki should be called in this way.
 
 `move(x, y, speed)`: Moves the object x pixels horizontally and y pixels vertically, multiplied by `speed` if speed is provided.  
 `collidesWith(other)`: Whether the object collides with the other object specified.  
