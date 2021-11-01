@@ -1,7 +1,7 @@
 # Using Objects
 Objects are the basic form of entity in Kristal. Everything in Kristal is an object: UI elements, characters, the overworld, bullets, _everything_. As such, understanding the basics of how they work is important to being able to use Kristal.
 
-The essential properties of an object are its position, width and height, and parent. When an object is parented to another object, its position becomes relative to that object. All objects must be parented to something, otherwise the game will not recognize them (see [Creating New Objects](Objects#creating-new-objects) for more details). The highest object is called the stage, and it is what most essential objects are parented to.
+The essential properties of an object are its position, width and height, and parent. When an object is parented to another object, its position becomes relative to that object. All objects must be parented to something, otherwise the game will not recognize them (see [Creating New Objects](Objects#creating-new-objects) below for more details). The highest object is called the stage, and it is what most essential objects are parented to.
 
 ## Variables
 `x`, `y`: Position of the object, relative to its parent.  
