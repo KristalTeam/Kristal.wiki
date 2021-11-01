@@ -9,6 +9,11 @@
 [Using objects](Objects#using-objects)  
 [Creating new object](Objects#creating-new-objects)
 
+## [**Utilities and Debugging**](Utilities-and-Debugging)
+[Utilities](Utilities-and-Debugging#utilities)  
+[Global variables](Utilities-and-Debugging#global-variables)  
+[Debugging](Utilities-and-Debugging#debugging)
+
 ## [**Overworld**](Overworld)
 [Making rooms](Overworld#making-rooms)  
 [Using rooms in your mod](Overworld#using-rooms-in-your-mod)
