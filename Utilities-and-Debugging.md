@@ -41,6 +41,7 @@ end)
 * If `a` is specified, it returns a random decimal between 0 and `a`.
 * If `a` and `b` are specified, it returns a random decimal between `a` and `b`.
 * If `a`, `b`, and `round` are specified, it returns a random decimal between `a` and `b`, rounded to the nearest multiple of `round`.  
+
 `randomSign()`: Returns either -1 or 1 randomly.  
 `angle(x1, y1, x2, y2)`: Return the angle, in radians, between the points specified.  
 `startsWith(value, prefix)`: If `value` and `prefix` are strings, it returns whether `value` starts with the string `prefix`, followed by the substring of `value` with that prefix removed. If `value` and `prefix` are numerically indexed tables, it returns whether the first values of `value` are equal to the values in `prefix`, followed by a copy of `value` with the values in `prefix` removed.
