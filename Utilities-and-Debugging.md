@@ -26,8 +26,8 @@ end)
 `equal(a, b, deep)`: If `a` and `b` are tables, the function returns whether their contents are the same (and if `deep` is true, it checks this for all tables within the table as well). Otherwise, it simply returns whether `a` and `b` are equal.  
 `hslToRgb(h, s, l)`: Returns 3 values between 0 and 1, converting HSL values between 0 and 1 to RGB.  
 `rgbToHsl(r, g, b)`: Returns 3 values between 0 and 1, converting RGB values between 0 and 1 to HSL.  
-`hexToRgb(hex, value)`: Returns a table of values between 0 and 1, converting a hex code (`#` required) to RGB. If `value` is provided, that will be passed in as the 4th value in the table; otherwise, the 4th value of the table will be 1.  
-`rgbToHex(rgb)`: Returns a hex value string (`#` included), converting a table of RGB values to a hex code.  
+`hexToRgb(hex, value)`: Returns a table of values between 0 and 1, converting a hex code ("\#" required) to RGB. If `value` is provided, that will be passed in as the 4th value in the table; otherwise, the 4th value of the table will be 1.  
+`rgbToHex(rgb)`: Returns a hex value string ("\#" included), converting a table of RGB values to a hex code.  
 `merge(tbl, other, deep)`: Merges 2 tables, returning a new one containing the values from both. If `deep` is true and it finds that both tables have a table value at the same index, it will merge those tables as well.  
 `removeFromTable(tbl, value)`: Removes `val` from a numerically indexed table.  
 `containsValue(tbl, value)`: Returns whether a numerically indexed table contains `val`.  
