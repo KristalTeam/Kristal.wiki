@@ -24,6 +24,7 @@ The essential properties of an object are its position, width and height, and pa
 
 ## Functions
 All functions for objects require that you pass the object into them. While this could be done by doing `Object.move(self, x, y, speed)`, Lua has simpler syntax for this, in the form of `Object:move(x, y, speed)`. Unless specified otherwise, **all** functions for any objects on this wiki should be called in this way.
+
 `move(x, y, speed)`: Moves the object x pixels horizontally and y pixels vertically, multiplied by `speed` if speed is provided.  
 `collidesWith(other)`: Whether the object collides with the other object specified.  
 `setPosition(x, y)`, `setSize(width, height)`, `setScale(x, y)`, `setColor(r, g, b, a)`, `setOrigin(x, y)`, `setScaleOrigin(x, y)`, `setRotationOrigin(x, y)`, `setCutout(left, top, right, bottom)`: Functions used to set multiple values at once.  
