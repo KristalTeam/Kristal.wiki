@@ -1,0 +1,59 @@
+# Utilities
+Kristal contains a Utils library with many functions that can be used to assist coding. Additionally, it implements the Timer, Class, and Vector-light libraries from [hump libraries](https://hump.readthedocs.io/en/latest/index.html). This page explains the usage of the functions defined within Kristal; for elaboration on the external libraries, you can read their docs.
+
+All of the following functions are contained within the global `Utils` table, and can be called universally.
+
+`copy(table, deep)`: Returns a copy of a table. If `deep` is true, all tables within the table will be copies of themselves as well.  
+`dump(table)`: Returns a string detailing the contents of a table. Useful for debugging.  
+`split(string, sep, remove_empty)`: Splits `string` with `sep` as a separator, and returns a table of the new strings. If `remove_empty` is true, empty strings (`""`) won't be added to the table.  
+`hook(target, name, func)`: Allows you to hook a function. `target` is the table that holds the function, `name` is the name of the function you're hooking, and `func` is the new function that you're replacing the old with, passing in the original function as the first argument. For example, if you want to hook Utils.hook (please don't), you would do something like:
+```lua
+Utils.hook(Utils, "hook", function(orig, target, name, hook)
+  -- code here gets executed before the original
+
+  -- since Utils.hook usually returns something, your code should also return something
+  -- usually you'd want to return the results that the original function returns
+  -- so you can keep the values the original returns as variables, then return them later
+  -- Utils.hook only returns 1 value, so we only need to keep 1 variable
+  local result = orig(target, name, hook)
+
+  -- code here gets executed after the original
+
+  -- return the result gotten earlier
+  return result
+end)
+```  
+`equal(a, b, deep)`: If `a` and `b` are tables, the function returns whether their contents are the same (and if `deep` is true, it checks this for all tables within the table as well). Otherwise, it simply returns whether `a` and `b` are equal.  
+`hslToRgb(h, s, l)`: Returns 3 values between 0 and 1, converting HSL values between 0 and 1 to RGB.  
+`rgbToHsl(r, g, b)`: Returns 3 values between 0 and 1, converting RGB values between 0 and 1 to HSL.  
+`hexToRgb(hex, value)`: Returns a table of values between 0 and 1, converting a hex code (`#` required) to RGB. If `value` is provided, that will be passed in as the 4th value in the table; otherwise, the 4th value of the table will be 1.  
+`rgbToHex(rgb)`: Returns a hex value string (`#` included), converting a table of RGB values to a hex code.  
+`merge(tbl, other, deep)`: Merges 2 tables, returning a new one containing the values from both. If `deep` is true and it finds that both tables have a table value at the same index, it will merge those tables as well.  
+`removeFromTable(tbl, value)`: Removes `val` from a numerically indexed table.  
+`containsValue(tbl, value)`: Returns whether a numerically indexed table contains `val`.  
+`round(value, to)`: Returns the value rounded to the nearest integer, or, if `to` is provided, to the nearest multiple of `to`.  
+`clamp(value, min, max)`: Returns `value` if it is between `min` and `max`; otherwise, returns `min` if `value` is less than it, or `max` if `value` is greater than it.  
+`sign(value)`: Returns -1, 0, or 1, based on the polarity of the value.  
+`approach(value, target, amount)`: If `value` is less than `target`, returns `value + amount`, otherwise it returns `value - amount`. `amount` should always be a positive number. If `value ± amount` goes past `target`, it returns `target` instead. In simple terms, it moves `value` towards `target` by `amount`, not allowing it to exceed it.  
+`lerp(a, b, t)`: Returns a value between `a` and `b`, by `100*t`%. `t` will be clamped between 0 and 1. For example, if `t` is 0.5, the function will return the value halfway between `a` and `b`.  
+`random(a, b, round)`: This function returns different values depending on the amount of arguments passed in:
+* If no arguments are provided, it returns a random decimal between 0 and 1.
+* If `a` is specified, it returns a random decimal between 0 and `a`.
+* If `a` and `b` are specified, it returns a random decimal between `a` and `b`.
+* If `a`, `b`, and `round` are specified, it returns a random decimal between `a` and `b`, rounded to the nearest multiple of `round`.  
+`randomSign()`: Returns either -1 or 1 randomly.  
+`angle(x1, y1, x2, y2)`: Return the angle, in radians, between the points specified.  
+`startsWith(value, prefix)`: If `value` and `prefix` are strings, it returns whether `value` starts with the string `prefix`, followed by the substring of `value` with that prefix removed. If `value` and `prefix` are numerically indexed tables, it returns whether the first values of `value` are equal to the values in `prefix`, followed by a copy of `value` with the values in `prefix` removed.
+
+# Global Variables
+Outside of the Utils library, Kristal also has several global variables that can be used to help with code. These variables always exist, and can be read from anywhere. These variables are:
+
+`SCREEN_WIDTH`, `SCREEN_HEIGHT`: Refers to the current window size.  
+`DT`: The time that has elapsed since the last game update. Usually approximately equal to the framerate.  
+`DTMULT`: `DT` multiplied by 30 (the default FPS of Deltarune). At 30fps, this value will be approximately equal to 1. When changing values over the course of time, the change should be multiplied by `DTMULT` so that it's consistent across different framerates.  
+`COLORS`: A table of default colors available. Each index contains a table of 4 values, referring to R, G, B, and alpha of a color. The available colors are `aqua`, `black`, `blue, `dkgray`, `fuchsia`, `gray`, `green`, `lime`, `ltgray`, `maroon`, `navy`, `olive`, `orange`, `purple`, `red`, `silver`, `teal`, `white`, and `yellow`.  
+`DEBUG_RENDER`: A boolean toggled by a debug keybind that enables showing hitboxes of bullets, the player, and the arena. Can be used in code to render things for debug purposes.
+
+# Debugging
+Kristal also has keybinds available to use for debugging and coding purposes. These include:
+`F6`: Toggles `DEBUG_RENDER`.
