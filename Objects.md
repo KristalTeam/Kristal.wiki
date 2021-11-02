@@ -95,7 +95,8 @@ Other overridable functions are:
 `onAdd(parent)`: Called when the object is added as a child to a parent.  
 `onRemove(parent)`: Called when the object is no longer a child of a parent (either as a result of the object being removed via `remove()`, or as a result of its parent being changed via a new `addChild(object)` or `removeChild(object)`).
 
-Sometimes, however, extending classes will not work with the normal method of passing in the class itself. Circumstances like global variables not being created for a class, or indeterminate loading order of class files, can cause this. To extend a class from these circumstances, you'll want to pass the file path, relative to the current base folder for the class file, of the class you want to extend. For example, if you want an Object file to extend an object located at `YourMod/objects/ZObject.lua`, you would call `Class("ZObject")`, since you can't guarantee that ZObject would load first.
+# Extra Notes
+Sometimes, extending classes will not work with the normal method of passing in the class itself. Circumstances like global variables not being created for a class, or indeterminate loading order of class files, can cause this. To extend a class from these circumstances, you'll want to pass the file path, relative to the current base folder for the class file, of the class you want to extend. For example, if you want an Object file to extend an object located at `YourMod/objects/ZObject.lua`, you would call `Class("ZObject")`, since you can't guarantee that ZObject would load first.
 
 When a class is made in `YourMod/objects`, a global variable named after the file name is created. This global variable is used to create instances of this new class. For example, with the above code at `YourMod/objects/MyObject.lua`, you can create new instances of MyObject by calling `MyObject(x, y, width, height)`.
 
