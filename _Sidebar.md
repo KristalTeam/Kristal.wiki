@@ -20,6 +20,8 @@
 [Using rooms in your mod](Overworld#using-rooms-in-your-mod)
 
 ## [**Cutscenes**](Cutscenes)
+[Making a cutscene](Cutscenes#making-a-cutscene)  
+[In-text commands](Cutscenes#in-text-commands)
 
 ## [**Actors**](Actors)
 [Making an actor](Actors#making-an-actor)  
