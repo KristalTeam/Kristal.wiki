@@ -7,7 +7,8 @@
 
 ## [**Objects**](Objects)
 [Using objects](Objects#using-objects)  
-[Creating new object](Objects#creating-new-objects)
+[Creating new object](Objects#creating-new-objects)  
+[Extra notes](Objects#extra-notes)
 
 ## [**Utilities and Debugging**](Utilities-and-Debugging)
 [Utilities](Utilities-and-Debugging#utilities)  
