@@ -22,6 +22,6 @@ Mods can be placed either inside the Kristal directory itself (in `kristal/mods`
 ### Battle
 * [Encounters](Encounters): How to set up and initiate encounters with enemies.
 * [Enemies](Enemies): Setting up ACTs, dialog, wave choices, etc. for enemies.
-* [Enemy Attacks](Enemy-Attacks): How to make attacks and bullets, and manipulate the arena.
+* [Enemy Attacks](Enemy-Attacks): How to make attacks and bullets, manipulate the arena, and check collision.
 * [Items](Items): Making usable items.
 * [Spells](Spells): Making spells for party members.
