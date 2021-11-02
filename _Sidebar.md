@@ -36,7 +36,7 @@
 [Overridable functions](Enemies#overridable-functions)  
 [Misc. functions and variables](Enemies#misc-functions-and-variables)
 
-## [**Waves**](Waves)
+## [**Enemy Attacks**](Enemy-Attacks)
 
 ## [**Items**](Items)
 
