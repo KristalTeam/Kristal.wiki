@@ -35,6 +35,6 @@ Beyond functions that the Encounter class has for itself, there are also variabl
 `enemies`: A table of the enemies in the battle.  
 `registerXAction()`: Adds an X-Action to a party member. Currently unimplemented.  
 `finishAction(action)`: Marks an action as processed and moves on. If `action` is not specified, it will refer to the current action being processed.  
-`checkSolidCollision(collider)`: Returns whether the collider is colliding with the arena. If true, it also returns the arena itself.  
+`checkSolidCollision(collider)`: Returns whether the collider is colliding with the arena. If true, it also returns the arena itself. See [Collision](Enemy-Attacks#collision) for more detail.  
 `hurt(amount, element)`: Damages a random player. Currently half-implemented.  
 `battleText(text, post_func)`: Sets the current message to the string `text`. `post_func` is an optional function that will be called after the text is proceeded.
