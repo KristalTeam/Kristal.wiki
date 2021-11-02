@@ -38,6 +38,10 @@
 [Misc. functions and variables](Enemies#misc-functions-and-variables)
 
 ## [**Enemy Attacks**](Enemy-Attacks)
+[Waves](Enemy-Attacks#waves)  
+[Arena](Enemy-Attacks#arena)  
+[Bullets](Enemy-Attacks#bullets)  
+[Collision](Enemy-Attacks#collision)
 
 ## [**Items**](Items)
 
