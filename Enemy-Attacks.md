@@ -25,7 +25,7 @@ Waves also have the following variables and functions for usage:
 
 `timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html#).  
 `bullets`: A table of all bullets added to the wave through `spawnBullet()`.  
-`objects`: A table of all objects added to the wave through either `spawnBullet()` or `spawnSprite()`.
+`objects`: A table of all objects added to the wave through either `spawnBullet()` or `spawnSprite()`.  
 `spawnBullet(bullet, x, y, ...)`: Spawns a bullet with its center at x, y, relative to the topleft. `bullet` can be either an instance of a Bullet class, a string referring to a bullet ID (see [Bullets](Enemy-Attacks#bullets) below), or a path to a sprite for the new bullet to use. If `bullet` refers to a bullet ID, `...` will be passed into the `init()` function for the new bullet class. Returns the bullet if it succeeds in making one.  
 `spawnSprite(texture, x, y, layer)`: Spawns a sprite with its center at x, y, relative to the topleft. `texture` is the path to the sprite image, and `layer` is the layer of the sprite. If `layer` is not specified, it defaults to 100 (same as a bullet's default layer). Returns the sprite.  
 `getAttackers()`: Returns a table of enemies that the attack belongs to.
