@@ -61,7 +61,10 @@ local MyObject, super = Class(Object)
 -- This is called overriding a function, and it's important to understand for extending classes.
 function MyObject:init(x, y, width, height)
   -- This is what 'super' is used for: we need to still call the original function,
-  -- so we call super:init(...) to call the original Object:init(...).
+  -- so we call super:init(self, ...) to call the original Object:init(...).
+  -- As mentioned earlier, majority of functions for Objects require self to be passed in.
+  -- Because of this, we always need to pass in the new object's self
+  -- into any super functions as the first argument, followed by the rest of the arguments.
   super:init(self, x, y, width, height)
 end
 
@@ -71,7 +74,7 @@ function MyObject:update(dt)
 
   -- We're overriding Object:update, so again, we can call the original using 'super'
   -- This calls update on all this object's children, so place it where you want!
-  super:update(dt)
+  super:update(self, dt)
 end
 
 -- Called every frame too, during rendering
@@ -81,7 +84,7 @@ function MyObject:draw()
   -- Once more, we're overriding Object:draw, so we can call the original using 'super'
   -- This calls draw on all this object's children, so placement is important!
   -- Code before this line will be drawn below children, code after this line will be drawn above children
-  super:update(dt)
+  super:draw(self)
 end
 
 -- Returns the class, to be used later
