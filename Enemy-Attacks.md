@@ -1,0 +1,2 @@
+# Waves
+A wave is an attack that an enemy uses. Wave files are responsible for containing information about a wave and spawning the bullets and handling all behavior for the attack. Waves are made by extending the Wave class.
