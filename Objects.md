@@ -16,7 +16,7 @@ The essential properties of an object are its position, width and height, and pa
 `scale_origin_x`, `scale_origin_y`, `rotation_origin_x`, `rotation_origin_y`: Same rules as `origin_x` and `origin_y`, affecting where scaling and rotation originates from.  
 `cutout_left`, `cutout_top`, `cutout_right`, `cutout_bottom`: Determines a visual cut from the object if specified, in number of pixels. For example, if `cutout_top` is 5, then the object will have the top 5px of its sprite cut off.  
 `layer`: Visual order the object is rendered in. The higher this number is, the later it will render (appearing in front of objects with lower layer values). Should not be changed directly, see `setLayer()` below in [Functions](Objects#Functions).  
-`collider`: Specifies how other objects collide with this object. See [Bullets](Waves) for more detail (to-do: link to Waves bullet subsection).  
+`collider`: Specifies how other objects collide with this object. See [Collision](Enemy-Attacks#collision) for more detail.  
 `active`: Whether the object updates.  
 `visible`: Whether the object renders.  
 `parent`: The parent of the object. Should not be changed directly, see `addChild()` and `removeChild()` below in [Functions](Objects#Functions).  
@@ -29,8 +29,10 @@ All functions for objects require that you pass the object into them. While this
 `collidesWith(other)`: Whether the object collides with the other object specified.  
 `setPosition(x, y)`, `setSize(width, height)`, `setScale(x, y)`, `setColor(r, g, b, a)`, `setOrigin(x, y)`, `setScaleOrigin(x, y)`, `setRotationOrigin(x, y)`, `setCutout(left, top, right, bottom)`: Functions used to set multiple values at once.  
 `getPosition()`, `getSize()`, `getScale()`, `getColor()`, `getOrigin()`, `getScaleOrigin()`, `getRotationOrigin()`, `getCutout()`: Functions used to get multiple values at once. Always returns each value individually, as opposed to a table of values (eg getColor() returns `r, g, b, a` as opposed to `{r,g,b}, a`).  
+`shiftOrigin(x, y)`: Moves the origin of the object while not moving the object itself.  
 `setLayer(layer)`: Sets the layer of the object. Must be used instead of changing `layer` directly.  
 `getLayer()`: Gets the layer of the object.  
+`setHitbox(x, y, width, height)`: Sets the object's `collider` to a new Hitbox with the provided values. See [Collision](Enemy-Attacks#collision) for more detail.  
 `setScreenPos(x, y)`: Sets the object's position relative to the topleft of the screen.  
 `getScreenPos()`: Gets the object's position relative to the topleft of the screen.  
 `localToScreenPos(x, y)`: Gets the screen position of a point specified, relative to the object.  
@@ -40,6 +42,7 @@ _A note for screen position functions: the screen position accounts for the wind
 `getRelativePos(other, x, y)`: Gets the position of the object x units horizontally and y units vertically from another object.  
 `getStage()`: Gets the highest parent of the object. In other words, if the object's parent has its own parent, return `parent:getStage()` instead.  
 `getDrawColor()`: Gets the color of the object, multiplied by its parent's color if `inherit_color` is true.  
+`collidesWith(other)`: Returns whether the object is colliding with `other`. `other` can be either a Collider or an Object with `collider` defined. See [Collision](Enemy-Attacks#collision) for more detail.  
 `remove()`: Removes the object.  
 `explode()`  
 `addChild(child)`: Makes the object the parent of the specified child.  
