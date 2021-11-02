@@ -19,7 +19,8 @@ return WaveName
 As per most classes, waves need certain information to be defined in their `init()`, though waves in particular do not need much. Variables that can be set are:
 
 `time`: How long the wave will last, in seconds. If it's set to -1, the wave will last forever.  
-`arena_width`, `arena_height`: The initial size of the arena.  
+`arena_width`, `arena_height`: The initial size of the arena if `arena_shape` is unspecified.  
+`arena_shape`: A table containing a list of tables with 2 values each, referring to the x and y position of each point of a polygon. For example, the default shape of the arena is `{{0, 0}, {142, 0}, {142, 142}, {0, 142}}`.
 
 Waves also have the following variables and functions for usage:
 
@@ -50,12 +51,13 @@ The arena refers to the box that the player is confined to during a wave. You ca
 `x`, `y`: Refers to the center of the arena. May not be accurate when transformations occur, see `getCenter()` below.  
 `left`, `right`: Refers to the horizontal position of the furthest points in each direction. May not be accurate when transformations occur, see `getLeft()` and `getRight()` below.  
 `top`, `bottom`: Refers to the vertical position of the furthest points in each direction. May not be accurate when transformations occur, see `getTop()` and `getBottom()` below.  
+`shape`: A table containing a list of tables with 2 values each, referring to the x and y position of each point of a polygon.
 
 `getCenter()`: Returns x and y, properly accounting for transformations.  
 `getLeft()`, `getRight()`, `getTop()`, `getBottom()`: Same as `left`, etc, but properly accounts for transformations.  
 `getTopLeft()`, `getTopRight()`, `getBottomLeft()`, `getBottomRight()`: Returns x and y coordinates similarly to combining the above functions.  
 `setSize(width, height)`: Changes the size of the arena if it's rectangular.  
-`setShape(shape)`: Sets the shape of the arena to any polygon. `shape` is a table, containing a list of tables with 2 values each, referring to the x and y position of each point of the polygon. For example, the initialization of Arena calls `setShape{{0, 0}, {142, 0}, {142, 142}, {0, 142}}`.
+`setShape(shape)`: Sets the shape of the arena to any polygon. `shape` is a table, containing a list of tables with 2 values each, referring to the x and y position of each point of the polygon.
 
 # Bullets
 Bullets are the most important part of any attack, and as such, they can be complicated to set up. This section will first address making a generic instance of the Bullet class, then go into making extensions of Bullet.
