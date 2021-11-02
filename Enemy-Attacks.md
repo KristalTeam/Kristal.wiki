@@ -107,5 +107,5 @@ Kristal provides multiple Collider classes that can be used. All of these collid
 
 Functions that all colliders can check:
 
-`collidesWith(other)`: Returns whether the collider is collidering with `other`. `other` can be either a Collider or an Object with `collider` defined.  
+`collidesWith(other)`: Returns whether the collider is colliding with `other`. `other` can be either a Collider or an Object with `collider` defined.  
 `draw(r, g, b, a)`: Draws the bounds of the collider. Useful for debugging.
