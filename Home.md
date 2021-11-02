@@ -2,7 +2,7 @@
 
 Kristal is a powerful [Deltarune](https://deltarune.com/) fangame and battle engine. Easily play and create custom Deltarune stories, using the [Lua](https://www.lua.org/) scripting language with an accurate battle and overworld engine!
 
-To find mods to play, get help with creating, or just talk about the engine, check out the [Kristal Discord!](https://discord.gg/8ZGuKXJE2C)
+To find mods to play, get help with creating, or just talk about the engine, check out the [Kristal Discord](https://discord.gg/8ZGuKXJE2C)!
 
 For Undertale battles, check out [Create Your Frisk](https://www.reddit.com/r/Unitale/comments/akhrcs/download_links_guides_and_help_for_unitale_and/), the Undertale battle engine which inspired the creation of this one.
 
