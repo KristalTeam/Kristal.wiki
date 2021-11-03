@@ -21,14 +21,21 @@ return EncounterName
 ```
 
 The following variables and functions can be used to set information for the encounter:
+
 `text`: The message that first appears when you enter the battle.  
 `background`: Whether the game draws the default background.  
 `music`: idk  
 `default_xactions`: Determines whether the battle has the default X-Actions? Currently unimplemented.  
 `addEnemy(enemy, x, y)`: Adds an enemy to the battle at the x and y positions. `enemy` is a string referring to the file name of an enemy file (see [Enemies](Enemies) for more detail).  
 
+Additionally, the following functions can be overridden (though it is not necessary to do so for an encounter to work):
+
+`fetchEncounterText()`: Returns a string to set the encounter message as at the start of a turn. By default, this function randomly selects an enemy from the encounter and returns the result of their `fetchEncounterText()`.  
+`selectWaves()`: Returns a table of strings, each referring to the file path of a wave file (see [Waves](Enemy-Attacks#waves) for more detail. By default, this function inserts the result of each enemy's `selectWave()`, not allowing duplicates.  
+
 # `Game.battle` Functions
 Beyond functions that the Encounter class has for itself, there are also variables and functions in the state `Game.battle`. These are generally used by encounters, enemies, and waves. These include:
+
 `arena`: Refers to the Arena instance when it exists.  
 `timer`: A timer from the [hump timer library](https://hump.readthedocs.io/en/latest/timer.html) included in Kristal, starting when the battle starts.  
 `party`: A table of the party members in the battle.  
@@ -37,4 +44,6 @@ Beyond functions that the Encounter class has for itself, there are also variabl
 `finishAction(action)`: Marks an action as processed and moves on. If `action` is not specified, it will refer to the current action being processed.  
 `checkSolidCollision(collider)`: Returns whether the collider is colliding with the arena. If true, it also returns the arena itself. See [Collision](Enemy-Attacks#collision) for more detail.  
 `hurt(amount, element)`: Damages a random player. Currently half-implemented.  
-`battleText(text, post_func)`: Sets the current message to the string `text`. `post_func` is an optional function that will be called after the text is proceeded.
+`battleText(text, post_func)`: Sets the current message to the string `text`. `post_func` is an optional function that will be called after the text is proceeded.  
+`setActText(text)`: Sets the current message to the string `text`, and automatically handles finishing the act.  
+`infoText(text)`: Sets the current message to the string `text`. Messages created by this cannot be proceeded by the player, and will only proceed if other text is set.
