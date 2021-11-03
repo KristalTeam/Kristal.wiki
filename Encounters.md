@@ -40,6 +40,7 @@ Beyond functions that the Encounter class has for itself, there are also variabl
 `timer`: A timer from the [hump timer library](https://hump.readthedocs.io/en/latest/timer.html) included in Kristal, starting when the battle starts.  
 `party`: A table of the party members in the battle.  
 `enemies`: A table of the enemies in the battle.  
+`soul`: Refers the the instance of the player during waves.  
 `registerXAction()`: Adds an X-Action to a party member. Currently unimplemented.  
 `finishAction(action)`: Marks an action as processed and moves on. If `action` is not specified, it will refer to the current action being processed.  
 `checkSolidCollision(collider)`: Returns whether the collider is colliding with the arena. If true, it also returns the arena itself. See [Collision](Enemy-Attacks#collision) for more detail.  
