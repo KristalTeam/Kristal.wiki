@@ -19,6 +19,7 @@ return WaveName
 As per most classes, waves need certain information to be defined in their `init()`, though waves in particular do not need much. Variables that can be set are:
 
 `time`: How long the wave will last, in seconds. If it's set to -1, the wave will last forever.  
+`arena_x`, `arena_y`: The initial position of the arena, relative to the topleft of the screen.  
 `arena_width`, `arena_height`: The initial size of the arena if `arena_shape` is unspecified.  
 `arena_shape`: A table containing a list of tables with 2 values each, referring to the x and y position of each point of a polygon. For example, the default shape of the arena is `{{0, 0}, {142, 0}, {142, 142}, {0, 142}}`.
 
@@ -28,6 +29,10 @@ Waves also have the following variables and functions for usage:
 `bullets`: A table of all bullets added to the wave through `spawnBullet()`.  
 `objects`: A table of all objects added to the wave through either `spawnBullet()` or `spawnSprite()`.  
 `encounter`: Refers to the instance of the encounter for the battle. It is not defined by `init()`, however, and cannot be used within that function.  
+`setArenaPosition(x, y)`: Sets the position of the arena, relative to the topleft of the screen. Can be called in `init()` to set the initial position.  
+`setArenaOffset(x, y)`: Moves the arena. If called in `init()`, it will set the initial position of the arena, relative to the default position.  
+`setArenaSize(width, height)`: Sets the size of the arena. Can be called in `init()` to set the initial size.  
+`setArenaShape(...)`: Sets the shape of the arena, taking in a series of tables with 2 values each. Can be called in `init()` to set the initial shape.  
 `spawnBullet(bullet, x, y, ...)`: Spawns a bullet with its center at x, y, relative to the topleft. `bullet` can be either an instance of a Bullet class, a string referring to a bullet ID (see [Bullets](Enemy-Attacks#bullets) below), or a path to a sprite for the new bullet to use. If `bullet` refers to a bullet ID, `...` will be passed into the `init()` function for the new bullet class. Returns the bullet if it succeeds in making one.  
 `spawnSprite(texture, x, y, layer)`: Spawns a sprite with its center at x, y, relative to the topleft. `texture` is the path to the sprite image, and `layer` is the layer of the sprite. If `layer` is not specified, it defaults to 100 (same as a bullet's default layer). Returns the sprite.  
 `getAttackers()`: Returns a table of enemies that the attack belongs to.
