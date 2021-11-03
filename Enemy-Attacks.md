@@ -27,6 +27,7 @@ Waves also have the following variables and functions for usage:
 `timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html#).  
 `bullets`: A table of all bullets added to the wave through `spawnBullet()`.  
 `objects`: A table of all objects added to the wave through either `spawnBullet()` or `spawnSprite()`.  
+`encounter`: Refers to the instance of the encounter for the battle. It is not defined by `init()`, however, and cannot be used within that function.  
 `spawnBullet(bullet, x, y, ...)`: Spawns a bullet with its center at x, y, relative to the topleft. `bullet` can be either an instance of a Bullet class, a string referring to a bullet ID (see [Bullets](Enemy-Attacks#bullets) below), or a path to a sprite for the new bullet to use. If `bullet` refers to a bullet ID, `...` will be passed into the `init()` function for the new bullet class. Returns the bullet if it succeeds in making one.  
 `spawnSprite(texture, x, y, layer)`: Spawns a sprite with its center at x, y, relative to the topleft. `texture` is the path to the sprite image, and `layer` is the layer of the sprite. If `layer` is not specified, it defaults to 100 (same as a bullet's default layer). Returns the sprite.  
 `getAttackers()`: Returns a table of enemies that the attack belongs to.
@@ -107,7 +108,8 @@ Kristal provides multiple Collider classes that can be used. All of these collid
 `LineCollider(x1, y1, x2, y2, parent)`: Linear collision. x1, y1 and x2, y2 refer to the coordinates of the 2 points.  
 `ColliderGroup(parent, colliders)`: A group of colliders. `colliders` is a table of other Collider instances.
 
-Functions that all colliders can check:
+Variables and functions that all colliders can use:
 
+`collidable`: If set to false, the collider will not collide with anything.  
 `collidesWith(other)`: Returns whether the collider is colliding with `other`. `other` can be either a Collider or an Object with `collider` defined.  
 `draw(r, g, b, a)`: Draws the bounds of the collider. Useful for debugging.
