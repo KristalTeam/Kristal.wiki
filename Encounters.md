@@ -23,9 +23,9 @@ return EncounterName
 The following variables and functions can be used to set information for the encounter:
 
 `text`: The message that first appears when you enter the battle.  
-`background`: Whether the game draws the default background.  
-`music`: idk  
-`default_xactions`: Determines whether the battle has the default X-Actions? Currently unimplemented.  
+`background`: Whether the game draws the default background. True by default.  
+`music`: Currently unimplemented.  
+`default_xactions`: Determines whether the battle has X-Actions enabled. True by default.  
 `addEnemy(enemy, x, y)`: Adds an enemy to the battle at the x and y positions. `enemy` is a string referring to the file name of an enemy file (see [Enemies](Enemies) for more detail).  
 
 Additionally, the following functions can be overridden (though it is not necessary to do so for an encounter to work):
