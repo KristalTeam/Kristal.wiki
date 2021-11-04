@@ -32,6 +32,7 @@ Additionally, the following functions can be overridden (though it is not necess
 
 `fetchEncounterText()`: Returns a string to set the encounter message as at the start of a turn. By default, this function randomly selects an enemy from the encounter and returns the result of their `fetchEncounterText()`.  
 `selectWaves()`: Returns a table of strings, each referring to the file path of a wave file (see [Waves](Enemy-Attacks#waves) for more detail. By default, this function inserts the result of each enemy's `selectWave()`, not allowing duplicates.  
+`createSoul(x, y)`: Returns an instance of a Soul class, passing in `x` and `y`. Called at the beginning of each wave. See [Soul](Enemy-Attacks#soul) for details about how to use this to implement custom soul types.  
 
 # `Game.battle` Functions
 Beyond functions that the Encounter class has for itself, there are also variables and functions in the state `Game.battle`. These are generally used by encounters, enemies, and waves. These include:
