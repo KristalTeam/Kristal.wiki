@@ -101,6 +101,11 @@ end
 return BulletName
 ```
 
+When extending a bullet class, some extra functions are available for overriding:
+
+`onCollide(player)`: Called when the player collides with the bullet, regardless of invincibility frames. By default, calls `onDamage()` if the player does not have active invincibility frames, and removes the bullet if `destroy_on_hit` is true.  
+`onDamage()`: Called when the player collides with the bullet without invincibility frames. By default, damages the player and sets their invincibility frames.  
+
 A reminder: Since global variables aren't created for bullet classes, you'll need to use the alternate extension method mentioned in the [extra notes for Objects](Objects#extra-notes) if you want to extend an existing extension of a bullet.
 
 An important thing to note is that `wave` for bullets is set *after* initialization, and thus `init()` will not be able to reference it. If you need to refer to `wave` for setting up the bullet, you can override `onAdd()` (see [Objects](Objects#creating-new-objects) for more detail).
