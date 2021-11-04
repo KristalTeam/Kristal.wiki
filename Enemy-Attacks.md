@@ -82,7 +82,7 @@ Generic bullets should be spawned through `Wave:spawnBullet(sprite, x, y)`. Thes
 `remove_offscreen`: Whether the bullet will be removed when it goes offscreen. True by default.  
 
 `setSprite(texture, speed, loop, on_finished)`: Sets the sprite of the bullet. `texture` is the path to the image to use, `speed` is the time between frames if it's an animation, `loop` is whether the animation loops, and `on_finished` is a function that is called when the animation ends if it doesn't loop.  
-`getDirection()`: Returns `direction` if it's defined, otherwise it returns `rotation`.  
+`getDirection()`: Returns `direction` if it's defined, otherwise returns `rotation`.  
 
 ### Extensions
 All files in `battle/bullets` will be loaded as bullet files. By default, each bullet's ID is its file path after that point (eg. `battle/bullets/sub/attack.lua` will have the ID `sub/attack`). You can change this ID by passing in an extra table to the `Class()` function, setting `id` to the string you'd prefer, though this is not necessary. A basic bullet file doing this looks something like this:
@@ -103,8 +103,8 @@ return BulletName
 
 When extending a bullet class, some extra functions are available for overriding:
 
-`onCollide(player)`: Called when the player collides with the bullet, regardless of invincibility frames. By default, calls `onDamage()` if the player does not have active invincibility frames, and removes the bullet if `destroy_on_hit` is true.  
-`onDamage()`: Called when the player collides with the bullet without invincibility frames. By default, damages the player and sets their invincibility frames.  
+`onCollide(soul)`: Called when the player collides with the bullet, regardless of invincibility frames. By default, calls `onDamage()` if the player does not have active invincibility frames, and removes the bullet if `destroy_on_hit` is true.  
+`onDamage(soul)`: Called when the player collides with the bullet without invincibility frames. By default, damages the player and sets their invincibility frames.  
 
 A reminder: Since global variables aren't created for bullet classes, you'll need to use the alternate extension method mentioned in the [extra notes for Objects](Objects#extra-notes) if you want to extend an existing extension of a bullet.
 
