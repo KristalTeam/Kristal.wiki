@@ -1,5 +1,7 @@
 # Creating an Enemy
-Enemies are special actors that can be used to initiate encounters. Similar to [encounters](Encounters), enemy files are made through extending the EnemyBattler class. This is necessary not only because functions need to be called during instantiation, but also because they have many functions that need to be overridden. A basic enemy file looks something like this:
+Enemies are special actors that can be used to initiate encounters. Similar to [encounters](Encounters), enemy files are made through extending the EnemyBattler class. This is necessary not only because functions need to be called during instantiation, but also because they have many functions that need to be overridden. Enemy files should go in `script/battle/enemies`.
+
+A basic enemy file looks something like this:
 
 ```lua
 local EnemyName, super = Class(EnemyBattler)
