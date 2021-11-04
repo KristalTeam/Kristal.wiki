@@ -7,7 +7,7 @@ In Tiled, go to File -> New -> New Map (Ctrl+N), and create a new map with the r
 
 ![](https://raw.githubusercontent.com/SylviBlossom/kristal/main/docs/overworld/tiled_map_settings.png)
 
-Once this is done, you'll need to either create a new tileset or use an existing one. You can create a new tileset through File -> New -> New Tileset. Make Tile Width and Tile Height 40, and make sure `Embed in map` is disabled. If you're using a tileset directly from Deltarune, you'll also need to change the Margin and Spacing to match the following image. Custom tileset images should go in `YourMod/assets/sprites`.
+Once this is done, you'll need to either create a new tileset or use an existing one. You can create a new tileset through File -> New -> New Tileset. Make Tile Width and Tile Height 40, and make sure `Embed in map` is disabled. If you're using a tileset directly from Deltarune, you'll also need to change the Margin and Spacing to match the following image. Custom tileset images should go in `assets/sprites`.
 
 ![](https://raw.githubusercontent.com/SylviBlossom/kristal/main/docs/overworld/tiled_tileset_settings.png)
 
@@ -31,11 +31,11 @@ For each position you want to indicate, select either the Insert Rectangle tool 
 The spawn point object used to indicate the starting position of the room when loaded via entering the mod or from loading a save must be called `spawn`. To give an object a name, select the object (it is automatically selected when you first place it), go to the Properties tab (if it's not visible, enable it in View -> Views and Toolbars -> Properties), and change `Name` to be what you want. All markers other than this initial spawn point (eg. points indicating where you enter a room when transitioning into it) can be named whatever you like; the name will be referenced later in a transition object (to-do: link to transitions section).
 
 ## Step 5: Objects
-Create a new Object Layer called `objects`. This layer is where all NPCs, items, interactable objects, events, and transitions go; basically everything that the player has a special interaction with (excluding encounters (to-do: link to encounters section)). Its placement follows similar rules to markers, where either rectangles or points are valid; however, some objects, such as transitions, need to be rectangles.
+Create a new Object Layer called `objects`. This layer is where all NPCs, items, interactable objects, events, and transitions go; basically everything that the player has a special interaction with (excluding [encounters](Encounters)). Its placement follows similar rules to markers, where either rectangles or points are valid; however, some objects, such as transitions, need to be rectangles.
 
 When a room loads objects, it will attempt 3 different methods, in order (moving on to the next method if one fails):
 1: If the mod has a LoadObject function and it successfully loads an object with that name
-2: If the mod has a .lua file with the same name as the object in `YourMod/events`
+2: If the mod has a .lua file with the same name as the object in `scripts/world/events`
 3: If Kristal has a default object with that name (eg. "savepoint" or "transition")
 
 Objects can have custom data attached to them, via editing its Custom Properties. To add a custom property to an object, right click in the Custom Properties section of the Properties tab, and click Add Property. Some objects, such as transitions, need data passed into them to function.
@@ -54,8 +54,8 @@ Before exporting, make sure you have the Embed Tilesets export option enabled (E
 
 ![](https://raw.githubusercontent.com/SylviBlossom/kristal/main/docs/overworld/tiled_export_settings.png)
 
-Once your room is finished, you can export it for usage in Kristal. Go to File -> Export As, and export the file as a .lua file to `YourMod/maps`. After you've done this once, you can then do File -> Export (Ctrl+E) to export the map without having to specify the location.
+Once your room is finished, you can export it for usage in Kristal. Go to File -> Export As, and export the file as a .lua file to `scripts/world/maps`. After you've done this once, you can then do File -> Export (Ctrl+E) to export the map without having to specify the location.
 
 # Using rooms in your mod
 
-In your mod's [mod.json](https://github.com/SylviBlossom/kristal/wiki/Basic-Setup#modjson) file, you can indicate the room your mod starts in by setting `map` to be the name of the .lua file for the room.
+In your mod's [mod.json](Basic-Setup#modjson) file, you can indicate the room your mod starts in by setting `map` to be the name of the .lua file for the room.
