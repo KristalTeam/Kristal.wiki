@@ -1,12 +1,12 @@
 # Making an Actor
 Actors are used to define basic information for characters. NPCs, enemies, and party members all use actor files to define their animations and hitboxes.
 
-All actor files should be located in `YourMod/actors`. These files are .lua files that return a table with all information actors need. The following are fields that the table can contain:
+All actor files should be located in `scripts/data/actors`. These files are .lua files that return a table with all information actors need. The following are fields that the table can contain:
 
 `id`: The ID that other files use to refer to this actor.  
 `width`, `height`: Refers to the size of the character's default sprite. Used to determine the actor's center. The actor's position is at the bottom center of the rectangle defined by these values.  
 `hitbox`: A table containing 4 values, in the format of {x, y, width, height}. x and y are relative to the topleft of the `width` and `height` previously defined. The hitbox is used to check collision with other objects.  
-`path`: The base path, relative to `YourMod/assets/sprites`, that all sprite definitions use.  
+`path`: The base path, relative to `assets/sprites`, that all sprite definitions use.  
 `default`: The sprite path that the actor will start with when first created.  
 `animations`: A table of animation definitions, containing IDs associated to information about how to play that animation. An example of a very basic animation table:
 ```lua
