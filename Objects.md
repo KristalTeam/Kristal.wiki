@@ -51,7 +51,7 @@ _A note for screen position functions: the screen position accounts for the wind
 # Creating New Objects
 Kristal uses a class-based coding structure implementation in Lua, similar to languages like C#. To create a new instance of an existing class, you call that class's name like a function, passing in values matching what that class's Init function requires. For example, creating a new instance of an Object would be done with `Object(x, y, width, height)`. However, creating instances of just an Object is generally not helpful; instead, you'll generally want to make classes that _extend_ Object.
 
-To extend a class, you'll want to make a new .lua file in `YourMod/objects`. Object files in this folder get loaded automatically; you can place object files in other folders, but you'll have to `require` them yourself. An example of a new class that extends Object:
+To extend a class, you'll want to make a new .lua file in `scripts/objects`. Object files in this folder get loaded automatically; you can place object files in other folders, but you'll have to `require` them yourself. An example of a new class that extends Object:
 
 ```lua
 -- Create a new class which extends Object
@@ -99,9 +99,9 @@ Other overridable functions are:
 `onRemove(parent)`: Called when the object is no longer a child of a parent (either as a result of the object being removed via `remove()`, or as a result of its parent being changed via a new `addChild(object)` or `removeChild(object)`).
 
 # Extra Notes
-Sometimes, extending classes will not work with the normal method of passing in the class itself. Circumstances like global variables not being created for a class, or indeterminate loading order of class files, can cause this. To extend a class from these circumstances, you'll want to pass the file path, relative to the current base folder for the class file, of the class you want to extend. For example, if you want an Object file to extend an object located at `YourMod/objects/ZObject.lua`, you would call `Class("ZObject")`, since you can't guarantee that ZObject would load first.
+Sometimes, extending classes will not work with the normal method of passing in the class itself. Circumstances like global variables not being created for a class, or indeterminate loading order of class files, can cause this. To extend a class from these circumstances, you'll want to pass the file path, relative to the current base folder for the class file, of the class you want to extend. For example, if you want an Object file to extend an object located at `scripts/objects/ZObject.lua`, you would call `Class("ZObject")`, since you can't guarantee that ZObject would load first.
 
-When a class is made in `YourMod/objects`, a global variable named after the file name is created. This global variable is used to create instances of this new class. For example, with the above code at `YourMod/objects/MyObject.lua`, you can create new instances of MyObject by calling `MyObject(x, y, width, height)`.
+When a class is made in `scripts/objects`, a global variable named after the file name is created. This global variable is used to create instances of this new class. For example, with the above code at `scripts/objects/MyObject.lua`, you can create new instances of MyObject by calling `MyObject(x, y, width, height)`.
 
 As mentioned earlier, in order for new instances of objects to be recognized by the game, they must be parented to another object. This parent will be responsible for updating and rendering its children. When creating a new object, your code will generally look something like this:
 
