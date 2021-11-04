@@ -1,5 +1,5 @@
 # Making an Encounter
-Encounters are what the game uses to create battles against enemies. They contain information about what enemies are present, what the environment is like (background, music, etc), and so on.
+Encounters are what the game uses to create battles against enemies. They contain information about what enemies are present, what the environment is like (background, music, etc), and so on. Encounter files should go in `scripts/battle/encounters`.
 
 Encounter files do not require a lot to function. However, due to the fact that calling functions is required for setting up an encounter properly, it cannot be made just through instantiating a class; instead, each encounter *extends* the Encounter class. (If you're unsure how to extend classes, the [Objects](Objects#creating-new-objects) page explains it.) A basic encounter looks something like this:
 
@@ -48,4 +48,5 @@ Beyond functions that the Encounter class has for itself, there are also variabl
 `hurt(amount, element)`: Damages a random player. Currently half-implemented.  
 `battleText(text, post_func)`: Sets the current message to the string `text`. `post_func` is an optional function that will be called after the text is proceeded.  
 `setActText(text)`: Sets the current message to the string `text`, and automatically handles finishing the act.  
-`infoText(text)`: Sets the current message to the string `text`. Messages created by this cannot be proceeded by the player, and will only proceed if other text is set.
+`infoText(text)`: Sets the current message to the string `text`. Messages created by this cannot be proceeded by the player, and will only proceed if other text is set.  
+`swapSoul(soul)`: If there's a current instance of the player, swap its instance with the instance passed into the function. See [Soul](Enemy-Attacks#soul) for more detail.  
