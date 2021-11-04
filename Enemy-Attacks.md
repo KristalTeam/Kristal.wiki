@@ -121,5 +121,5 @@ Kristal provides multiple Collider classes that can be used. All of these collid
 Variables and functions that all colliders can use:
 
 `collidable`: If set to false, the collider will not collide with anything.  
-`collidesWith(other)`: Returns whether the collider is colliding with `other`. `other` can be either a Collider or an Object with `collider` defined.  
+`collidesWith(other)`: Returns whether the collider is colliding with `other`. `other` can be either a Collider, or an Object with `collider` defined.  
 `draw(r, g, b, a)`: Draws the bounds of the collider. Useful for debugging.
