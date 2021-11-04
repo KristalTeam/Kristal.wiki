@@ -1,5 +1,7 @@
 # Waves
-A wave is an attack that an enemy uses. Wave files are responsible for containing information about a wave and spawning the bullets and handling all behavior for the attack. Waves are made by extending the Wave class. A basic wave file looks something like this:
+A wave is an attack that an enemy uses. Wave files are responsible for containing information about a wave and spawning the bullets and handling all behavior for the attack. Waves are made by extending the Wave class. Wave files should go in `scripts/battle/waves`.
+
+A basic wave file looks something like this:
 
 ```lua
 local WaveName, super = Class(Wave)
@@ -85,7 +87,7 @@ Generic bullets should be spawned through `Wave:spawnBullet(sprite, x, y)`. Thes
 `getDirection()`: Returns `direction` if it's defined, otherwise returns `rotation`.  
 
 ### Extensions
-All files in `battle/bullets` will be loaded as bullet files. By default, each bullet's ID is its file path after that point (eg. `battle/bullets/sub/attack.lua` will have the ID `sub/attack`). You can change this ID by passing in an extra table to the `Class()` function, setting `id` to the string you'd prefer, though this is not necessary. A basic bullet file doing this looks something like this:
+All files in `scripts/battle/bullets` will be loaded as bullet files. By default, each bullet's ID is its file path after that point (eg. `scripts/battle/bullets/sub/attack.lua` will have the ID `sub/attack`). You can change this ID by passing in an extra table to the `Class()` function, setting `id` to the string you'd prefer, though this is not necessary. A basic bullet file doing this looks something like this:
 
 ```lua
 local BulletName, super = Class(Bullet, {id="bulletID"})
@@ -114,12 +116,12 @@ An important thing to note is that `wave` for bullets is set *after* initializat
 
 The soul is the object that the player controls during waves. You can retrieve the current instance of the soul through `Game.battle.soul`. The soul itself is rather mundane; the only variables it has that are relevant to a coder (beyond the normal variables and functions that all [objects](Objects) have) are `speed`, which is the default speed it moves at, and `noclip`, which will allow the soul to ignore arena collision if set to true.
 
-The primary reason a coder may need to know about souls is to create new soul modes. Unlike most objects that extend classes, new soul classes don't get their own folder; instead, soul extensions should go in `code/objects`, creating a global variable for them (see [Creating new objects](Objects#creating-new-objects) for more detail). When extending Soul, the following functions can be overridden:  
+The primary reason a coder may need to know about souls is to create new soul modes. Unlike most objects that extend classes, new soul classes don't get their own folder; instead, soul extensions should go in `scripts/objects`, creating a global variable for them (see [Creating new objects](Objects#creating-new-objects) for more detail). When extending Soul, the following functions can be overridden:  
 
 `doMovement()`: Called in update. Handles moving the player.  
 `onCollide(bullet)`: Called when the player collides with a bullet. Handles calling the bullet's `onCollide()`.  
 
-There are two primary ways to use a custom soul mode. The first is by overriding `Encounter:createSoul()` to set soul mode at the start of a wave (see [Encounters](Encounters) for more detail). The other is by calling `Game.battle:swapSoul()` with a new soul instance, if the player soul already exists. For example, if you have a custom soul mode at `code/objects/BlueSoul.lua`, you would call `Game.battle:swapSoul(BlueSoul())` to set the battle's soul mode to that.
+There are two primary ways to use a custom soul mode. The first is by overriding `Encounter:createSoul()` to set soul mode at the start of a wave (see [Encounters](Encounters) for more detail). The other is by calling `Game.battle:swapSoul()` with a new soul instance, if the player soul already exists. For example, if you have a custom soul mode at `scripts/objects/BlueSoul.lua`, you would call `Game.battle:swapSoul(BlueSoul())` to set the battle's soul mode to that.
 
 # Collision
 Kristal provides multiple Collider classes that can be used. All of these colliders can be used for the `collider` variable of Object, and can be created anywhere. The available Collider classes are:
