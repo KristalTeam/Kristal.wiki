@@ -43,6 +43,7 @@
 [Waves](Enemy-Attacks#waves)  
 [Arena](Enemy-Attacks#arena)  
 [Bullets](Enemy-Attacks#bullets)  
+[Soul](Enemy-Attacks#soul)  
 [Collision](Enemy-Attacks#collision)
 
 ## [**Items**](Items)
