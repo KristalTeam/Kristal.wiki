@@ -1,6 +1,6 @@
 # Welcome to the Kristal wiki!
 
-Kristal is a powerful [Deltarune](https://deltarune.com/) fangame and battle engine. Easily play and create custom Deltarune stories, using the [Lua](https://www.lua.org/) scripting language with an accurate battle and overworld engine!
+Kristal is a powerful [Deltarune](https://deltarune.com/) fangame and battle engine, made with [LÖVE](https://love2d.org/). Easily play and create custom Deltarune stories, using the [Lua](https://www.lua.org/) scripting language with an accurate battle and overworld engine!
 
 To find mods to play, get help with creating, or just talk about the engine, check out the [Kristal Discord](https://discord.gg/8ZGuKXJE2C)!
 
@@ -8,7 +8,7 @@ For Undertale battles, check out [Create Your Frisk](https://www.reddit.com/r/Un
 
 Mods can be placed either inside the Kristal directory itself (in `kristal/mods`) or at `AppData/roaming/LOVE/kristal/mods`.
 
-### _Coding experience and [Lua](https://www.lua.org/) knowledge is required for making mods with Kristal._
+### _Coding experience is required for making mods with Kristal._
 
 # Index
 
