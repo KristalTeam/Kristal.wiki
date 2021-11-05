@@ -14,14 +14,10 @@ animations = {
   ["id"] = {"path", 0.1, true, next="id_2"}
 }
 ```
-The index for each animation is its ID, and animations can be played by referring to this ID. Some IDs are called directly by the game (see [Default Animations](Actors#default-animations) below). The first value of the table represents the path to the sprite for the animation, excluding numbers representing frames. For example, if you have `idle_1.png`, `idle_2.png`, and `idle_3.png`, you only need to refer to `idle` as the path, and it will automatically create an animation of these frames in order. The second value is the delay between frames, in seconds. Deltarune renders at 30fps by default, so a value of 1/15 for this is what's often used. The third value represents whether the animation loops or not. If not, it will remain on the final frame. You can also define extra information in the table with other indexes. It accepts the following definitions:
+The index for each animation is its ID, and animations can be played by referring to this ID. Some IDs are called directly by the game (see [Default Animations](Actors#default-animations) below). The table follows the same rules as the argument for `setAnimation()` for [Sprites](Asset-Management#sprites-and-the-sprite-object); for detail on this, see that page. The table can also take 2 extra definitions:  
 * `next`: A string that refers to a different animation ID; when the animation ends, the animation with this ID will play.  
-* `duration`: Number of seconds that the animation will last if it loops.  
-* `frames`: A table of numbers that allows you to override the automatic process of selecting frames in order.  
 * `temp`: If true, then when the animation ends, it will go back to the animation that was playing previously.  
-* `callback`: A function that will be called when the animation ends.  
 
-Alternatively, the table for an ID can be a function instead, with the format `function(sprite, wait)`. This function will become a coroutine when the animation is called, passing in the Sprite class the animation is using, and a function called `wait(num)` that waits for the specified amount of seconds before continuing in the code. However, this is very complicated, and unnecessary for most practical use cases, so making animations with tables is the recommended approach.  
 `offsets`: A table similar to `animations`, which defines how far offset a sprite is from the default sprite's position. Each index refers to an animation ID from `animations`, and the value is a table of 2 values, representing the x and y offset.
 
 # Default Animations
