@@ -12,6 +12,7 @@
 
 ## [**Asset Management**](Asset-Management)
 [Sprites and the Sprite object](Asset-Management#sprites-and-the-sprite-object)  
+[Sounds and music](Asset-Management#sounds-and-music)  
 
 ## [**Utilities and Debugging**](Utilities-and-Debugging)
 [Utilities](Utilities-and-Debugging#utilities)  
