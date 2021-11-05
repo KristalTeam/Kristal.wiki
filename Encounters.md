@@ -24,7 +24,7 @@ The following variables and functions can be used to set information for the enc
 
 `text`: The message that first appears when you enter the battle.  
 `background`: Whether the game draws the default background. True by default.  
-`music`: Currently unimplemented.  
+`music`: File path for the encounter's music, relative to `assets/music`.  
 `default_xactions`: Determines whether the battle has X-Actions enabled. True by default.  
 `addEnemy(enemy, x, y)`: Adds an enemy to the battle at the x and y positions. `enemy` is a string referring to the file name of an enemy file (see [Enemies](Enemies) for more detail).  
 
