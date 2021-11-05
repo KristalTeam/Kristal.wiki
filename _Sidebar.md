@@ -8,7 +8,10 @@
 ## [**Objects**](Objects)
 [Using objects](Objects#using-objects)  
 [Creating new objects](Objects#creating-new-objects)  
-[Extra notes](Objects#extra-notes)
+[Extra notes](Objects#extra-notes)  
+
+## [**Asset Management**](Asset-Management)
+[Sprites and the Sprite object](Asset-Management#sprites-and-the-sprite-object)  
 
 ## [**Utilities and Debugging**](Utilities-and-Debugging)
 [Utilities](Utilities-and-Debugging#utilities)  
