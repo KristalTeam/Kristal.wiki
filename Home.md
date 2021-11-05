@@ -15,6 +15,7 @@ Mods can be placed either inside the Kristal directory itself (in `kristal/mods`
 ### General
 * [Basic Setup](Basic-Setup): Describes how Kristal mods are structured.
 * [Objects](Objects): How to create and use objects.
+* [Asset Management](Asset-Management): Describes how to utilize assets within a mod, such as sprites and sound.
 * [Utilities and Debugging](Utilities-and-Debugging): Explains Kristal's built-in global functions and variables.
 
 ### Overworld
