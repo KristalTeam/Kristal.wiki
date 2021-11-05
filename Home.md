@@ -20,7 +20,7 @@ Mods can be placed either inside the Kristal directory itself (in `kristal/mods`
 
 ### Overworld
 * [Overworld](Overworld): Process for making overworld rooms and using them.
-* [Cutscenes](Cutscenes): Writing cutscene code, and listing formatting options for text.
+* [Cutscenes](Cutscenes): Writing cutscene code, and using formatting relevant to all text.
 * [Actors](Actors): Setting up characters, such as NPCs and enemies.
 * [Party Members](Party-Members): Party member setup (continued from Actors).
 
