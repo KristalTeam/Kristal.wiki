@@ -1,7 +1,7 @@
 # Making an Actor
-Actors are used to define basic information for characters. NPCs, enemies, and party members all use actor files to define their animations and hitboxes.
+Actors are sets of data used to define basic information for characters. NPCs, enemies, and party members all use actors to define their animations and hitboxes.
 
-All actor files should be located in `scripts/data/actors`. These files are .lua files that return a table with all information actors need. The following are fields that the table can contain:
+All actor files should be located in `scripts/data/actors`. These files are .lua files that return a table with all information actors store. The following are fields that the table can contain:
 
 `id`: The ID that other files use to refer to this actor.  
 `width`, `height`: Refers to the size of the character's default sprite. Used to determine the actor's center. The actor's position is at the bottom center of the rectangle defined by these values.  
