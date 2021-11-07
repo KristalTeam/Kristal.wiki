@@ -56,19 +56,19 @@ Outside of the Utils library, Kristal also has several global variables that can
 `DTMULT`: `DT` multiplied by 30 (the default FPS of Deltarune). At 30fps, this value will be approximately equal to 1. When changing values over the course of time, the change should be multiplied by `DTMULT` so that it's consistent across different framerates.  
 `COLORS`: A table of default colors available. Each index contains a table of 4 values, referring to R, G, B, and alpha of a color. The available colors are `aqua`, `black`, `blue`, `dkgray`, `fuchsia`, `gray`, `green`, `lime`, `ltgray`, `maroon`, `navy`, `olive`, `orange`, `purple`, `red`, `silver`, `teal`, `white`, and `yellow`.  
 `LAYERS`: A table of constants that refer to the layer values of objects. The indexes relevant to battles, from bottom to top, are:
-* `bottom`
-* `below_battlers`
-* `battlers`
-* `above_battlers`, `below_ui`
-* `ui`
-* `above_ui`, `below_arena`
-* `arena`
-* `above_arena`, `below_soul`
-* `soul`
-* `above_soul`, `below_bullets`
-* `bullets`
-* `above_bullets`
-* `top`
+* `bottom`: -1000
+* `below_battlers`: -200
+* `battlers`: -100
+* `above_battlers`, `below_ui`: 0
+* `ui`: 100
+* `above_ui`, `below_arena`: 200
+* `arena`: 300
+* `above_arena`, `below_soul`: 400
+* `soul`: 500
+* `above_soul`, `below_bullets`: 600
+* `bullets`: 700
+* `above_bullets`: 800
+* `top`: 1000
 
 `DEBUG_RENDER`: A boolean toggled by a debug keybind that enables showing hitboxes of bullets, the player, and the arena. Can be used in code to render things for debug purposes.
 
