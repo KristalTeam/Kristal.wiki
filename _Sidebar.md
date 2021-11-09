@@ -53,3 +53,4 @@
 ## [**Items**](Items)
 
 ## [**Spells**](Spells)
+[Defining a spell](Spells#defining-a-spell)
