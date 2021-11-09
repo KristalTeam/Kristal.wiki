@@ -20,7 +20,7 @@ The following are fields that the table can contain:
 `effect`: A brief description of the spell, used in battles.  
 `description`: The description used in the overworld menu.  
 `cost`: The TP cost of the spell.  
-`target`: A string representing the side of the battle this spell effects, either `party` or `enemy`. If specified, then selecting the spell will bring up the respective party member / enemy select menu; otherwise, it is assumed the spell doesn't target a specific object.  
+`target`: A string representing the side of the battle this spell effects, either `party`, `enemy`, or `none`. If `party` or `enemy`, then selecting the spell will bring up the respective party member / enemy select menu; otherwise, it is assumed the spell doesn't target a specific object.  
 `pacify`: Will cause the spell to be suggested if an enemy is tired.  
 
 All functions that can be overridden for spells have the arguments `user` and `target`. `user` is the PartyBattler that is casting the spell, and `target` will be either a PartyBattler, an EnemyBattler, or `nil`, depending on what the spell's target is. (Note that PartyBattler is not the same as PartyMember; the [Enemies page](Enemies#overridable-functions) clarifies the difference between these.)
