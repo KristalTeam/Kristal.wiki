@@ -24,7 +24,7 @@ The following variables and functions can be used to set information for the enc
 
 `text`: The message that first appears when you enter the battle.  
 `background`: Whether the game draws the default background. True by default. If the battle is entered through the overworld, and this is false, then the overworld room will be displayed.  
-`hide_world`: If true, then the overworld room will not be displayed in battle, even if `background` is false.  
+`hide_world`: If true, then the overworld room will not be displayed in battle, even if `background` is false. True by default, if `background` is true.  
 `music`: File path for the encounter's music, relative to `assets/music`.  
 `default_xactions`: Determines whether the battle has X-Actions enabled. True by default.  
 `addEnemy(enemy, x, y)`: Adds an enemy to the battle at the x and y positions. `enemy` is a string referring to the file name of an enemy file (see [Enemies](Enemies) for more detail).  
