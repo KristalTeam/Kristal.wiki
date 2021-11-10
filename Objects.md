@@ -15,7 +15,7 @@ The essential properties of an object are its position, width and height, and pa
 `origin_x`, `origin_y`: Number between 0 and 1, representing where the origin of the object is relative to its width and height. `0, 0` means its origin is the topleft of the object, `1, 1` means it's at the bottomright, and `0.5, 0.5` means the origin is centered.  
 `scale_origin_x`, `scale_origin_y`, `rotation_origin_x`, `rotation_origin_y`: Same rules as `origin_x` and `origin_y`, affecting where scaling and rotation originates from.  
 `cutout_left`, `cutout_top`, `cutout_right`, `cutout_bottom`: Determines a visual cut from the object if specified, in number of pixels. For example, if `cutout_top` is 5, then the object will have the top 5px of its sprite cut off.  
-`layer`: Visual order the object is rendered in. The higher this number is, the later it will render (appearing in front of objects with lower layer values). Should not be changed directly, see `setLayer()` below in [Functions](Objects#Functions).  
+`layer`: Visual order the object is rendered in. The higher this number is, the later it will render (appearing in front of objects with lower layer values). Should only be changed directly before it's added to a parent; for changing layer after being added to a parent, see `setLayer()` below in [Functions](Objects#Functions).  
 `collider`: Specifies how other objects collide with this object. See [Collision](Enemy-Attacks#collision) for more detail.  
 `active`: Whether the object updates.  
 `visible`: Whether the object renders.  
