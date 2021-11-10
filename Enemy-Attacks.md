@@ -22,7 +22,7 @@ As per most classes, waves need certain information to be defined in their `init
 
 `time`: How long the wave will last, in seconds. If it's set to -1, the wave will last forever.  
 `arena_x`, `arena_y`: The initial position of the arena, relative to the topleft of the screen.  
-`arena_width`, `arena_height`: The initial size of the arena if `arena_shape` is unspecified.  
+`arena_width`, `arena_height`: The initial size of the arena if `arena_shape` is not defined.  
 `arena_shape`: A table containing a list of tables with 2 values each, referring to the x and y position of each point of a polygon. For example, the default shape of the arena is `{{0, 0}, {142, 0}, {142, 142}, {0, 142}}`.
 
 Waves also have the following variables and functions for usage:
@@ -30,13 +30,17 @@ Waves also have the following variables and functions for usage:
 `timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html#).  
 `bullets`: A table of all bullets added to the wave through `spawnBullet()`.  
 `objects`: A table of all objects added to the wave through either `spawnBullet()` or `spawnSprite()`.  
-`encounter`: Refers to the instance of the encounter for the battle. It is not defined by `init()`, however, and cannot be used within that function.  
+`encounter`: Refers to the instance of the encounter for the battle. Gets defined after `init()`, and thus cannot be used within that function.  
 `setArenaPosition(x, y)`: Sets the position of the arena, relative to the topleft of the screen. Can be called in `init()` to set the initial position.  
 `setArenaOffset(x, y)`: Moves the arena. If called in `init()`, it will set the initial position of the arena, relative to the default position.  
 `setArenaSize(width, height)`: Sets the size of the arena. Can be called in `init()` to set the initial size.  
 `setArenaShape(...)`: Sets the shape of the arena, taking in a series of tables with 2 values each. Can be called in `init()` to set the initial shape.  
-`spawnBullet(bullet, x, y, ...)`: Spawns a bullet with its center at x, y, relative to the topleft. `bullet` can be either an instance of a Bullet class, a string referring to a bullet ID (see [Bullets](Enemy-Attacks#bullets) below), or a path to a sprite for the new bullet to use. If `bullet` refers to a bullet ID, `...` will be passed into the `init()` function for the new bullet class. Returns the bullet if it succeeds in making one.  
-`spawnSprite(texture, x, y, layer)`: Spawns a sprite with its center at x, y, relative to the topleft. `texture` is the path to the sprite image, and `layer` is the layer of the sprite. If `layer` is not specified, it defaults to 100 (same as a bullet's default layer). Returns the sprite.  
+`setSoulPosition(x, y)`: Sets the soul's position, relative to the topleft of the screen. Can be called in init to set the soul's starting position.  
+`setSoulOffset(x, y)`: Moves the soul. If called in `init()`, it will set the soul's starting position, relative to the center of the arena.  
+`spawnBullet(bullet, ...)`: Spawns a bullet parented to `Game.battle`. `bullet` can be either an existing instance of a Bullet class, a string referring to a bullet ID (see [Bullets](Enemy-Attacks#bullets) below), or a path to a sprite for the new bullet to use. If `bullet` refers to a bullet ID, `...` will be passed into the `init()` function for the new bullet class; if `bullet` refers to a sprite path, the first two arguments of `...` refer to the coordinates of the bullet, relative to the topleft of the creen. Returns the bullet if it succeeds in making one.  
+`spawnBulletTo(parent, bullet, ...)`: Spawns a bullet and parents it to the specified object. Follows the same rules as `spawnBullet()`.  
+`spawnSprite(texture, x, y, layer)`: Spawns a sprite parented to `Game.battle`. `texture` is the path to the sprite image, `x` and `y` are coordinates relative to the topleft of the screen, and `layer` is the layer of the sprite. Automatically sets the sprite's origin to 0.5, 0.5 (meaning its position refers to its center), and its scale to 2. If `layer` is not specified, it defaults to LAYERS.above_arena (see [Global Variables](Utilities-and-Debugging#global-variables) for a list of layer constants). Returns the sprite.  
+`spawnSpriteTo(parent, texture, x, y, layer)`: Spawns a sprite and parents it to the specified object. Follows the same rules as `spawnSprite()`.  
 `getAttackers()`: Returns a table of enemies that the attack belongs to.
 
 Overriding functions is necessary for waves to work. It's important to note that Wave does not extend Object, which means it does not necessarily have any of the functions or variables that objects have. The following functions can be overridden:
@@ -56,16 +60,22 @@ There are many, many valid ways to code a wave. To give some pointers, a few exa
 The arena refers to the box that the player is confined to during a wave. You can get the instance of the encounter's Arena by getting `Game.battle.arena`. The following variables and functions are available for usage during a wave:
 
 `color`: Color of the arena border.  
+`bg_color`: Color of the background of the arena.  
 `x`, `y`: Refers to the center of the arena. May not be accurate when transformations occur, see `getCenter()` below.  
 `left`, `right`: Refers to the horizontal position of the furthest points in each direction. May not be accurate when transformations occur, see `getLeft()` and `getRight()` below.  
 `top`, `bottom`: Refers to the vertical position of the furthest points in each direction. May not be accurate when transformations occur, see `getTop()` and `getBottom()` below.  
-`shape`: A table containing a list of tables with 2 values each, referring to the x and y position of each point of a polygon.
+`shape`: A table containing a list of tables with 2 values each, referring to the x and y position of each point of a polygon.  
+`line_width`: A number referring to the thickness of the arena borders. If changed, you must call `setShape()` to update the arena.  
+`mask`: An Object that masks its children to the arena. Its position is at the center of the arena.  
+`collider`: The ColliderGroup used to check collision. Usually unnecessary to check, as `Game.battle:checkSolidCollision(collider)` exists.  
 
 `getCenter()`: Returns x and y, properly accounting for transformations.  
 `getLeft()`, `getRight()`, `getTop()`, `getBottom()`: Same as `left`, etc, but properly accounts for transformations.  
 `getTopLeft()`, `getTopRight()`, `getBottomLeft()`, `getBottomRight()`: Returns x and y coordinates similarly to combining the above functions.  
+`getBackgroundColor()`: Returns `bg_color`.  
 `setSize(width, height)`: Changes the size of the arena if it's rectangular.  
-`setShape(shape)`: Sets the shape of the arena to any polygon. `shape` is a table, containing a list of tables with 2 values each, referring to the x and y position of each point of the polygon.
+`setShape(shape)`: Sets the shape of the arena to any polygon. `shape` is a table, containing a list of tables with 2 values each, referring to the x and y position of each point of the polygon.  
+`setBackgroundColor(r, g, b, a)`: Sets `bg_color` to the color specified. `a` is an optional argument, defaulting to 1.  
 
 # Bullets
 Bullets are the most important part of any attack, and as such, they can be complicated to set up. This section will first address making a generic instance of the Bullet class, then go into making extensions of Bullet.
@@ -85,6 +95,7 @@ Generic bullets should be spawned through `Wave:spawnBullet(sprite, x, y)`. Thes
 
 `setSprite(texture, speed, loop, on_finished)`: Sets the sprite of the bullet. `texture` is the path to the image to use, `speed` is the time between frames if it's an animation, `loop` is whether the animation loops, and `on_finished` is a function that is called when the animation ends if it doesn't loop.  
 `getDirection()`: Returns `direction` if it's defined, otherwise returns `rotation`.  
+`isBullet(id)`: Returns whether the bullet either is the bullet with the specified ID, or extends it.
 
 ### Extensions
 All files in `scripts/battle/bullets` will be loaded as bullet files. By default, each bullet's ID is its file path after that point (eg. `scripts/battle/bullets/sub/attack.lua` will have the ID `sub/attack`). You can change this ID by passing in an extra table to the `Class()` function, setting `id` to the string you'd prefer, though this is not necessary. A basic bullet file doing this looks something like this:
