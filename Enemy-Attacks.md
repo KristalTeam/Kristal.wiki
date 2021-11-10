@@ -77,6 +77,8 @@ The arena refers to the box that the player is confined to during a wave. You ca
 `setShape(shape)`: Sets the shape of the arena to any polygon. `shape` is a table, containing a list of tables with 2 values each, referring to the x and y position of each point of the polygon.  
 `setBackgroundColor(r, g, b, a)`: Sets `bg_color` to the color specified. `a` is an optional argument, defaulting to 1.  
 
+If an object is parented to either `Game.battle.mask` or `Arena.mask`, then the object will only render inside the arena. The layer of both mask objects is equivalent to the arena's layer, and thus object layers will be relative to that.
+
 # Bullets
 Bullets are the most important part of any attack, and as such, they can be complicated to set up. This section will first address making a generic instance of the Bullet class, then go into making extensions of Bullet.
 
