@@ -12,11 +12,18 @@ The essential properties of an object are its position, width and height, and pa
 `rotation`: Visual rotation of the object, in radians.  
 `flip_x`, `flip_y`: Boolean variables that flip the visuals of the object horizontally and vertically. Always flips it around its center.  
 `inherit_color`: Whether the object multiplies its own color by that of its parent.  
-`origin_x`, `origin_y`: Number between 0 and 1, representing where the origin of the object is relative to its width and height. `0, 0` means its origin is the topleft of the object, `1, 1` means it's at the bottomright, and `0.5, 0.5` means the origin is centered.  
+`origin_x`, `origin_y`: Numbers between 0 and 1 usually, representing where the origin of the object is relative to its width and height. `0, 0` means its origin is the topleft of the object, `1, 1` means it's at the bottomright, and `0.5, 0.5` means the origin is centered. By default, all origin values are 0. Origin values can be less than 0 or greater than 1, which puts the origin outside of the object's size.  
 `scale_origin_x`, `scale_origin_y`, `rotation_origin_x`, `rotation_origin_y`: Same rules as `origin_x` and `origin_y`, affecting where scaling and rotation originates from.  
+`parallax_x`, `parallax_y`: Numbers between 0 and 1 usually, representing how much the object will be moved when the camera moves. 0 means the object is unaffected by camera movement, and will stay in the same position on-screen regardless of it, and 1 means it will move along with the camera. By default, it is 1.  
 `cutout_left`, `cutout_top`, `cutout_right`, `cutout_bottom`: Determines a visual cut from the object if specified, in number of pixels. For example, if `cutout_top` is 5, then the object will have the top 5px of its sprite cut off.  
+`speed_x`, `speed_y`: How many pixels the object will move per frame at 30fps. By default, these are 0, and are not necessary for moving objects.  
+`friction`: The amount the object's `speed_x` and `speed_y` will be reduced by per frame at 30fps.  
 `layer`: Visual order the object is rendered in. The higher this number is, the later it will render (appearing in front of objects with lower layer values). Should only be changed directly before it's added to a parent; for changing layer after being added to a parent, see `setLayer()` below in [Functions](Objects#Functions).  
+`fade_speed`: How much the object's alpha will approach `target_fade` per frame at 30fps. By default, it is 0, and thus `target_fade` will not be approached.  
+`target_fade`: The alpha that the object's alpha will approach.  
+`fade_callback`: A function, taking in `self` as an argument, that will be called when the object's alpha reaches its `target_fade` value.  
 `collider`: Specifies how other objects collide with this object. See [Collision](Enemy-Attacks#collision) for more detail.  
+`collidable`: Determines whether other objects can collide with this object. See [Collision](Enemy-Attacks#collision) for more detail.  
 `active`: Whether the object updates.  
 `visible`: Whether the object renders.  
 `parent`: The parent of the object. Should not be changed directly, see `addChild()` and `removeChild()` below in [Functions](Objects#Functions).  
@@ -27,12 +34,15 @@ All functions for objects require that you pass the object into them. While this
 
 `move(x, y, speed)`: Moves the object x pixels horizontally and y pixels vertically, multiplied by `speed` if speed is provided.  
 `collidesWith(other)`: Whether the object collides with the other object specified.  
-`setPosition(x, y)`, `setSize(width, height)`, `setScale(x, y)`, `setColor(r, g, b, a)`, `setOrigin(x, y)`, `setScaleOrigin(x, y)`, `setRotationOrigin(x, y)`, `setCutout(left, top, right, bottom)`: Functions used to set multiple values at once.  
-`getPosition()`, `getSize()`, `getScale()`, `getColor()`, `getOrigin()`, `getScaleOrigin()`, `getRotationOrigin()`, `getCutout()`: Functions used to get multiple values at once. Always returns each value individually, as opposed to a table of values (eg getColor() returns `r, g, b, a` as opposed to `{r,g,b}, a`).  
+`setPosition(x, y)`, `setSize(width, height)`, `setScale(x, y)`, `setColor(r, g, b, a)`, `setOrigin(x, y)`, `setScaleOrigin(x, y)`, `setRotationOrigin(x, y)`, `setParallax(x, y)`, `setCutout(left, top, right, bottom)`, `setSpeed(x, y)`: Functions used to set multiple values at once.  
+`getPosition()`, `getSize()`, `getScale()`, `getColor()`, `getOrigin()`, `getScaleOrigin()`, `getRotationOrigin()`, `getParallax()`, `getCutout()`, `getSpeed()`: Functions used to get multiple values at once. Always returns each value individually, as opposed to a table of values (eg getColor() returns `r, g, b, a` as opposed to `{r,g,b}, a`).  
 `shiftOrigin(x, y)`: Moves the origin of the object while not moving the object itself.  
 `setLayer(layer)`: Sets the layer of the object. Must be used instead of changing `layer` directly.  
 `getLayer()`: Gets the layer of the object.  
+`fadeTo(target, speed, callback)`: Sets the object's `target_fade`, `fade_speed`, and `fade_callback` respectively.  
+`fadeOutAndRemove(speed)`: Set's the object's `target_fade` to 0 and `fade_speed` to the specified speed. When the object's alpha reaches 0, the object is removed.  
 `setHitbox(x, y, width, height)`: Sets the object's `collider` to a new Hitbox with the provided values. See [Collision](Enemy-Attacks#collision) for more detail.  
+`getHitbox()`: Returns the coordinates and dimensions of the object's Hitbox if it exists.  
 `setScreenPos(x, y)`: Sets the object's position relative to the topleft of the screen.  
 `getScreenPos()`: Gets the object's position relative to the topleft of the screen.  
 `localToScreenPos(x, y)`: Gets the screen position of a point specified, relative to the object.  
@@ -46,7 +56,8 @@ _A note for screen position functions: the screen position accounts for the wind
 `remove()`: Removes the object.  
 `explode()`  
 `addChild(child)`: Makes the object the parent of the specified child.  
-`removeChild(child)`: Removes a child from an object.
+`removeChild(child)`: Removes a child from an object.  
+`setParent(parent)`: Makes the object the child of the specified parent, and, if it had a parent previously, removes itself from that parent.
 
 # Creating New Objects
 Kristal uses a class-based coding structure implementation in Lua, similar to languages like C#. To create a new instance of an existing class, you call that class's name like a function, passing in values matching what that class's Init function requires. For example, creating a new instance of an Object would be done with `Object(x, y, width, height)`. However, creating instances of just an Object is generally not helpful; instead, you'll generally want to make classes that _extend_ Object.
@@ -78,6 +89,8 @@ function MyObject:update(dt)
   -- We're overriding Object:update, so again, we can call the original using 'super'
   -- This calls update on all this object's children, so place it where you want!
   super:update(self, dt)
+  -- By default, update() also handles moving the object by its speed_x and speed_y,
+  -- and making its alpha approach its target_fade (calling fade_callback when reached)
 end
 
 -- Called every frame too, during rendering
