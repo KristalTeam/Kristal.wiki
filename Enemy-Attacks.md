@@ -31,6 +31,7 @@ Waves also have the following variables and functions for usage:
 `bullets`: A table of all bullets added to the wave through `spawnBullet()`.  
 `objects`: A table of all objects added to the wave through either `spawnBullet()` or `spawnSprite()`.  
 `encounter`: Refers to the instance of the encounter for the battle. Gets defined after `init()`, and thus cannot be used within that function.  
+`finished`: Whether the wave is finished or not. Can be set to true to manually end a wave.  
 `setArenaPosition(x, y)`: Sets the position of the arena, relative to the topleft of the screen. Can be called in `init()` to set the initial position.  
 `setArenaOffset(x, y)`: Moves the arena. If called in `init()`, it will set the initial position of the arena, relative to the default position.  
 `setArenaSize(width, height)`: Sets the size of the arena. Can be called in `init()` to set the initial size.  
