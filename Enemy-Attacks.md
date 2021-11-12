@@ -90,7 +90,7 @@ Generic bullets should be spawned through `Wave:spawnBullet(sprite, x, y)`. Thes
 `direction`: The direction, in radians, that the bullet will move if `speed` is not 0. Defaults to the `rotation` of the object.  
 `tp`: The amount of TP the player gains from grazing the bullet.  
 `time_bonus`: The number of frames, based on 30fps, that the wave's length will be reduced by when grazing the bullet. Apparently this is a mechanic in Deltarune.  
-`damage`: Amount of damage the bullet does, ignoring defense. If not provided, the game will calculate damage normally.  
+`damage`: Amount of damage the bullet does. If not provided, the game will calculate damage based on the enemy's `attack`.  
 `inv_timer`: How long the player will be invulnerable after being hit by the bullet.  
 `destroy_on_hit`: Whether the bullet will be removed when it collides with the player. True by default.  
 `remove_offscreen`: Whether the bullet will be removed when it goes offscreen. True by default.  
