@@ -35,7 +35,7 @@ The essential properties of an object are its position, width and height, and pa
 * `remove_shrunk`: If set to true, the object will be removed if its scale becomes 0 or negative.  
 * `spin`: How much the object's `rotation` will change per frame at 30fps.  
 
-`layer`: Visual order the object is rendered in. The higher this number is, the later it will render (appearing in front of objects with lower layer values). Should only be changed directly before it's added to a parent; for changing layer after being added to a parent, see `setLayer()` below in [Functions](Objects#Functions).  
+`layer`: Number representing the order the object will be rendered and updated in. The higher this number is, the later it will render and update (appearing in front of and updating after objects with lower layer values). Should only be changed directly before it's added to a parent; for changing layer after being added to a parent, see `setLayer()` below in [Functions](Objects#Functions). A list of common layer values for objects can be found in the [global variables list](Utilities-and-Debugging#global-variables).  
 `collider`: Specifies how other objects collide with this object. See [Collision](Enemy-Attacks#collision) for more detail.  
 `collidable`: Determines whether other objects can collide with this object. See [Collision](Enemy-Attacks#collision) for more detail.  
 `active`: Whether the object updates.  
