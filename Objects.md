@@ -16,19 +16,26 @@ The essential properties of an object are its position, width and height, and pa
 `scale_origin_x`, `scale_origin_y`, `rotation_origin_x`, `rotation_origin_y`: Same rules as `origin_x` and `origin_y`, affecting where scaling and rotation originates from.  
 `parallax_x`, `parallax_y`: Numbers between 0 and 1 usually, representing how much the object will be moved when the camera moves. 0 means the object is unaffected by camera movement, and will stay in the same position on-screen regardless of it, and 1 means it will move along with the camera. By default, it is 1.  
 `cutout_left`, `cutout_top`, `cutout_right`, `cutout_bottom`: Determines a visual cut from the object if specified, in number of pixels. For example, if `cutout_top` is 5, then the object will have the top 5px of its sprite cut off.  
-`physics`: A table of values that will be automatically used to move the object when it updates. The values that can be defined in it are:  
+`physics`: A table of values that will be automatically used to move the object when it updates. All values are 0 by default. The values that can be defined in it are:  
 * `speed_x`, `speed_y`: How many pixels the object will move horizontally and vertically per frame at 30fps.  
 * `speed`: How many pixels the object will move in `direction` per frame at 30fps.  
 * `direction`: The direction the object will move in if `speed` is defined, in radians.  
+* `spin`: How much `direction` will change per frame at 30fps.  
 * `match_rotation`: If set to true, then `direction` will be updated to match the object's `rotation`.  
 * `friction`: The amount the object's `speed_x`, `speed_y`, and `speed` will be reduced by per frame at 30fps.  
 * `gravity`: The amount the object's will accelerate towards `gravity_direction` per frame at 30fps. If `speed` is defined, then `gravity` will affect it; otherwise, `gravity` affects `speed_x` and `speed_y`.  
 * `gravity_direction`: The direction the object will accelerate towards, in radians. If `speed` is defined, then `direction` will approach `gravity_direction` (or be set directly if it isn't yet defined); otherwise, `speed_x` and `speed_y` will accelerate towards the angle defined.  
 
+`graphics`: A table of values that will be automatically used to alter the object's visual properties when it updates. The values that can be defined in it are:  
+* `fade`: How much the object's alpha will approach `fade_to` per frame at 30fps. By default, it is 0, and thus `fade_to` will not be approached.  
+* `fade_to`: The alpha that the object's alpha will approach.  
+* `fade_callback`: A function, taking in `self` as an argument, that will be called when the object's alpha reaches its `fade_to` value.  
+* `grow_x`, `grow_y`: How much the object's `scale_x` and `scale_y` will change per frame at 30fps.  
+* `grow`: How much the object's scale will change per frame at 30fps (affecting both `scale_x` and `scale_y` simultaneously).  
+* `remove_shrunk`: If set to true, the object will be removed if its scale becomes 0 or negative.  
+* `spin`: How much the object's `rotation` will change per frame at 30fps.  
+
 `layer`: Visual order the object is rendered in. The higher this number is, the later it will render (appearing in front of objects with lower layer values). Should only be changed directly before it's added to a parent; for changing layer after being added to a parent, see `setLayer()` below in [Functions](Objects#Functions).  
-`fade_speed`: How much the object's alpha will approach `target_fade` per frame at 30fps. By default, it is 0, and thus `target_fade` will not be approached.  
-`target_fade`: The alpha that the object's alpha will approach.  
-`fade_callback`: A function, taking in `self` as an argument, that will be called when the object's alpha reaches its `target_fade` value.  
 `collider`: Specifies how other objects collide with this object. See [Collision](Enemy-Attacks#collision) for more detail.  
 `collidable`: Determines whether other objects can collide with this object. See [Collision](Enemy-Attacks#collision) for more detail.  
 `active`: Whether the object updates.  
@@ -46,8 +53,8 @@ All functions for objects require that you pass the object into them. While this
 `shiftOrigin(x, y)`: Moves the origin of the object while not moving the object itself.  
 `setLayer(layer)`: Sets the layer of the object. Must be used instead of changing `layer` directly.  
 `getLayer()`: Gets the layer of the object.  
-`fadeTo(target, speed, callback)`: Sets the object's `target_fade`, `fade_speed`, and `fade_callback` respectively.  
-`fadeOutAndRemove(speed)`: Set's the object's `target_fade` to 0 and `fade_speed` to the specified speed. When the object's alpha reaches 0, the object is removed.  
+`fadeTo(target, speed, callback)`: Sets `fade_to`, `fade`, and `fade_callback` respectively for the object's `graphics` table.  
+`fadeOutAndRemove(speed)`: Sets `fade_to` to 0 and `fade` to the specified speed for the object's `graphics` table. When the object's alpha reaches 0, the object is removed.  
 `setHitbox(x, y, width, height)`: Sets the object's `collider` to a new Hitbox with the provided values. See [Collision](Enemy-Attacks#collision) for more detail.  
 `getHitbox()`: Returns the coordinates and dimensions of the object's Hitbox if it exists.  
 `setScreenPos(x, y)`: Sets the object's position relative to the topleft of the screen.  
