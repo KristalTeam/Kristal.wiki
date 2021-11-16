@@ -16,8 +16,14 @@ The essential properties of an object are its position, width and height, and pa
 `scale_origin_x`, `scale_origin_y`, `rotation_origin_x`, `rotation_origin_y`: Same rules as `origin_x` and `origin_y`, affecting where scaling and rotation originates from.  
 `parallax_x`, `parallax_y`: Numbers between 0 and 1 usually, representing how much the object will be moved when the camera moves. 0 means the object is unaffected by camera movement, and will stay in the same position on-screen regardless of it, and 1 means it will move along with the camera. By default, it is 1.  
 `cutout_left`, `cutout_top`, `cutout_right`, `cutout_bottom`: Determines a visual cut from the object if specified, in number of pixels. For example, if `cutout_top` is 5, then the object will have the top 5px of its sprite cut off.  
-`speed_x`, `speed_y`: How many pixels the object will move per frame at 30fps. By default, these are 0, and are not necessary for moving objects.  
-`friction`: The amount the object's `speed_x` and `speed_y` will be reduced by per frame at 30fps.  
+`physics`: A table of values that will be automatically used to move the object when it updates. The values that can be defined in it are:  
+* `speed_x`, `speed_y`: How many pixels the object will move horizontally and vertically per frame at 30fps.  
+* `speed`: How many pixels the object will move in `direction` per frame at 30fps.  
+* `direction`: The direction the object will move in if `speed` is defined, in radians.  
+* `friction`: The amount the object's `speed_x`, `speed_y`, and `speed` will be reduced by per frame at 30fps.  
+* `gravity`: The amount the object's will accelerate towards `gravity_direction` per frame at 30fps. If `speed` is defined, then `gravity` will affect it; otherwise, `gravity` affects `speed_x` and `speed_y`.  
+* `gravity_direction`: The direction the object will accelerate towards, in radians. If `speed` is defined, then `direction` will approach `gravity_direction` (or be set directly if it isn't yet defined); otherwise, `speed_x` and `speed_y` will accelerate towards the angle defined.  
+
 `layer`: Visual order the object is rendered in. The higher this number is, the later it will render (appearing in front of objects with lower layer values). Should only be changed directly before it's added to a parent; for changing layer after being added to a parent, see `setLayer()` below in [Functions](Objects#Functions).  
 `fade_speed`: How much the object's alpha will approach `target_fade` per frame at 30fps. By default, it is 0, and thus `target_fade` will not be approached.  
 `target_fade`: The alpha that the object's alpha will approach.  
