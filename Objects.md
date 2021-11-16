@@ -134,9 +134,15 @@ As mentioned earlier, in order for new instances of objects to be recognized by 
 
 ```lua
 local object = MyObject(...)
-someParent:addChild(object) -- someParent is an already existing object that's been added to something else
+
+-- someParent is an already existing object that's been added to something else
+
+someParent:addChild(object)
+-- OR
+object:setParent(someParent)
 ```
 
 Common objects to be parents are:
 * `Game.world` for objects in the overworld. Its position will be relative to the topleft of the room the player is in.  
-* `Game.battle` for objects in battle. Its position will be relative to the topleft of the screen.
+* `Game.battle` for objects in battle. Its position will be relative to the topleft of the screen.  
+* `Game.stage` for miscellaneous objects outside of either battles or overworld. It is always present, and it's what `Game.world` and `Game.battle` are parented to. Its position will be relative to the topleft of the screen.
