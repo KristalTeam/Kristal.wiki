@@ -1,7 +1,7 @@
 # Utilities
-Kristal contains a Utils library with many functions that can be used to assist coding. Additionally, it implements the Timer, Class, and Vector-light libraries from [hump libraries](https://hump.readthedocs.io/en/latest/index.html). This page explains the usage of the functions defined within Kristal; for elaboration on the external libraries, you can read their docs.
+Kristal contains a Utils library with many functions that can be used to assist coding. Additionally, it implements the Timer, Class, and Vector-light libraries from [hump libraries](https://hump.readthedocs.io/en/latest/index.html). Timer is implemented as an [Object](Objects); this means that you create new instances of timers through `Timer()` instead of `Timer.new()`, and you don't need to manually call update on new timers (since parents automatically update their children). This also means you can't use `Timer` as a timer instance itself like the hump documentation says; instead, you'll likely want to use existing timers in objects. `Game.battle.timer` and `Game.world.timer` are examples of easily accessible Timer objects.
 
-All of the following functions are contained within the global `Utils` table, and can be called universally.
+The rest of this page details functions defined by Kristal. All of the following functions in this section are contained within the global `Utils` table, and can be called universally.
 
 `copy(table, deep)`: Returns a copy of a table. If `deep` is true, all tables within the table will be copies of themselves as well.  
 `dump(table)`: Returns a string detailing the contents of a table. Useful for debugging.  
