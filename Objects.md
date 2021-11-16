@@ -142,6 +142,10 @@ someParent:addChild(object)
 object:setParent(someParent)
 ```
 
+When an object is parented to another object, its position and layer become relative to its parent's position. Thus, when describing objects that are commonly used as parents, the wiki will often state what its position is relative to, so that children positions can be adjusted accordingly. For example, `Game.battle.arena`'s layer is 300, and its position is relative to its center; therefore, a child of the arena at `40, 40` with a layer of 1 will be positioned 40 pixels to the right of and 40 pixels below the arena's center, and it will render above the arena, since its layer is effectively 301. 
+
+However, it is worth noting that children of an object cannot render above objects that render above its parent, since the parent renders its children directly, and so they inherit its render order overall. This means that an object with a layer of 200 parented to the arena will not render above an object parented to `Game.battle` with a layer of 400; while the object's layer is effectively 500, the arena's layer is 300, and thus it will render before the object at 400. This all applies to updating too; children of an object will update before any objects with a higher layer than its parent.
+
 Common objects to be parents are:
 * `Game.world` for objects in the overworld. Its position will be relative to the topleft of the room the player is in.  
 * `Game.battle` for objects in battle. Its position will be relative to the topleft of the screen.  
