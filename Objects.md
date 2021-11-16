@@ -20,6 +20,7 @@ The essential properties of an object are its position, width and height, and pa
 * `speed_x`, `speed_y`: How many pixels the object will move horizontally and vertically per frame at 30fps.  
 * `speed`: How many pixels the object will move in `direction` per frame at 30fps.  
 * `direction`: The direction the object will move in if `speed` is defined, in radians.  
+* `match_rotation`: If set to true, then `direction` will be updated to match the object's `rotation`.  
 * `friction`: The amount the object's `speed_x`, `speed_y`, and `speed` will be reduced by per frame at 30fps.  
 * `gravity`: The amount the object's will accelerate towards `gravity_direction` per frame at 30fps. If `speed` is defined, then `gravity` will affect it; otherwise, `gravity` affects `speed_x` and `speed_y`.  
 * `gravity_direction`: The direction the object will accelerate towards, in radians. If `speed` is defined, then `direction` will approach `gravity_direction` (or be set directly if it isn't yet defined); otherwise, `speed_x` and `speed_y` will accelerate towards the angle defined.  
