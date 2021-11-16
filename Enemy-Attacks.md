@@ -86,9 +86,7 @@ Bullets are the most important part of any attack, and as such, they can be comp
 ### Generic
 Generic bullets should be spawned through `Wave:spawnBullet(sprite, x, y)`. These bullets automatically get added to `Wave.bullets`. The Bullet class has the following variables and functions:
 
-`wave`: A reference to the current Wave class that is active. Only gets set if spawned through `spawnBullet()`.  
-`speed`: The number of pixels the bullet will move per frame at 30fps. 0 by default. Automatically handled by `update()` if it is set to a value other than 0.  
-`direction`: The direction, in radians, that the bullet will move if `speed` is not 0. Defaults to the `rotation` of the object.  
+`wave`: A reference to the current Wave class that is active. Only gets set if spawned through `spawnBullet()`, and is not available in `init()`.  
 `tp`: The amount of TP the player gains from grazing the bullet.  
 `time_bonus`: The number of frames, based on 30fps, that the wave's length will be reduced by when grazing the bullet. Apparently this is a mechanic in Deltarune.  
 `damage`: Amount of damage the bullet does. If not provided, the game will calculate damage based on the enemy's `attack`.  
