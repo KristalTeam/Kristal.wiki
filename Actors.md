@@ -31,7 +31,7 @@ Many IDs are used by Kristal when certain actions are done. They are optional, a
 `battle/idle`: Idle animation when the player is in battle.  
 `battle/attack`: Used when the player attacks an enemy.  
 `battle/act`: Used when the player acts.  
-`battle/spell`: Used when the player uses a spell.
+`battle/spell`: Used when the player uses a spell.  
 `battle/item`: Used when the player uses an item.  
 `battle/spare`: Used when the player attempts to spare an enemy.  
 `battle/defend`: Used when the player defends.  
