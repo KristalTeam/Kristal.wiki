@@ -10,7 +10,7 @@ function EnemyName:init()
   super:init(self)
 
   self.name = "Enemy Name"
-  self:setCharacter("actorID")
+  self:setActor("actorID")
 end
 
 function EnemyName:onAct(battler, name)
