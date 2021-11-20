@@ -36,6 +36,7 @@ end)
 `sign(value)`: Returns -1, 0, or 1, based on the polarity of the value.  
 `approach(value, target, amount)`: If `value` is less than `target`, returns `value + amount`, otherwise it returns `value - amount`. `amount` should always be a positive number. If `value ± amount` goes past `target`, it returns `target` instead. In simple terms, it moves `value` towards `target` by `amount`, not allowing it to exceed it.  
 `lerp(a, b, t)`: Returns a value between `a` and `b`, by `100*t`%. `t` will be clamped between 0 and 1. For example, if `t` is 0.5, the function will return the value halfway between `a` and `b`. If `a` and `b` are both tables with the same number of values, return a new table with each value being lerped between `a` and `b`.  
+`clampMap(value, min_a, max_a, min_b, max_b)`: Gets the ratio `value` is at between `min_a` and `max_a`, and returns a new value with the same ratio between `min_b` and `max_b`. For example, `Utils.clampMap(5, 0,10, 20,40)` would give 30, since 5 is 50% between 0 and 10, so it returns the value 50% between 20 and 40.  
 `random(a, b, round)`: This function returns different values depending on the amount of arguments passed in:
 * If no arguments are provided, it returns a random decimal between 0 and 1.
 * If `a` is specified, it returns a random decimal between 0 and `a`.
@@ -43,9 +44,13 @@ end)
 * If `a`, `b`, and `round` are specified, it returns a random decimal between `a` and `b`, rounded to the nearest multiple of `round`.  
 
 `randomSign()`: Returns either -1 or 1 randomly.  
+`randomAxis()`: Returns a table of 2 values, representing a random polarity. The table can be either `{1,0}`, `{0,1}`, `{-1,0}`, or `{0,-1}`.  
 `filter(tbl, filter)`: Takes a table and a `function(value)` that should return a bool. Returns a new table, containing the values from `tbl` that `filter(value)` returns true for.  
 `pick(tbl, filter)`: Returns a random value from `tbl`. If `filter` is provided, returns a random value from `tbl` filtered through `filter`.  
+`pickMultiple(tbl, amount, filter)`: Returns multiple random values from `tbl`, not returning the same value more than once. If `filter` is provided, it filters the table before choosing.  
 `angle(x1, y1, x2, y2)`: Return the angle, in radians, between the points specified.  
+`angleDiff(a, b)`: Returns the difference between 2 angles, accounting for wrap-around. Will be a value between `-pi` and `pi`.  
+`dist(x1, y1, x2, y2)`: Returns the distance between 2 points.  
 `startsWith(value, prefix)`: If `value` and `prefix` are strings, it returns whether `value` starts with the string `prefix`, followed by the substring of `value` with that prefix removed. If `value` and `prefix` are numerically indexed tables, it returns whether the first values of `value` are equal to the values in `prefix`, followed by a copy of `value` with the values in `prefix` removed.
 
 # Global Variables
