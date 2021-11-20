@@ -44,12 +44,10 @@ Waves also have the following variables and functions for usage:
 `spawnSpriteTo(parent, texture, x, y, layer)`: Spawns a sprite and parents it to the specified object. Follows the same rules as `spawnSprite()`.  
 `getAttackers()`: Returns a table of enemies that the attack belongs to.
 
-Overriding functions is necessary for waves to work. It's important to note that Wave does not extend Object, which means it does not necessarily have any of the functions or variables that objects have. The following functions can be overridden:
+Overriding functions is necessary for waves to work. Wave extends Object, meaning it has the usual overridable functions like `update()` and `draw()`. The following functions can be overridden:
 
 `onStart()`: Called when the attack starts. Anything that needs to be set up at the beginning should be done here, **not in init()**.  
-`onEnd()`: Called when the attack ends.  
-`update(dt)`: Called every frame.  
-`draw()`: Called every frame.
+`onEnd()`: Called when the attack ends.
 
 There are many, many valid ways to code a wave. To give some pointers, a few examples of how you could code a wave include:
 
