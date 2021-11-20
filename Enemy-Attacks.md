@@ -136,9 +136,11 @@ There are two primary ways to use a custom soul mode. The first is by overriding
 # Collision
 Kristal provides multiple Collider classes that can be used. All of these colliders can be used for the `collider` variable of Object, and can be created anywhere. The available Collider classes are:
 
-`Hitbox(x, y, width, height, parent)`: Rectangular collision. x and y refer to the topleft of the rectangle.  
-`CircleCollider(x, y, radius, parent)`: Circular collision. x and y refer to the center of the circle.  
-`LineCollider(x1, y1, x2, y2, parent)`: Linear collision. x1, y1 and x2, y2 refer to the coordinates of the 2 points.  
+`Hitbox(parent, x, y, width, height)`: Rectangular collision. x and y refer to the topleft of the rectangle.  
+`CircleCollider(parent, x, y, radius)`: Circular collision. x and y refer to the center of the circle.  
+`LineCollider(parent, x1, y1, x2, y2)`: Linear collision. x1, y1 and x2, y2 refer to the coordinates of the 2 points.  
+`PointCollider(parent, x, y)`: Singular point collision. x and y refer to the coordinates of the point.  
+`PolygonCollider(parent, points)`: Polygon collision. `points` is a table of a series of tables with 2 values each, referring to the coordinates of each point of the polygon.  
 `ColliderGroup(parent, colliders)`: A group of colliders. `colliders` is a table of other Collider instances.
 
 Variables and functions that all colliders can use:
