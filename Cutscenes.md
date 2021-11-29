@@ -54,7 +54,7 @@ Cutscenes have several variables and functions available to them, as well as spe
 `shakeCamera(x, y)`: Shakes the camera. Returns a function that waits until the camera stops shaking.  
 `detachCamera()`: Makes the camera stop following the party leader.  
 `attachCamera(time)`: Makes the camera reattach to the party leader, panning to them. Returns a function that waits until the camera finishes panning.  
-`setSpeaker(actor)`: Sets the specified actor to be the currently talking character. `actor` can refer to either a Character instance or an ActorSprite instance.  
+`setSpeaker(actor)`: Sets the specified actor to be the current speaker, used for textboxes. `actor` can refer to either an actor ID, a Character instance, or an actor's data.  
 `panTo(...)`: Pans the camera. The function takes multiple possible kinds of arguments:
 * If the first two arguments are numbers, it will pan to the specified coordinates.  
 * If the first argument is a string, it will pan to a marker with that name.  
