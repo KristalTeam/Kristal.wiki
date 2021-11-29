@@ -1,20 +1,112 @@
-# Making a cutscene
+# Making a Cutscene
 
-isn't complete yet so i'm not gonna do this rn
+Cutscenes are ways to make scripted events play out in a controlled manner. They can be used in either battles or the overworld. Battle cutscenes go in `scripts/battle/cutscenes`, and overworld cutscenes go in `scripts/world/cutscenes`.
+
+Cutscene files can be made one of 2 ways. The first is to return a function that takes `cutscene` as an argument. The `cutscene` variable refers to the current Cutscene instance for the function, and is what would be used to execute actions. An example of this type of cutscene would be:
+
+```lua
+return function(cutscene)
+  cutscene:wait(1) -- waits 1 second
+  cutscene:endCutscene() -- ends the cutscene
+end
+```
+
+The second way to make a cutscene is to return a table, with indexes referring to cutscene IDs (elaborated on later), and the values each being a function similar to the one above. This is useful for defining many cutscenes within one file, so you don't have to make a new file for each one. An example of this type would be:
+
+```lua
+return {
+  id_a = function(cutscene)
+    cutscene:wait() -- waits 1 frame
+    -- it isn't necessary to call endCutscene() manually,
+    -- as it'll be called when the game reaches the end of the function
+  end,
+  id_b = function(cutscene, var) -- cutscenes can have arguments passed into them
+    cutscene:wait(var)
+  end
+}
+```
+
+Cutscenes have several variables and functions available to them, as well as special functions depending on whether the cutscene is an overworld cutscene or a battle cutscene.
+
+### Common
+
+`finished_callback`: A function that, if defined, will be called when the cutscene ends.  
+`wait(seconds)`: If `seconds` is a number, pause the cutscene for the specified amount of seconds. If `seconds` is a function, then it will wait until the function ends, if the function supports this. Some cutscene functions will return functions to define how long they last; passing these functions into `wait()` will pause the cutscene until the function is done. If such a function returns a wait function and additional values, then `wait()` will return the additional values when it completes. For example, the overworld cutscene `choicer()` function returns a function that waits for the choice, and the value that was chosen; thus, `choice = cutscene:wait(cutscene:choicer(...))` will retrieve the value chosen once a choice is made.  
+`pause()`: Pauses the cutscene indefinitely.  
+`resume()`: Resumes the cutscene if it was paused.  
+`endCutscene()`: Ends the cutscene.  
+
+### Overworld
+
+`getCharacter(id, index)`: Gets a PartyMember with the specified ID. If `index` is defined, then it will return the `index`th number of that type of party member (eg. if you have 3 Ralseis in your party and you call `cutscene:getCharacter("ralsei", 2)`, it will return the second Ralsei).  
+`getMarker(name)`: Gets a marker with the specified name. See [Overworld](Overworld) for more details.  
+`detachFollowers()`: Makes followers stop following the party leader.  
+`attachFollowers(return_speed, facing)`: Makes followers start following the party leader, approaching their positions at `return_speed`, and facing in the direction specified by `facing` afterwards, if defined. Returns a function to wait until the followers reach their intended positions.  
+`resetSprites(): Resets the sprites of all party members.  
+`resetSprite(chara)`: Resets the sprite of the specified character, where `chara` is either a string referring to a party member ID, or a Character instance.  
+`look(chara, dir)`: Makes the character face in the direction specified.  
+`walkTo(chara, x, y, speed, facing)`: Makes the character walk towards the specified coordinates. Returns a function to wait until the character reaches their intended position.  
+`setSprite(chara, sprite, speed)`: Sets the character's sprite to the specified path. If `speed` is defined, play the sprite's animation (automatically looping).  
+`setAnimation(chara, anim)`: Sets the character's sprite to the specified animation (see `setAnimation()` for [sprites](Asset-Management) for detail about the animation argument). Returns a function that waits until the animation is finished, if it doesn't loop.  
+`spin(chara, speed)`: Spins the character.  
+`slideTo(chara, x, y, speed)`: Moves the character to the specified coordinates without changing facing direction. Returns a function that waits until the character reaches their intended position.  
+`shakeCharacter(chara, x, y)`: Shakes the character. Returns a function that waits until the character stops shaking.  
+`shakeCamera(x, y)`: Shakes the camera. Returns a function that waits until the camera stops shaking.  
+`detachCamera()`: Makes the camera stop following the party leader.  
+`attachCamera(time)`: Makes the camera reattach to the party leader, panning to them. Returns a function that waits until the camera finishes panning.  
+`setSpeaker(actor)`: Sets the specified actor to be the currently talking character. `actor` can refer to either a Character instance or an ActorSprite instance.  
+`panTo(...)`: Pans the camera. The function takes multiple possible kinds of arguments:
+* If the first two arguments are numbers, it will pan to the specified coordinates.  
+* If the first argument is a string, it will pan to a marker with that name.  
+* If the first argument is a Character instance, it will pan to that character.  
+
+The argument after the previously used arguments refers to the time it will take for the camera to pan to its target, and the argument after that will be a function that gets called when the camera reaches its destination. Returns a function that will wait until the camera reaches its destination.  
+`text(text, portrait, actor, options)`: Creates a textbox. Optionally, `portrait` refers to the sprite used for the textbox, `actor` refers to the actor that is speaking, and `options` is a table of extra information the textbox uses. `options` can contain the following fields:
+* `top`: If true, makes the textbox spawn at the top of the screen.  
+* `wait`: If false, the cutscene will pause indefinitely when the textbox spawns.  
+If `options.wait` is either not defined or true, then return a function that waits until the textbox is continued, and the Textbox instance used.  
+`choicer(choices, options)`: Creates a textbox with choices. `choices` is a table of strings, referring to each option available, and `options` is a table of extra information, same as `text()`. Returns a function that waits until a choice is made, and the numerical index of the choice that was chosen.  
+`alignFollowers`, `keepFollowerPositions`: TO-DO: document these (probably after [Overworld](Overworld) is redocumented)  
+
+### Battle
+
+TO-DO: this
+
+# Starting Cutscenes
+
+TO-DO: this
 
 # In-text commands
 
-When making dialog in Kristal, you're able to input commands directly within the string, with the format of `[command:argument]`. The available commands are as follows:
+When making text in Kristal, you're able to input commands directly within the string, with the format of `[command:argument]`. These commands will affect all characters after their use. Some of these commands function anywhere, while others only function within textbox dialogue.
 
-`color`: Lets you change the color of characters after the command. Accepts 3 possible arguments:
+### Common
+
+`color`: Changes the color of the text. Accepts 3 types of arguments:
 * A string representing a color name. Valid color names are `red`, `blue`, `yellow`, `green`, `white`, `black`, `purple`, `maroon`, `pink`, and `lime`.  
 * `reset`, which resets text color back to normal.  
-* `#ffffff` or any hex code. The `#` is optional.
+* `#ffffff` or any hex code. The `#` is optional.  
 
-`speed`: Affects how fast the speed progresses. The argument is a multiplier to default speed (`[speed:1]` resets the dialog's speed to normal).
+`font`: Changes the font of the text. See [Fonts](Asset-Management) for more detail (TO-DO: make someone else write that because i don't want to).  
+`style`: Changes the style of the text. The available styles are:
+* `none`: Text with no special effects.  
+* `menu`: Text with a black shadow effect.  
+* `dark`: Text with a gradient shadow effect, and a gradient for its color if color is not white. Used for all cutscene text by default.  
+* `dark_menu`: Text with a dark purple shadow effect.  
+* `GONER`: Text with a glowy outline.  
 
-`instant`: Makes the textbox advance immediately. Takes no arguments.
+`shake`: Makes the text shake. The argument is the intensity of the shaking.  
 
-`stopinstant`: Stops the textbox from advancing immediately if `instant` was called earlier. Takes no arguments.
+### Dialogue
 
-`wait`: Pauses the text progressing. The argument is the number of characters to wait; in other words, it pauses for as long as it would take to type x characters at the current speed.
+`speed`: Affects how fast the text progresses. The argument is a multiplier to default speed (`[speed:1]` resets the dialog's speed to normal).  
+`instant`: Makes the textbox advance immediately. Takes no arguments.  
+`stopinstant`: Stops the textbox from advancing immediately if `instant` was called earlier. Takes no arguments.  
+`wait`: Pauses the text progressing. The argument is the number of characters to wait; in other words, it pauses for as long as it would take to type x characters at the current speed.  
+`voice`: Changes the voice sound used for the text. Accepts 3 types of arguments:
+* A string representing the path to a sound effect.  
+* `none`, which makes the text not play any sound.  
+* `reset`, which makes the text play the sound associated with its character.  
+
+`noskip`: Determines whether the player is allowed to skip the text. The argument refers to whether to enable or disable the command.  
+`spacing`: Determines the spacing between letters for the text. The argument is the number of pixels between characters.  
