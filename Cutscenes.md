@@ -38,7 +38,7 @@ Cutscenes have several variables and functions available to them, as well as spe
 
 ### Overworld
 
-`getCharacter(id, index)`: Gets a PartyMember with the specified ID. If `index` is defined, then it will return the `index`th number of that type of party member (eg. if you have 3 Ralseis in your party and you call `cutscene:getCharacter("ralsei", 2)`, it will return the second Ralsei).  
+`getCharacter(id, index)`: Gets a Character with the specified ID. If `index` is defined, then it will return the `index`th number of that type of character (eg. if you have 3 Ralseis in your party and you call `cutscene:getCharacter("ralsei", 2)`, it will return the second Ralsei).  
 `getMarker(name)`: Gets a marker with the specified name. See [Overworld](Overworld) for more details.  
 `detachFollowers()`: Makes followers stop following the party leader.  
 `attachFollowers(return_speed, facing)`: Makes followers start following the party leader, approaching their positions at `return_speed`, and facing in the direction specified by `facing` afterwards, if defined. Returns a function to wait until the followers reach their intended positions.  
