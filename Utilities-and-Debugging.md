@@ -76,6 +76,9 @@ Outside of the Utils library, Kristal also has several global variables that can
 * `above_bullets`: 800
 * `top`: 1000
 
+`PALETTE`: A table of colors used throughout the game. The colors defined are as follows:
+* `action_strip`: Used by the Action Bar during battles.  
+
 `DEBUG_RENDER`: A boolean toggled by a debug keybind that enables showing hitboxes of bullets, the player, and the arena. Can be used in code to render things for debug purposes.
 
 # Debugging
