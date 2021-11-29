@@ -19,6 +19,13 @@
 [Global variables](Utilities-and-Debugging#global-variables)  
 [Debugging](Utilities-and-Debugging#debugging)
 
+## [**Actors**](Actors)
+[Making an actor](Actors#making-an-actor)  
+[Default animations](Actors#default-animations)
+
+## [**Party Members**](Party-Members)
+[Creating a party member](Party-Members#creating-a-party-member)
+
 ## [**Overworld**](Overworld)
 [Making rooms](Overworld#making-rooms)  
 [Using rooms in your mod](Overworld#using-rooms-in-your-mod)
@@ -26,13 +33,6 @@
 ## [**Cutscenes**](Cutscenes)
 [Making a cutscene](Cutscenes#making-a-cutscene)  
 [In-text commands](Cutscenes#in-text-commands)
-
-## [**Actors**](Actors)
-[Making an actor](Actors#making-an-actor)  
-[Default animations](Actors#default-animations)
-
-## [**Party Members**](Party-Members)
-[Creating a party member](Party-Members#creating-a-party-member)
 
 ## [**Encounters**](Encounters)
 [Making an encounter](Encounters#making-an-encounter)  
