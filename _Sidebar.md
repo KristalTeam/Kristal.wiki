@@ -51,4 +51,5 @@
 [Collision](Enemy-Attacks#collision)
 
 ## [**Items and Spells**](Items-and-Spells)
-[Defining a spell](Spells#defining-a-spell)
+[Types of Items](Items-and-Spells#types-of-items)  
+[Defining a spell](Items-and-Spells#defining-a-spell)
