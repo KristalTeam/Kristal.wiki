@@ -1,14 +1,18 @@
 ### _Before reading this page, it is recommended to read [Objects](Objects) first._
 
 # Sprites, and the Sprite Object
-Sprites are a necessary concept to understand for Kristal mod development; nearly every single object involves a sprite, or multiple, in some way. Usage of sprites is aided by the Sprite object, a generic object that can be added to other objects, responsible for rendering images, with tons of configuration available.
+Sprites are a necessary concept to understand for Kristal mod development; nearly every single object involves a sprite, or multiple, in some way. Usage of sprites is aided by the Sprite object, a generic Object that can be added to other objects, responsible for rendering images, with tons of configuration available.
 
 A Sprite is instantiated by calling `Sprite(texture, x, y, width, height, path)`. `texture` represents the path to the image, and `x` and `y` represent the coordinates of where the sprite spawns. `width` and `height` define how large the game considers the sprite; if not defined, the game will default to the image's dimensions. `path`, if provided, refers to the path to get to `texture`, and is used by other functions such as `getPath()`. For example, to make a sprite with an image located at `assets/sprites/subfolder/sub2/idle.png`, you could call either `Sprite("subfolder/sub2/idle", ...)` or `Sprite("idle", ..., "subfolder/sub2")`.
 
 Sprites will automatically gather a set of images under the correct conditions. If a series of images has a number at the end of each image, then Kristal will consider these all to be an animation of one texture. For example, with the images `idle_1.png`, `idle_2.png`, and `idle_3.png`, calling `Sprite("idle", ...)` will create an animation that's ready to play those 3 images. Note that because Lua is 1-indexed, an image with the name `idle_0.png` will not be detected for animations.
 
-Sprites have many functions available to use, making them very powerful objects. These functions are:
+Sprites have many variables and functions available to use, making them very powerful objects. These are:
 
+`color_mask`: A table of RGB. When `color_mask_alpha` is greater than 0, this color will be overlaid on top of the sprite.  
+`color_mask_alpha`: The alpha of the sprite's color masking. Defaults to 0.  
+`wrap_texture_x`, `wrap_texture_y`: Whether the image repeats horizontally and vertically, respectively. Defaults to false.  
+`frame`: If the sprite is an animation, refers to the current frame number of the animation.  
 `getTexture()`: Returns the current texture of the sprite.  
 `getPath(name)`: Returns the path up to the current texture, or up to `name` if specified, relative to the sprite's `path` (or simply `assets/sprite` if `path` was not defined).  
 `setTexture(texture, keep_anim)`: Sets the sprite's texture to the specified path, requiring full path and suffixes like numbers (so, continuing from previous example, you would need to call `setTexture("subfolder/sub2/idle_1")` instead of `setTexture("idle_1")` or `setTexture("subfolder/sub2/idle")`. If `keep_anim` is set to true, the sprite will continue animating if it already is; otherwise, the animation will stop.  
