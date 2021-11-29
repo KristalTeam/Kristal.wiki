@@ -42,7 +42,7 @@ Cutscenes have several variables and functions available to them, as well as spe
 `getMarker(name)`: Gets a marker with the specified name. See [Overworld](Overworld) for more details.  
 `detachFollowers()`: Makes followers stop following the party leader.  
 `attachFollowers(return_speed, facing)`: Makes followers start following the party leader, approaching their positions at `return_speed`, and facing in the direction specified by `facing` afterwards, if defined. Returns a function to wait until the followers reach their intended positions.  
-`resetSprites(): Resets the sprites of all party members.  
+`resetSprites()`: Resets the sprites of all party members.  
 `resetSprite(chara)`: Resets the sprite of the specified character, where `chara` is either a string referring to a party member ID, or a Character instance.  
 `look(chara, dir)`: Makes the character face in the direction specified.  
 `walkTo(chara, x, y, speed, facing)`: Makes the character walk towards the specified coordinates. Returns a function to wait until the character reaches their intended position.  
