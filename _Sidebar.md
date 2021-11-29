@@ -50,7 +50,5 @@
 [Soul](Enemy-Attacks#soul)  
 [Collision](Enemy-Attacks#collision)
 
-## [**Items**](Items)
-
-## [**Spells**](Spells)
+## [**Items and Spells**](Items-and-Spells)
 [Defining a spell](Spells#defining-a-spell)
