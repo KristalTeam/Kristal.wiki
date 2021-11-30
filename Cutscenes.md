@@ -7,7 +7,7 @@ Cutscene files can be made one of 2 ways. The first is to return a function that
 ```lua
 return function(cutscene)
   cutscene:wait(1) -- waits 1 second
-  cutscene:endCutscene() -- ends the cutscene
+  -- cutscene ends
 end
 ```
 
@@ -17,8 +17,7 @@ The second way to make a cutscene is to return a table, with indexes referring t
 return {
   id_a = function(cutscene)
     cutscene:wait() -- waits 1 frame
-    -- it isn't necessary to call endCutscene() manually,
-    -- as it'll be called when the game reaches the end of the function
+    cutscene:endCutscene() -- ends the cutscene manually
   end,
   id_b = function(cutscene, var) -- cutscenes can have arguments passed into them
     cutscene:wait(var)
@@ -92,7 +91,12 @@ If `options.wait` is either not defined or true, then return a function that wai
 
 # Starting Cutscenes
 
-TO-DO: this
+Cutscenes are started by calling specific functions from either `Game.world` or `Game.battle`, depending on the type of cutscene. The functions that start cutscenes are:
+
+`World:startCutscene(group, id, ...)`: Starts a cutscene. `group` refers to the file path for the cutscene file, relative to `scripts/world/cutscenes`. If that file has multiple functions within it, then `id` refers to the specific cutscene ID; otherwise, `id` is treated as part of `...`. `...` will be passed into the cutscene function as arguments.  
+`World:showText(text, after)`: Starts a cutscene that spawns textboxes. `text` is a table of tables, with each table containing a list of arguments correlating to what would be passed into `WorldCutscene:text()`. `after` is a function that, if defined, will be run after the cutscene.  
+`Battle:startCutscene(group, id, ...)`: Starts a cutscene relative to `scripts/battle/cutscenes`, same as `World:startCutscene()`.  
+`Battle:startActCutscene(group, id, dont_finish)`: Starts a cutscene that will set the state to the next action when finished, passing in the current action user and target into the cutscene function. By default, `dont_finish` is false, which will cause the current action to finish properly when the cutscene ends as well.  
 
 # In-text commands
 
