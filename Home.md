@@ -4,8 +4,6 @@ Kristal is a powerful [Deltarune](https://deltarune.com/) fangame and battle eng
 
 To find mods to play, get help with creating, or just talk about the engine, check out the [Kristal Discord](https://discord.gg/8ZGuKXJE2C)!
 
-For Undertale battles, check out [Create Your Frisk](https://www.reddit.com/r/Unitale/comments/akhrcs/download_links_guides_and_help_for_unitale_and/), the Undertale battle engine which inspired the creation of this one.
-
 Mods can be placed either inside the Kristal directory itself (in `kristal/mods`) or at `AppData/roaming/LOVE/kristal/mods`.
 
 ### _Coding experience is required for making mods with Kristal._
