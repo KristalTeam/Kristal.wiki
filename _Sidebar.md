@@ -1,6 +1,10 @@
 ## [**Home**](Home)
 [Index](Home#index)
 
+## [**Playing Kristal**](Playing-Kristal)
+[Installing and playing mods](Playing-Kristal#installing-and-playing-mods)  
+[Game options](Playing-Kristal#game-options)  
+
 ## [**Basic Setup**](Basic-Setup)
 [File structure](Basic-setup#file-structure)  
 [mod.json](Basic-Setup#modjson)
