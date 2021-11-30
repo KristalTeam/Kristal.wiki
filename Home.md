@@ -4,13 +4,12 @@ Kristal is a powerful [Deltarune](https://deltarune.com/) fangame and battle eng
 
 To find mods to play, get help with creating, or just talk about the engine, check out the [Kristal Discord](https://discord.gg/8ZGuKXJE2C)!
 
-Mods can be placed either inside the Kristal directory itself (in `kristal/mods`) or at `AppData/roaming/LOVE/kristal/mods`.
-
 ### _Coding experience is required for making mods with Kristal._
 
 # Index
 
 ### General
+* [Playing Kristal](Playing-Kristal): Explains how to install Kristal mods, and what options do.
 * [Basic Setup](Basic-Setup): Describes how Kristal mods are structured.
 * [Objects](Objects): How to create and use objects.
 * [Asset Management](Asset-Management): Describes how to utilize assets within a mod, such as sprites and sound.
