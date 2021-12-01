@@ -98,7 +98,7 @@ Additionally, some functions can be extended for extra functionality:
 `unload()`: Called when the map is exited.  
 `update(dt)`: Called every frame, before any objects have been updated.  
 `draw()`: Called every frame, after all objects have been drawn.  
-`loadObject(name, data)`: Called for every object in the `objects` layer of a room. `name` is the name of the object, and `data` is a list of all of its properties. Responsible for loading all objects in a room; make sure to call `super:loadObject(self, name, data)` if overridden.
+`loadObject(name, data)`: Called for every object in the `objects` layer of a room. `name` is the name of the object, and `data` is a list of all of its properties. Returns the object that was loaded, if it loaded successfully. Responsible for loading all objects in a room; make sure to call `super:loadObject(self, name, data)` if overridden.
 
 # `Game.world` Functions
 `Game.world` is a globally existing instance of the World object, responsible for keeping track of everything overworld related. It too has several variables and functions for usage; these functions can be called anywhere, though they're intended only for use in the overworld.
