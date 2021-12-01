@@ -20,7 +20,7 @@ Additionally, there are several extensions to Event that exist for conveniently 
 * `map`: The name of the map to load.  
 
 `Readable(x, y, width, height, text)` (`readable`): Creates a region that can be interacted with to start a text cutscene. When created through code, `text` should be a table of strings for dialogue. The shape needs to be a rectangle, and should define the following custom properties:
-* `text` OR `text1`, `text2`, ...: Strings for dialogue. If a series is defined with `text1`, `text2`, etc, then the cutscene will have multiple textboxes, one for each string.  
+* `text` OR `text1`, `text2`, etc: Strings for dialogue. If a series is defined with `text1`, `text2`, etc, then the cutscene will have multiple textboxes, one for each string.  
 
 `Script(data)` (`script`): Creates a region that starts a world cutscene, passing in the script object itself and the player that triggered it as arguments (see [Cutscenes](Cutscenes) for more detail). Should not be created through code. The shape needs to be a rectangle, and should define the following custom properties:
 * `script`: The file path to the cutscene, relative to `scripts/world/cutscenes`. The file must return a function, as opposed to a table of functions.  
@@ -33,7 +33,7 @@ Additionally, there are several extensions to Event that exist for conveniently 
 * `sprite` OR `animation`: If `sprite` is defined, the NPC's sprite will be set to path specified. Otherwise, if `animation` is defined, the NPC's sprite will be set to the animation with the ID specified, if the actor has it defined.  
 * `facing`: An optional property, defining the initial facing direction of the NPC.  
 * `solid`: An optional property, defining whether the NPC is solid.  
-* `script` OR `text` OR `text1`, ...: Optional properties, defining cutscenes for the NPC. If `script` is defined, then interacting with the NPC will start a cutscene with the file path defined, relative to `scripts/world/cutscenes`, passing in the NPC itself, the player that triggered it, and the facing direction of the player as arguments. Otherwise, if `text` or a series of `text1`, `text2`, etc is defined, then interacting with the NPC will start a text cutscene.  
+* `script` OR `text` OR `text1`, etc: Optional properties, defining cutscenes for the NPC. If `script` is defined, then interacting with the NPC will start a cutscene with the file path defined, relative to `scripts/world/cutscenes`, passing in the NPC itself, the player that triggered it, and the facing direction of the player as arguments. Otherwise, if `text` or a series of `text1`, `text2`, etc is defined, then interacting with the NPC will start a text cutscene.  
 
 `ChaserEnemy(actor, x, y, properties)`: Creates an enemy that can be used to start an encounter. When created through code, `actor` should refer to the ID of the actor to use, `x` and `y` should refer to the NPC's position, and `properties` should be a table of data, matching properties that can be defined by the shape in the map. The shape should be either a point or a rectangle, and should define the following custom properties:
 * `actor`: The ID of the actor to use.  
