@@ -1,0 +1,83 @@
+# File Structure
+
+Files in Kristal mods need to follow a specific structure to be loaded properly. The following folders describe what kinds of files should go where.
+
+`assets`: All sprites and sounds go in this folder. This folder is subdivided into `fonts`, `music`, `sounds`, and `sprites`. _All_ textures go inside `assets/sprites`, regardless of how they're used (with the exception of `preview.png`, which goes in the mod base).  
+`scripts`: All code files go in this folder. This folder is subdivided into `battle`, `world`, `objects`, and `data`, which can have further subdivision. The rest of the wiki will detail where files go and how to use them.  
+
+Additionally, some files go in the mod base:
+
+`mod.json`: Contains data Kristal uses to load the mod.  
+`mod.lua`: Defines global functions and variables used throughout the mod.  
+`preview.png`: Optional image used on the mod loader screen, when hovering over the mod. Can be a series of images for an animation.  
+`preview.lua`: Optional .lua file used on the mod loader screen, when hovering over the mod. See [the example preview](https://github.com/SylviBlossom/kristal/blob/main/mods/previewtest/preview.lua) for an example of what this could look like.  
+`icon.png`: Optional image used for the icon of the mod on the mod loader screen. Can be a series of images for an animation.  
+
+If neither `preview.png` or `preview.lua` are provided, the mod loader will display the usual background instead.
+
+# mod.json and mod.lua
+
+`mod.json` is the file that contains the data relevant to initially loading your mod. See [the example mod](https://github.com/SylviBlossom/kristal/blob/main/mods/example/mod.json) for an example of how to format it. The following fields are used by Kristal:
+
+`name`: The name that appears in the mod loader to represent your mod. Defaults to the name of the folder if unspecified.  
+`subtitle`: An optional short description of your mod that will display below the name.  
+`map`: The name of the .lua file representing the first room of your mod. If you want to start in `scripts/world/maps/alley.lua`, for example, this field would be `alley`.  
+`encounter`: The name of the .lua file representing an encounter. Overrides `map` if defined. Either this or `map` needs to be defined for a mod to load.  
+`party`: An array of strings, containing a list of party members that your mod starts with. Each string refers to the ID of a party member (see [Party Members](Party-Members) for more detail.).  
+`transition`: A boolean value that determines whether your mod will start with the Kris and Susie falling into the dark world. False by default.  
+`hidden`: If true, the mod will not appear in the mod list.  
+
+`mod.lua` is an optional file that will be run when the mod is loaded. It can define functions inside the global `Mod` table, which can be called later during specific Kristal functions. A basic mod.lua file looks something like this:
+
+```lua
+function Mod:init()
+  print("mod loaded!")
+  -- could set global variables here, or initialize hooks, or whatever you like
+end
+```
+
+The following functions are functions that can be defined:
+
+`init()`: Called when the mod loads.  
+`save(data)`: Called when the game is saved. `data` is a table containing all [save data](Mod-Information#save-data) for the save.  
+`load(data, index)`: Called when the game loads a save. `data` is a table containing all save data for the save, and `index` is the index of the file chosen, if the mod has save files; if it doesn't, then `index` will always be 1.  
+`preUpdate(dt)`: Called every frame, before anything else updates. If this returns `true`, then nothing else will update.  
+`postUpdate(dt)`: Called every frame, after everything else updates.  
+`preDraw()`: Called every frame, before anything else draws. If this returns `true`, then nothing else will draw.  
+`postDraw()`: Called every frame, after everything else draws.  
+`onKeyPressed(key)`: Called every time a key is pressed.  
+`onRegistered()`: Called after all mod scripts have been loaded. There are also several similar functions that get called when specific categories of scripts have finished loading; these are:
+* `onRegisterObjects()`  
+* `onRegisterActors()`  
+* `onRegisterItems()`  
+* `onRegisterSpells()`  
+* `onRegisterEncounters()`  
+* `onRegisterEnemies()`  
+* `onRegisterWaves()`  
+* `onRegisterBullets()`  
+* `onRegisterCutscenes()`  
+* `onRegisterMaps()`  
+
+`loadObject(world, name, data)`: Called every time an overworld object loads. `world` refers to the current `Game.world` instance, `name` is the name of the object, and `data` is a table of the object's properties. If this returns `true`, the object is considered successfully loaded. See [Making Rooms](Overworld#objects) for more detail.  
+`getActionButtons(battler, types)`: Called for each party member when the game retrieves the list of action buttons for the member for battle. `battler` is an instance of the PartyBattler, and `types` is a table of strings referring to the list of actions the battler would normally have. Returning a table of strings will cause the battler passed into the function to have the action buttons specified by the table (eg. returning `{"act", "defend"}` if `battler.chara.id` is `kris` will make it so Kris only has ACT and DEFEND buttons in battles). This is not necessary for basic action bars; see [Party Members](Party-Members) for more detail.  
+
+# Save Data
+
+Every mod keeps track of a play session in a save file. Kristal automatically saves and loads certain information, most of which are kept track of in the global `Game` table. The fields that the game saves and loads to `Game` are:
+
+`chapter`: The chapter number of the mod. Used to change game behavior (eg. stats are changed, some sprites are different, etc).  
+`name`: The name of the save file.  
+`level`: The level of the save file.  
+`playtime`: How long the mod has been played.  
+`room_name`: The name of the room the save file starts in.  
+`room_id`: The internal name of the room the save file starts in, used to load the room (see [Overworld](Overworld) for more detail).  
+`gold`: The amount of gold on the save file.  
+`xp`: The amount of experience on the save file. Unused by default.  
+`level_up_count`: The amount of level ups needed for certain party members to get stat boosts from winning battles by fighting.  
+`inventory`: A table of the save file's inventory. See [Inventory](Items-and-Spells#inventory) for more information.  
+`flags`: A table of any extra information the mod wants to store.  
+
+To use flags, you can use:
+
+`Game:setFlag(flag, value)`: Sets a save data flag to the specified value.  
+`Game:getFlag(flag, default)`: Gets a save data flag for the current room, returning `default` if the flag doesn't exist.
