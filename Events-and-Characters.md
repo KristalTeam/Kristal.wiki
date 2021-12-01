@@ -35,7 +35,7 @@ Additionally, there are several extensions to Event that exist for conveniently 
 * `solid`: An optional property, defining whether the NPC is solid.  
 * `script` OR `text` OR `text1`, etc: Optional properties, defining cutscenes for the NPC. If `script` is defined, then interacting with the NPC will start a cutscene with the file path defined, relative to `scripts/world/cutscenes`, passing in the NPC itself, the player that triggered it, and the facing direction of the player as arguments. Otherwise, if `text` or a series of `text1`, `text2`, etc is defined, then interacting with the NPC will start a text cutscene.  
 
-`ChaserEnemy(actor, x, y, properties)`: Creates an enemy that can be used to start an encounter. When created through code, `actor` should refer to the ID of the actor to use, `x` and `y` should refer to the NPC's position, and `properties` should be a table of data, matching properties that can be defined by the shape in the map. The shape should be either a point or a rectangle, and should define the following custom properties:
+`ChaserEnemy(actor, x, y, properties)` (`enemy`): Creates an enemy that can be used to start an encounter. When created through code, `actor` should refer to the ID of the actor to use, `x` and `y` should refer to the NPC's position, and `properties` should be a table of data, matching properties that can be defined by the shape in the map. The shape should be either a point or a rectangle, and should define the following custom properties:
 * `actor`: The ID of the actor to use.  
 * `encounter`: The ID of the encounter that this enemy will start upon collision.  
 * `path`: An optional property, referring to the name of the path shape the enemy will follow.  
@@ -45,9 +45,17 @@ Additionally, there are several extensions to Event that exist for conveniently 
 * `chasedist`: If `chase` is true, this is a number defining the distance (in pixels) that the enemy can see the player from (defaulting to 200).  
 * `chasespeed`: If `chase` is true, this is a number defining the speed (in pixels per frame at 30fps) that the enemy will chase the player (defaulting to 9)
 
-`TreasureChest(x, y, properties)`: Creates a chest that can contain either money or an item. When created through code, `x` and `y` should refer to the chests' position, and `properties` should be a table of data, matching properties that can be defined by the shape in the map. The shape should be either a point or a rectangle, and should define the following custom properties:
+`TreasureChest(x, y, properties)` (`chest`): Creates a chest that can contain either money or an item. When created through code, `x` and `y` should refer to the chests' position, and `properties` should be a table of data, matching properties that can be defined by the shape in the map. The shape should be either a point or a rectangle, and should define the following custom properties:
 * `item` OR `money`: If `item` is defined, then interacting with the chest will give an item with the matching ID to the party. Otherwise, if `money` is defined, then interacting with the chest will give that amount of gold to the party.  
 
 `Outline(data)` (`outline`): Creates a region that will cause characters inside it to display an outline that displays over other objects. Should not be created through code. The shape must be a rectangle, and does not need any custom properties defined.  
 `Silhouette(data)` (`silhouette`): Creates a region that will cause characters inside it to display a transparent silhouette that displays over other objects. Should not be created through code. The shape must be a rectangle, and does not need any custom properties defined.  
 `Savepoint(data)` (`savepoint`): Creates a savepoint. Should not be created through code. The shape must be a rectangle, and does not need any custom properties defined.
+
+# Characters
+
+TO-DO
+
+# Battle Areas
+
+TO-DO
