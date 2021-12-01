@@ -45,9 +45,9 @@ Additionally, there are several extensions to Event that exist for conveniently 
 * `chasedist`: If `chase` is true, this is a number defining the distance (in pixels) that the enemy can see the player from (defaulting to 200).  
 * `chasespeed`: If `chase` is true, this is a number defining the speed (in pixels per frame at 30fps) that the enemy will chase the player (defaulting to 9)
 
-`Outline(data)` (`outline`): Creates a region that will cause characters inside it to display an outline that displays over other objects. Should not be created through code. The shape must be a rectangle, and does not need any custom properties defined.  
-`Silhouette(data)` (`silhouette`): Creates a region that will cause characters inside it to display a transparent silhouette that displays over other objects. Should not be created through code. The shape must be a rectangle, and does not need any custom properties defined.  
 `TreasureChest(x, y, properties)`: Creates a chest that can contain either money or an item. When created through code, `x` and `y` should refer to the chests' position, and `properties` should be a table of data, matching properties that can be defined by the shape in the map. The shape should be either a point or a rectangle, and should define the following custom properties:
 * `item` OR `money`: If `item` is defined, then interacting with the chest will give an item with the matching ID to the party. Otherwise, if `money` is defined, then interacting with the chest will give that amount of gold to the party.  
 
+`Outline(data)` (`outline`): Creates a region that will cause characters inside it to display an outline that displays over other objects. Should not be created through code. The shape must be a rectangle, and does not need any custom properties defined.  
+`Silhouette(data)` (`silhouette`): Creates a region that will cause characters inside it to display a transparent silhouette that displays over other objects. Should not be created through code. The shape must be a rectangle, and does not need any custom properties defined.  
 `Savepoint(data)` (`savepoint`): Creates a savepoint. Should not be created through code. The shape must be a rectangle, and does not need any custom properties defined.
