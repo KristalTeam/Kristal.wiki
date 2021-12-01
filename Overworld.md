@@ -30,21 +30,27 @@ Additionally, most shapes placed will need properties changed or defined for the
 The following subsections describe the names of layers that Kristal will read from, and what they do.
 
 ### `collision`
-This layer defines the solid collision of the room. All shapes on this layer will be solid to all characters.
+Defines the solid collision of the room. All shapes on this layer will be solid to all characters.
 
 ### `markers`
-This layer will be used to indicate significant points for rooms, such as room transition entry points, the start position when you spawn in the room or load the room from a save, and others. Each marker should be either a rectangle or a point. If the position is a rectangle, the position will be the center of the rectangle; otherwise, it'll be placed at the point.
+Used to indicate significant points for rooms, such as room transition entry points, the start position when you spawn in the room or load the room from a save, and others. Each marker should be either a rectangle or a point. If the position is a rectangle, the position will be the center of the rectangle; otherwise, it'll be placed at the point.
 
 The spawn point object used to indicate the starting position of the room when loaded via entering the mod or from loading a save must be called `spawn`. All markers other than this initial spawn point can be named whatever you like; the name will be referenced later by other objects.
 
 ### `objects`
-This layer is where all NPCs, items, events, and transitions go; basically everything that the player has a special interaction with (excluding [encounters](Encounters)). Its placement follows similar rules to markers, where either rectangles or points are valid; however, some objects, such as transitions, need to be rectangles. See [Events](Events-and-Characters) for more detail.
+All NPCs, items, events, and transitions go on this layer; basically everything that the player has a special interaction with (excluding [encounters](Encounters)). Its placement follows similar rules to markers, where either rectangles or points are valid; however, some objects, such as transitions, need to be rectangles. See [Events](Events-and-Characters) for more detail.
 
 ### `paths`
-This layer defines paths that enemies and cutscenes can use to assist movement. Any shapes on this layer will define a path, with its name to be referenced by other objects.
+Defines paths that enemies and cutscenes can use to assist movement. Any shapes on this layer will define a path, with its name to be referenced by other objects.
 
-### `battleborder`
-This layer should be a Tile Layer. It allows you to set tiles that will appear during battle areas on the overworld. See [Battle Areas](Events-and-Characters#battle-areas) for more detail.
+### `enemycollision`
+Defines solid collision for specifically enemies.
+
+### `battleareas`
+Defines areas where bullets will spawn, triggering certain visual effects. See [Battle Areas](Events-and-Characters#battle-areas) for more detail.
+
+### `battleborder` (Tile Layer)
+Defines tiles that will appear during battle areas on the overworld. See [Battle Areas](Events-and-Characters#battle-areas) for more detail.
 
 ## Step 4: Exporting
 Once your room is finished, you can export it for usage in Kristal. Go to File -> Export As, and export the file as a .lua file (see [below](Overworld#using-rooms-in-your-mod) for where to export it to). After you've done this once, you can then do File -> Export (Ctrl+E) to export the map without having to specify the location.
