@@ -1,6 +1,6 @@
 # Events
 Objects on the overworld are usually created as an extension of Event. They're created by the `objects` layer in maps: when a room loads, it will go through each shape on the object layer and attempt to load it. There are 3 different ways events can be loaded, and it attempts them in order (moving to the next method if one fails):  
-1: If the mod has a `loadObject()` function that returns true for the shape's name (see [mod.lua](Mod-Information#modjson-and-modlua) for more detail)  
+1: If the mod has a `loadObject()` function that returns an object for the shape's name (see [mod.lua](Mod-Information#modjson-and-modlua) for more detail)  
 2: If the mod has a .lua file with the same name as the shape in `scripts/world/events`  
 3: If Kristal has a default object with the shape's name (eg. "savepoint" or "transition")  
 
