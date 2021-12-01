@@ -45,6 +45,14 @@ In order for items (particularly consumables) to perform actions, functions must
 
 Additionally, there exists an extension of `Item` called `HealItem`. This functions the same as `Item`, but has an extra variable called `heal_amount` that heals the target of the item by that amount of health. Useful as shorthand for making healing consumables.
 
+# Inventory
+The Inventory is a class that keeps track of all items the party has for a save file. `Game.inventory` is a global reference to the current save file's inventory. Inventory is split up into 4 tables (called storages), each correlating to a type of item: `items`, `key_items`, `weapons`, and `armors`.
+
+Inventory has the following functions available for usage:
+
+`addItem(item, index)`: Adds an item to the inventory, putting it in the appropriate storage. `item` can be either an Item instance, or a string referring to the ID of an item. If `index` is defined, it will insert the item into that specific index; otherwise, it'll insert into the first open index.  
+`addItemTo(storage, item, index)`: Adds an item to the specified storage, with the same rules as `addItem()`.  
+
 # Defining a Spell
 Spells are created in the same way as Items, by creating a local `spell` instance of the `Spell` class, with a table of data passed into it, overriding functions, and returning the instance. The following are fields that `Spell` can take:
 
