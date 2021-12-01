@@ -36,8 +36,8 @@ The essential properties of an object are its position, width and height, and pa
 * `spin`: How much the object's `rotation` will change per frame at 30fps.  
 
 `layer`: Number representing the order the object will be rendered and updated in. The higher this number is, the later it will render and update (appearing in front of and updating after objects with lower layer values). Should only be changed directly before it's added to a parent; for changing layer after being added to a parent, see `setLayer()` below in [Functions](Objects#Functions). A list of common layer values for objects can be found in the [global variables list](Utilities-and-Debugging#global-variables).  
-`collider`: Specifies how other objects collide with this object. See [Collision](Enemy-Attacks#collision) for more detail.  
-`collidable`: Determines whether other objects can collide with this object. See [Collision](Enemy-Attacks#collision) for more detail.  
+`collider`: Specifies how other objects collide with this object. See [Collision](Objects#collision) below for more detail.  
+`collidable`: Determines whether other objects can collide with this object. See [Collision](Objects#collision) below for more detail.  
 `active`: Whether the object updates.  
 `visible`: Whether the object renders.  
 `parent`: The parent of the object. Should not be changed directly, see `addChild()` and `removeChild()` below in [Functions](Objects#Functions).  
@@ -47,7 +47,6 @@ The essential properties of an object are its position, width and height, and pa
 All functions for objects require that you pass the object into them. While this could be done by doing `Object.move(self, x, y, speed)`, Lua has simpler syntax for this, in the form of `Object:move(x, y, speed)`. Unless specified otherwise, _**all**_ functions for any objects on this wiki should be called in this way.
 
 `move(x, y, speed)`: Moves the object x pixels horizontally and y pixels vertically, multiplied by `speed` if speed is provided.  
-`collidesWith(other)`: Whether the object collides with the other object specified.  
 `setPosition(x, y)`, `setSize(width, height)`, `setScale(x, y)`, `setColor(r, g, b, a)`, `setOrigin(x, y)`, `setScaleOrigin(x, y)`, `setRotationOrigin(x, y)`, `setParallax(x, y)`, `setCutout(left, top, right, bottom)`, `setSpeed(x, y)`: Functions used to set multiple values at once.  
 `getPosition()`, `getSize()`, `getScale()`, `getColor()`, `getOrigin()`, `getScaleOrigin()`, `getRotationOrigin()`, `getParallax()`, `getCutout()`, `getSpeed()`: Functions used to get multiple values at once. Always returns each value individually, as opposed to a table of values (eg getColor() returns `r, g, b, a` as opposed to `{r,g,b}, a`).  
 `shiftOrigin(x, y)`: Moves the origin of the object while not moving the object itself.  
@@ -55,7 +54,7 @@ All functions for objects require that you pass the object into them. While this
 `getLayer()`: Gets the layer of the object.  
 `fadeTo(target, speed, callback)`: Sets `fade_to`, `fade`, and `fade_callback` respectively for the object's `graphics` table.  
 `fadeOutAndRemove(speed)`: Sets `fade_to` to 0 and `fade` to the specified speed for the object's `graphics` table. When the object's alpha reaches 0, the object is removed.  
-`setHitbox(x, y, width, height)`: Sets the object's `collider` to a new Hitbox with the provided values. See [Collision](Enemy-Attacks#collision) for more detail.  
+`setHitbox(x, y, width, height)`: Sets the object's `collider` to a new Hitbox with the provided values. See [Collision](Objects#collision) below for more detail.  
 `getHitbox()`: Returns the coordinates and dimensions of the object's Hitbox if it exists.  
 `setScreenPos(x, y)`: Sets the object's position relative to the topleft of the screen.  
 `getScreenPos()`: Gets the object's position relative to the topleft of the screen.  
@@ -66,7 +65,7 @@ _A note for screen position functions: the screen position accounts for the wind
 `getRelativePos(other, x, y)`: Gets the position of the object x units horizontally and y units vertically from another object.  
 `getStage()`: Gets the highest parent of the object. In other words, if the object's parent has its own parent, return `parent:getStage()` instead.  
 `getDrawColor()`: Gets the color of the object, multiplied by its parent's color if `inherit_color` is true.  
-`collidesWith(other)`: Returns whether the object is colliding with `other`. `other` can be either a Collider or an Object with `collider` defined. See [Collision](Enemy-Attacks#collision) for more detail.  
+`collidesWith(other)`: Returns whether the object is colliding with `other`. `other` can be either a Collider or an Object with `collider` defined. See [Collision](Objects#collision) for more detail.  
 `remove()`: Removes the object.  
 `explode()`  
 `addChild(child)`: Makes the object the parent of the specified child.  
