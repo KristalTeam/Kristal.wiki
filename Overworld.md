@@ -16,46 +16,100 @@ After clicking Save As, it will prompt you to save your tileset. It doesn't matt
 ## Step 2: Room Layout
 Using the tileset(s) made before, construct the room however you like. The Stamp Brush tool (B) is the recommended tool to use for painting tiles.
 
-## Step 3: Collision
-Go to the Layers tab (if it's not visible, enable it in View -> Views and Toolbars -> Layers), and click the New Layer button. Select Object Layer, and name this layer `collision` (case-sensitive). This is the layer you will define where walls are.
+## Step 3: Layers
+Kristal maps use layers to store all object data for maps. There are several different layers used to store different data.
 
-![](https://raw.githubusercontent.com/SylviBlossom/kristal/main/docs/overworld/tiled_layer_collision.png)
+To make a new layer, go to the Layers tab (if it's not visible, enable it in View -> Views and Toolbars -> Layers), and click the New Layer button. For most layers, you'll want to select Object layer (sections will specify whether it should be a different type).
 
-On this layer, select the Insert Rectangle tool (R), and place rectangles where the player should collide with walls. Hold Ctrl to snap the tool to the grid to assist doing this, or Ctrl+Shift to snap to 1/4th grid. Additionally, if you want to use slopes, you can use the Insert Polygon tool (P).
+![Location of New Layer Button](https://raw.githubusercontent.com/SylviBlossom/kristal/main/docs/overworld/tiled_layer_collision.png)
 
-## Step 4: Markers
-Create another Object Layer, and name this one `markers`. This layer will be used to indicate entrances to rooms, as well as the start position if you spawn in the room, or load the room from a save.
+Layers are usually used by applying the available shape tools. These tools are Insert Rectangle (R), Insert Point(I), Insert Ellipse (C), and Insert Polygon (P). Some layers or objects require specific shapes to function. By default, tools will not snap to any grid; you can hold Ctrl to snap to the tile grid, and Ctrl+Shift to snap to 1/4th tile grid.
 
-For each position you want to indicate, select either the Insert Rectangle tool (R) or the Insert Point tool (I). If the position is a rectangle, the position will be the center of the rectangle; otherwise, it'll be placed at the point.
+Additionally, most shapes placed will need properties changed or defined for them. To edit a shape's properties, select it if it's not selected (shapes will be automatically selected when you first place them), go to the Properties tab (if it's not visible, enable it in View -> Views and Toolbars -> Properties), and either change the field you need to change if it already exists, or right click in the Custom Properties section and select Add Property. Adding a property prompts you to choose the name of the property, as well as its type. Once it's added, you can edit it like any other properties.
 
-The spawn point object used to indicate the starting position of the room when loaded via entering the mod or from loading a save must be called `spawn`. To give an object a name, select the object (it is automatically selected when you first place it), go to the Properties tab (if it's not visible, enable it in View -> Views and Toolbars -> Properties), and change `Name` to be what you want. All markers other than this initial spawn point (eg. points indicating where you enter a room when transitioning into it) can be named whatever you like; the name will be referenced later in a transition object (to-do: link to transitions section).
+The following subsections describe the names of layers that Kristal will read from, and what they do.
 
-## Step 5: Objects
-Create a new Object Layer called `objects`. This layer is where all NPCs, items, interactable objects, events, and transitions go; basically everything that the player has a special interaction with (excluding [encounters](Encounters)). Its placement follows similar rules to markers, where either rectangles or points are valid; however, some objects, such as transitions, need to be rectangles.
+### `collision`
+This layer defines the solid collision of the room. All shapes on this layer will be solid to all characters.
 
-When a room loads objects, it will attempt 3 different methods, in order (moving on to the next method if one fails):
+### `markers`
+This layer will be used to indicate significant points for rooms, such as room transition entry points, the start position when you spawn in the room or load the room from a save, and others. Each marker should be either a rectangle or a point. If the position is a rectangle, the position will be the center of the rectangle; otherwise, it'll be placed at the point.
+
+The spawn point object used to indicate the starting position of the room when loaded via entering the mod or from loading a save must be called `spawn`. All markers other than this initial spawn point can be named whatever you like; the name will be referenced later by other objects.
+
+### `objects`
+This layer is where all NPCs, items, interactable objects, events, and transitions go; basically everything that the player has a special interaction with (excluding [encounters](Encounters)). Its placement follows similar rules to markers, where either rectangles or points are valid; however, some objects, such as transitions, need to be rectangles.
+
+When a room loads objects, it will attempt 3 different methods, in order (moving to the next method if one fails):
 1: If the mod has a LoadObject function and it successfully loads an object with that name
 2: If the mod has a .lua file with the same name as the object in `scripts/world/events`
 3: If Kristal has a default object with that name (eg. "savepoint" or "transition")
 
-Objects can have custom data attached to them, via editing its Custom Properties. To add a custom property to an object, right click in the Custom Properties section of the Properties tab, and click Add Property. Some objects, such as transitions, need data passed into them to function.
+### `paths`
+This layer defines paths that enemies and cutscenes can use to assist movement. Any shapes on this layer will define a path, with its name to be referenced by other objects.
 
-## Step 5a: Transitions
-To make a transition to another room, make an object in the `objects` layer (make sure you make it using the Insert Rectangle tool (R)), and name it `transition`. In its Custom Properties, add the following properties:
+### `battleborder`
+This layer should be a Tile Layer. It allows you to set tiles that will appear during bullet areas on the overworld.
 
-`map`: the name of the map file to load.
-
-`marker`: the name of the marker in the new room, indicating where you spawn in the room from this transition.
-OR
-`x` and `y`: the pixel coordinates from the topleft of the screen, indicating where you spawn in the room from this transition.
-
-## Step 6: Exporting
-Before exporting, make sure you have the Embed Tilesets export option enabled (Edit -> Preferences -> General -> Export Options -> Embed Tilesets to check).
-
-![](https://raw.githubusercontent.com/SylviBlossom/kristal/main/docs/overworld/tiled_export_settings.png)
-
-Once your room is finished, you can export it for usage in Kristal. Go to File -> Export As, and export the file as a .lua file to `scripts/world/maps`. After you've done this once, you can then do File -> Export (Ctrl+E) to export the map without having to specify the location.
+## Step 4: Exporting
+Once your room is finished, you can export it for usage in Kristal. Go to File -> Export As, and export the file as a .lua file (see [below](Overworld#using-rooms-in-your-mod) for where to export it to). After you've done this once, you can then do File -> Export (Ctrl+E) to export the map without having to specify the location.
 
 # Using rooms in your mod
 
-In your mod's [mod.json](Basic-Setup#modjson) file, you can indicate the room your mod starts in by setting `map` to be the name of the .lua file for the room.
+Map files can be stored for a mod in 3 different ways. These methods are:
+* The exported map.lua file goes in `scripts/world/maps`, and its file name is the name of the room.
+* The exported map.lua file goes in `scripts/world/maps/[roomname]`, and the file is named `data.lua`; the folder name is the name of the room. If you put a `map.lua` file in the same folder, it will load code from that file when the room is loaded (see the [Map Class](Overworld#the-map-class) documentation below for more detail).  
+* The exported map.lua file goes in `scripts/data/maps`, and its file name is the name of the room. If you put a `[roomname].lua` file in `scripts/world/maps`, it will load code from that file when the room is loaded.
+
+To indicate the room that your mod initially loads into, you can set the `map` field in your mod's [mod.json](Basic-Setup#modjson) file to be the name of the room. Other rooms can be referenced by objects like transitions, or other code.
+
+# The Map Class
+
+As mentioned earlier, some methods of saving a room allow for loading code from a file for a room. The code in this file should be in the form of extending the Map class; each room is a Map instance, and by creating this file, you can extend or override functions for the room.
+
+A basic map file looks something like this:
+
+```lua
+local RoomName, super = Class(Map)
+
+function RoomName:load()
+  super:load(self)
+  print("room "..self.name.." loaded!")
+end
+
+return RoomName
+```
+
+Map classes have a lot of variables and functions available; however, they are not Objects, so they don't have everything Object classes have. The variables and functions available for usage are:
+
+`name`: The name of the room.  
+`width`, `height`: The width and height of the room, in tiles.  
+`markers`: A table containing all markers, with indexes being names of markers, and values being tables containing the data for the markers. Each marker contains the fields `x`, `y`, `width`, `height`, `center_x`, and `center_y`, . `x` and `y` refer to the coordinates of the marker, `width` and `height` refer to its width and height if the marker was a rectangle (and are both 0 otherwise), and `center_x` and `center_y` refer to the center of the marker if it was a rectangle (and refer to `x` and `y` otherwise).  
+`timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html).  
+
+`setFlag(flag, value)`: Sets a save data flag for the current room to the specified value. See [Save Data](Mod-Information#save-data) for more detail.  
+`getFlag(flag, default)`: Gets a save data flag for the current room, returning `default` if the flag doesn't exist.  
+`getMarker(name)`: Returns the coordinates of the marker with the specified name.  
+
+Additionally, some functions can be extended for extra functionality:
+
+`load()`: Called when the map is first loaded. Responsible for loading everything in a room; make sure to call `super:load(self)` if overridden.  
+`unload()`: Called when the map is exited.  
+`update(dt)`: Called every frame, before any objects have been updated.  
+`draw()`: Called every frame, after all objects have been drawn.  
+`loadObject(name, data)`: Called for every object in the `objects` layer of a room. `name` is the name of the object, and `data` is a list of all of its properties. Responsible for loading all objects in a room; make sure to call `super:loadObject(self, name, data)` if overridden.
+
+# `Game.world` Functions
+`Game.world` is a globally existing instance of the World object, responsible for keeping track of everything overworld related. It too has several variables and functions for usage; these functions can be called anywhere, though they're intended only for use in the overworld.
+
+`map`: Refers to the Map instance for the currently loaded room.  
+`width`, `height`: The width and height of the current room, in pixels.  
+`camera`: The [Camera instance](https://hump.readthedocs.io/en/latest/camera.html) used for the room.  
+`camera_attached`: Whether the camera is currently panning to the party leader.  
+`player`: The current Player instance. See [Characters](Events-and-Characters) for more detail.  
+`soul`: The current Soul instance, if the player is in a bullet area.  
+`timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html).  
+
+`heal(target, amount)`: Heals a Character by the specified amount.  
+`hurtParty(amount)`: Hurts all party members by the specified amount.  
+`startCutscene(group, id, ...)`, `showText(text, after)`: See [Starting Cutscenes](Cutscenes#starting-cutscenes).
