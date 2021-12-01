@@ -7,11 +7,11 @@ In Tiled, go to File -> New -> New Map (Ctrl+N), and create a new map with the r
 
 ![](https://raw.githubusercontent.com/SylviBlossom/kristal/main/docs/overworld/tiled_map_settings.png)
 
-Once this is done, you'll need to either create a new tileset or use an existing one. You can create a new tileset through File -> New -> New Tileset. Make Tile Width and Tile Height 40, and make sure `Embed in map` is disabled. If you're using a tileset directly from Deltarune, you'll also need to change the Margin and Spacing to match the following image. Custom tileset images should go in `assets/sprites`.
+Once this is done, you'll need to either create a new tileset or use an existing one. You can create a new tileset through File -> New -> New Tileset. Make Tile Width and Tile Height 40, and disable `Embed in map` if you want to reuse the tileset in multiple rooms. If you're using a tileset directly from Deltarune, you'll also need to change the Margin and Spacing to match the following image. Custom tileset images should go in `assets/sprites`.
 
 ![](https://raw.githubusercontent.com/SylviBlossom/kristal/main/docs/overworld/tiled_tileset_settings.png)
 
-After clicking Save As, it will prompt you to save your tileset. It doesn't matter where you save it to. When making future rooms, instead of making a new tileset, you can use tilesets you've already made by going to Map -> Add External Tileset. You can have multiple tilesets for one room by repeating the above process for making or adding a tileset. 
+After clicking Save As, it will prompt you to save your tileset. Tilesets should be saved to `scripts/data/tilesets`. When making future rooms, instead of making a new tileset, you can use tilesets you've already made by going to Map -> Add External Tileset. You can have multiple tilesets for one room by repeating the above process for making or adding a tileset. 
 
 ## Step 2: Room Layout
 Using the tileset(s) made before, construct the room however you like. The Stamp Brush tool (B) is the recommended tool to use for painting tiles.
