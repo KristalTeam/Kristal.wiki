@@ -50,8 +50,15 @@ The Inventory is a class that keeps track of all items the party has for a save 
 
 Inventory has the following functions available for usage:
 
-`addItem(item, index)`: Adds an item to the inventory, putting it in the appropriate storage. `item` can be either an Item instance, or a string referring to the ID of an item. If `index` is defined, it will insert the item into that specific index; otherwise, it'll insert into the first open index.  
-`addItemTo(storage, item, index)`: Adds an item to the specified storage, with the same rules as `addItem()`.  
+`addItem(item, index)`: Adds an item to the inventory, putting it in the appropriate storage, if the storage is not full. `item` can be either an Item instance, or a string referring to the ID of an item. If `index` is defined, it will insert the item into that specific index; otherwise, it'll insert into the first open index. Returns whether the item was successfully added.  
+`addItemTo(storage, item, index)`: Adds an item to the specified storage if it's not full, with the same rules as `addItem()`. Returns whether the item was successfully added.  
+`removeItem(storage, index)`: Removes the item at the specified index from the specified storage. Returns the removed item if successful.  
+`replaceItem(storage, item, index)`: Replaces the item at the specified index with a new item. `item` can be either an Item instance, or a string referring to the ID of an item. `storage` is optional if `item` is an Item instance. Returns whether the replacement successful, and the original item if it was.  
+`getItem(storage, index)`: Returns the item at the specified index from the specified storage.  
+`isFull(storage)`: Returns whether the specified storage is full.  
+`tryGiveItem(item)`: Adds the item to the appropriate storage if it's not full. Returns whether the item was successfully added, as well as a string depending on success. The string can be one of two possibilities:
+* If successfully added: `"* ([ITEM NAME] was added to your [ITEM LOCATION].)"`  
+* If failed to add: `"* (You have too many [ITEM LOCATION] to take [ITEM NAME].)"`  
 
 # Defining a Spell
 Spells are created in the same way as Items, by creating a local `spell` instance of the `Spell` class, with a table of data passed into it, overriding functions, and returning the instance. The following are fields that `Spell` can take:
