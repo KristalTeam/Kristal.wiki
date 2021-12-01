@@ -150,3 +150,27 @@ Common objects to be parents are:
 * `Game.world` for objects in the overworld. Its position will be relative to the topleft of the room the player is in.  
 * `Game.battle` for objects in battle. Its position will be relative to the topleft of the screen.  
 * `Game.stage` for miscellaneous objects outside of either battles or overworld. It is always present, and it's what `Game.world` and `Game.battle` are parented to. Its position will be relative to the topleft of the screen.
+
+# Collision
+Objects can use Colliders to check whether they collide with each other. Colliders themselves are not objects, however, and thus, don't need to be added as a child to other objects. To set an object's collider, you only need the following code:
+
+```lua
+object.collider = Collider(object, ...)
+```
+
+Objects can have other variables defined as colliders as well, but only `collider` will be checked by other code within Kristal; you'll have to manually collide check for anything else.
+
+The following are the types of colliders available:
+
+`Hitbox(parent, x, y, width, height)`: Rectangular collision. x and y refer to the topleft of the rectangle.  
+`CircleCollider(parent, x, y, radius)`: Circular collision. x and y refer to the center of the circle.  
+`LineCollider(parent, x1, y1, x2, y2)`: Linear collision. x1, y1 and x2, y2 refer to the coordinates of the 2 points.  
+`PointCollider(parent, x, y)`: Singular point collision. x and y refer to the coordinates of the point.  
+`PolygonCollider(parent, points)`: Polygon collision. `points` is a table of tables with 2 values each, referring to the coordinates of each point of the polygon.  
+`ColliderGroup(parent, colliders)`: A group of colliders. `colliders` is a table of other Collider instances.
+
+Variables and functions that all colliders can use:
+
+`collidable`: If set to false, the collider will not collide with anything.  
+`collidesWith(other)`: Returns whether the collider is colliding with `other`. `other` can be either a Collider, or an Object with `collider` defined.  
+`draw(r, g, b, a)`: Draws the bounds of the collider. Useful for debugging.
