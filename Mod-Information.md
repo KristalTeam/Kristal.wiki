@@ -77,7 +77,12 @@ Every mod keeps track of a play session in a save file. Kristal automatically sa
 `inventory`: A table of the save file's inventory. See [Inventory](Items-and-Spells#inventory) for more information.  
 `flags`: A table of any extra information the mod wants to store.  
 
-To use flags, you can use:
+Additionally, the `Game` table has the following functions available related to save files:
 
 `Game:setFlag(flag, value)`: Sets a save data flag to the specified value.  
-`Game:getFlag(flag, default)`: Gets a save data flag for the current room, returning `default` if the flag doesn't exist.
+`Game:getFlag(flag, default)`: Gets a save data flag for the current room, returning `default` if the flag doesn't exist.  
+`Game:saveQuick(...)`: Creates a quick save that can be reloaded. `...` refers to the position the player will spawn at when the quick save is loaded, and can be used in 2 different ways:
+* If `...` is a string, the player will spawn at a marker with the name specified. See [Overworld](Overworld) for more detail.  
+* If `...` is either a table with 2 numbers, or a series of 2 numbers, the player will spawn at the coordinates specified, in pixels from the topleft of the room.  
+
+`Game:loadQuick()`: Loads the most recent quicksave, or most recent save if there is no quicksave.
