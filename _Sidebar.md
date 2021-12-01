@@ -38,6 +38,11 @@
 [The Map class](Overworld#the-map-class)  
 [Game.world functions](Overworld#gameworld-functions)  
 
+## [**World Objects**](World-Objects)
+[Events](World-Objects#events)  
+[Characters](World-Objects#characters)  
+[Battle areas](World-Objects#battle-areas)
+
 ## [**Cutscenes**](Cutscenes)
 [Making a cutscene](Cutscenes#making-a-cutscene)  
 [Starting cutscenes](Cutscenes#starting-cutscenes)  
