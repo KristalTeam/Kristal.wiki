@@ -132,19 +132,3 @@ The primary reason a coder may need to know about souls is to create new soul mo
 `onCollide(bullet)`: Called when the player collides with a bullet. Handles calling the bullet's `onCollide()`.  
 
 There are two primary ways to use a custom soul mode. The first is by overriding `Encounter:createSoul()` to set soul mode at the start of a wave (see [Encounters](Encounters) for more detail). The other is by calling `Game.battle:swapSoul()` with a new soul instance, if the player soul already exists. For example, if you have a custom soul mode at `scripts/objects/BlueSoul.lua`, you would call `Game.battle:swapSoul(BlueSoul())` to set the battle's soul mode to that.
-
-# Collision
-Kristal provides multiple Collider classes that can be used. All of these colliders can be used for the `collider` variable of Object, and can be created anywhere. The available Collider classes are:
-
-`Hitbox(parent, x, y, width, height)`: Rectangular collision. x and y refer to the topleft of the rectangle.  
-`CircleCollider(parent, x, y, radius)`: Circular collision. x and y refer to the center of the circle.  
-`LineCollider(parent, x1, y1, x2, y2)`: Linear collision. x1, y1 and x2, y2 refer to the coordinates of the 2 points.  
-`PointCollider(parent, x, y)`: Singular point collision. x and y refer to the coordinates of the point.  
-`PolygonCollider(parent, points)`: Polygon collision. `points` is a table of a series of tables with 2 values each, referring to the coordinates of each point of the polygon.  
-`ColliderGroup(parent, colliders)`: A group of colliders. `colliders` is a table of other Collider instances.
-
-Variables and functions that all colliders can use:
-
-`collidable`: If set to false, the collider will not collide with anything.  
-`collidesWith(other)`: Returns whether the collider is colliding with `other`. `other` can be either a Collider, or an Object with `collider` defined.  
-`draw(r, g, b, a)`: Draws the bounds of the collider. Useful for debugging.
