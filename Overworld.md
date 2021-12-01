@@ -38,12 +38,7 @@ This layer will be used to indicate significant points for rooms, such as room t
 The spawn point object used to indicate the starting position of the room when loaded via entering the mod or from loading a save must be called `spawn`. All markers other than this initial spawn point can be named whatever you like; the name will be referenced later by other objects.
 
 ### `objects`
-This layer is where all NPCs, items, interactable objects, events, and transitions go; basically everything that the player has a special interaction with (excluding [encounters](Encounters)). Its placement follows similar rules to markers, where either rectangles or points are valid; however, some objects, such as transitions, need to be rectangles.
-
-When a room loads objects, it will attempt 3 different methods, in order (moving to the next method if one fails):  
-1: If the mod has a LoadObject function and it successfully loads an object with that name  
-2: If the mod has a .lua file with the same name as the object in `scripts/world/events`  
-3: If Kristal has a default object with that name (eg. "savepoint" or "transition")  
+This layer is where all NPCs, items, events, and transitions go; basically everything that the player has a special interaction with (excluding [encounters](Encounters)). Its placement follows similar rules to markers, where either rectangles or points are valid; however, some objects, such as transitions, need to be rectangles. See [Events](Events-and-Characters) for more detail.
 
 ### `paths`
 This layer defines paths that enemies and cutscenes can use to assist movement. Any shapes on this layer will define a path, with its name to be referenced by other objects.
