@@ -82,5 +82,14 @@ Outside of the Utils library, Kristal also has several global variables that can
 `DEBUG_RENDER`: A boolean toggled by a debug keybind that enables showing hitboxes of bullets, the player, and the arena. Can be used in code to render things for debug purposes.
 
 # Debugging
-Kristal also has keybinds available to use for debugging and coding purposes. These include:  
-`F6`: Toggles `DEBUG_RENDER`.
+Enabling Debug Hotkeys in the main menu enables several debug keybinds to use for debugging and coding purposes. These include:  
+
+### Common
+`F6`: Toggles `DEBUG_RENDER`, a global variable that can be checked in code. By default, renders text describing the current gamestate, and draws hitboxes for most objects.  
+`m`: Pauses or resumes music.  
+
+### Battle
+`h`: Heals every party member to full health.  
+`k`: Sets current TP to 200%.  
+`f`: Ends the current wave if one is active.  
+`b`: Kills every party member.
