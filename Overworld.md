@@ -49,7 +49,7 @@ When a room loads objects, it will attempt 3 different methods, in order (moving
 This layer defines paths that enemies and cutscenes can use to assist movement. Any shapes on this layer will define a path, with its name to be referenced by other objects.
 
 ### `battleborder`
-This layer should be a Tile Layer. It allows you to set tiles that will appear during bullet areas on the overworld.
+This layer should be a Tile Layer. It allows you to set tiles that will appear during battle areas on the overworld. See [Battle Areas](Events-and-Characters#battle-areas) for more detail.
 
 ## Step 4: Exporting
 Once your room is finished, you can export it for usage in Kristal. Go to File -> Export As, and export the file as a .lua file (see [below](Overworld#using-rooms-in-your-mod) for where to export it to). After you've done this once, you can then do File -> Export (Ctrl+E) to export the map without having to specify the location.
@@ -107,9 +107,10 @@ Additionally, some functions can be extended for extra functionality:
 `camera`: The [Camera instance](https://hump.readthedocs.io/en/latest/camera.html) used for the room.  
 `camera_attached`: Whether the camera is currently panning to the party leader.  
 `player`: The current Player instance. See [Characters](Events-and-Characters) for more detail.  
-`soul`: The current Soul instance, if the player is in a bullet area.  
+`soul`: The current Soul instance, if the player is in a battle area.  
 `timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html).  
 
 `heal(target, amount)`: Heals a Character by the specified amount.  
 `hurtParty(amount)`: Hurts all party members by the specified amount.  
-`startCutscene(group, id, ...)`, `showText(text, after)`: See [Starting Cutscenes](Cutscenes#starting-cutscenes).
+`startCutscene(group, id, ...)`, `showText(text, after)`: See [Starting Cutscenes](Cutscenes#starting-cutscenes).  
+`spawnBullet(bullet, ...)`: Spawns an overworld bullet. See [Battle Areas](Events-and-Characters#battle-areas) for more detail.  
