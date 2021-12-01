@@ -15,15 +15,16 @@ To find mods to play, get help with creating, or just talk about the engine, che
 * [Asset Management](Asset-Management): Describes how to utilize assets within a mod, such as sprites and sound.
 * [Utilities and Debugging](Utilities-and-Debugging): Explains Kristal's built-in global functions and variables.
 
+### Game
+* [Actors](Actors): Setting up characters, such as NPCs and enemies.
+* [Party Members](Party-Members): Party member setup (continued from Actors).
+* [Items and Spells](Items-and-Spells): How to make items and spells, and describes the Inventory.
+
 ### Overworld
 * [Overworld](Overworld): Process for making overworld rooms and using them.
 * [Cutscenes](Cutscenes): Writing cutscene code, and using formatting relevant to all text.
-* [Actors](Actors): Setting up characters, such as NPCs and enemies.
-* [Party Members](Party-Members): Party member setup (continued from Actors).
 
 ### Battle
 * [Encounters](Encounters): How to set up and initiate encounters with enemies.
 * [Enemies](Enemies): Setting up ACTs, dialog, wave choices, etc. for enemies.
 * [Enemy Attacks](Enemy-Attacks): How to make attacks and bullets, manipulate the arena and player, and check collision.
-* [Items](Items): Making usable items.
-* [Spells](Spells): Making spells for party members.
