@@ -27,6 +27,7 @@ The following variables and functions can be used to set information for the enc
 `hide_world`: If true, then the overworld room will not be displayed in battle, even if `background` is false. True by default, if `background` is true.  
 `music`: File path for the encounter's music, relative to `assets/music`.  
 `default_xactions`: Determines whether the battle has X-Actions enabled. True by default.  
+`no_end_message`: If true, the encounter will not display the victory message when the battle is won.  
 `addEnemy(enemy, x, y)`: Adds an enemy to the battle at the x and y positions. `enemy` is a string referring to the file name of an enemy file (see [Enemies](Enemies) for more detail).  
 
 Additionally, the following functions can be overridden (though it is not necessary to do so for an encounter to work):
@@ -39,7 +40,7 @@ Additionally, the following functions can be overridden (though it is not necess
 `drawBackground(fade)`: Called every frame, before anything has rendered. `fade` is a value between 0 and 1, representing the opacity of the background as it fades in from the overworld.  
 `draw(fade)`: Called every frame, after everything else has rendered. `fade` is a value between 0 and 1, equivalent to the opacity of the background.  
 `fetchEncounterText()`: Returns a string to set the encounter message as at the start of a turn. By default, this function randomly selects an enemy from the encounter and returns the result of their `fetchEncounterText()`.  
-`getNextWaves()`: Returns a table of wave instances or strings referring to wave IDs. By default, this function inserts the result of each enemy's `selectWave()`. See [Waves](Enemy-Attacks#waves) for more detail.  
+`getNextWaves()`: Returns a table of strings referring to wave IDs. By default, this function calls `selectWave()` for each enemy, and returns a table of all results returned. `selectWave()` must be called on at least one enemy for waves to work properly; see [Waves](Enemy-Attacks#waves) for more detail.  
 `createSoul(x, y)`: Returns an instance of a Soul class, passing in `x` and `y`. Called at the beginning of each wave. See [Soul](Enemy-Attacks#soul) for details about how to use this to implement custom soul types.  
 
 # `Game.battle` Functions
@@ -55,11 +56,21 @@ Beyond functions that the Encounter class has for itself, there are also variabl
 `waves`: A table of the current wave instances, if an attack is happening.  
 `timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html#).  
 
-`registerXAction()`: Adds an X-Action to a party member. Currently unimplemented.  
+`registerXAction(party, name, description, tp)`: Adds an X-Action to a party member. `party` refers to the ID of a party member that receives the action, `name` is the name of the X-Action, `description` is the brief description used in battle, and `tp` is how much TP the act costs to use (defaults to 0).  
 `finishAction(action)`: Marks an action as processed and moves on. If `action` is not specified, it will refer to the current action being processed.  
 `checkSolidCollision(collider)`: Returns whether the collider is colliding with the arena. If true, it also returns the arena itself. See [Collision](Enemy-Attacks#collision) for more detail.  
 `hurt(amount, element)`: Damages a random player. Currently half-implemented.  
+`setWaves(waves)`: Called just before the waves start, clearing previous waves and setting the new wave to what `waves` specifies. `waves` is either a table of Wave instances or a table of strings referring to wave IDs. `selectWave()` must be called on at least one enemy for waves to work properly; see [Waves](Enemy-Attacks#waves) for more detail.  
+`nextTurn()`: Sets the battle to the next player turn.  
+`returnToWorld()`: Ends the battle and returns to the overworld.  
 `battleText(text, post_func)`: Sets the current message to the string `text`. `post_func` is an optional function that will be called after the text is proceeded.  
 `setActText(text)`: Sets the current message to the string `text`, and automatically calls `finishAction()` when the text is proceeded.  
 `infoText(text)`: Sets the current message to the string `text`. Messages created by this cannot be proceeded by the player, and will only proceed if other text is set.  
+`spawnEnemyTextbox(enemy, text)`: Sets dialogue for the specified enemy to the string `text`. `enemy` should be an instance of an EnemyBattler.  
+`startCutscene()`, `startActCutscene()`: See [Starting Cutscenes](Cutscenes#starting-cutscenes) for more detail.  
 `swapSoul(soul)`: If there's a current instance of the player, swap its instance with the instance passed into the function. See [Soul](Enemy-Attacks#soul) for more detail.  
+`removeEnemy(enemy, defeated)`: Removes an enemy from the encounter. If `defeated` is true, it will also consider the enemy to be defeated.  
+`getActiveEnemies()`: Returns a table of all currently participating enemies.  
+`getActiveParty()`: Returns a table of all currently alive party members.  
+`getEnemyByID(id)`: Returns an enemy with the specified ID, if one is present.  
+`getPartyByID(id)`: Returns a party member with the specified ID, if one is present.  
