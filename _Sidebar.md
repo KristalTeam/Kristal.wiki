@@ -50,7 +50,7 @@
 [Events](World-Objects#events)  
 [Characters](World-Objects#characters)  
 [Types of Characters](World-Objects#types-of-characters)  
-[Battle areas](World-Objects#battle-areas)
+[Battle areas and World bullets](World-Objects#battle-areas-and-world-bullets)
 
 ## [**Cutscenes**](Cutscenes)
 [Making a cutscene](Cutscenes#making-a-cutscene)  
