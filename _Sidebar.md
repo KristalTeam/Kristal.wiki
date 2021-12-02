@@ -27,6 +27,7 @@
 
 ## [**Actors**](Actors)
 [Making an actor](Actors#making-an-actor)  
+[ActorSprite](Actors#actorsprite)  
 [Default animations](Actors#default-animations)  
 
 ## [**Party Members**](Party-Members)
@@ -41,6 +42,7 @@
 ## [**World Objects**](World-Objects)
 [Events](World-Objects#events)  
 [Characters](World-Objects#characters)  
+[Types of Characters](World-Objects#types-of-characters)  
 [Battle areas](World-Objects#battle-areas)
 
 ## [**Cutscenes**](Cutscenes)
@@ -52,10 +54,11 @@
 [Making an encounter](Encounters#making-an-encounter)  
 [Game.battle functions](Encounters#gamebattle-functions)  
 
-## [**Enemies**](Enemies)
-[Creating an enemy](Enemies#creating-an-enemy)  
-[Overridable functions](Enemies#overridable-functions)  
-[Misc. functions and variables](Enemies#misc-functions-and-variables)  
+## [**Battlers and Enemy Creation**](Battlers-and-Enemy-Creation)
+[PartyBattlers and EnemyBattlers](Battlers-and-Enemy-Creation#partybattlers-and-enemybattlers)  
+[Creating an enemy](Battlers-and-Enemy-Creation#creating-an-enemy)  
+[Overridable functions](Battlers-and-Enemy-Creation#overridable-functions)  
+[Misc. functions and variables](Battlers-and-Enemy-Creation#misc-functions-and-variables)  
 
 ## [**Enemy Attacks**](Enemy-Attacks)
 [Waves](Enemy-Attacks#waves)  
@@ -65,5 +68,6 @@
 
 ## [**Items and Spells**](Items-and-Spells)
 [Types of Items](Items-and-Spells#types-of-items)  
+[Default items](Items-and-Spells#default-items)  
 [Inventory](Items-and-Spells#inventory)  
 [Defining a spell](Items-and-Spells#defining-a-spell)  
