@@ -38,7 +38,7 @@ Cutscenes have several variables and functions available to them, as well as spe
 ### Overworld
 
 `getCharacter(id, index)`: Gets a Character with the specified ID. If `index` is defined, then it will return the `index`th number of that type of character (eg. if you have 3 Ralseis in your party and you call `cutscene:getCharacter("ralsei", 2)`, it will return the second Ralsei).  
-`getMarker(name)`: Gets a marker with the specified name. See [Overworld](Overworld) for more details.  
+`getMarker(name)`: Gets a marker with the specified name. See [Overworld](Overworld#markers) for more details.  
 `detachFollowers()`: Makes followers stop following the party leader.  
 `attachFollowers(return_speed, facing)`: Makes followers start following the party leader, approaching their positions at `return_speed`, and facing in the direction specified by `facing` afterwards, if defined. Returns a function to wait until the followers reach their intended positions.  
 `resetSprites()`: Resets the sprites of all party members.  
@@ -46,7 +46,7 @@ Cutscenes have several variables and functions available to them, as well as spe
 `look(chara, dir)`: Makes the character face in the direction specified.  
 `walkTo(chara, x, y, speed, facing)`: Makes the character walk towards the specified coordinates. Returns a function to wait until the character reaches their intended position.  
 `setSprite(chara, sprite, speed)`: Sets the character's sprite to the specified path. If `speed` is defined, play the sprite's animation (automatically looping).  
-`setAnimation(chara, anim)`: Sets the character's sprite to the specified animation (see `setAnimation()` for [sprites](Asset-Management) for detail about the animation argument). Returns a function that waits until the animation is finished, if it doesn't loop.  
+`setAnimation(chara, anim)`: Sets the character's sprite to the specified animation (see `setAnimation()` for [sprites](Asset-Management#sprites-and-the-sprite-object) for detail about the animation argument). Returns a function that waits until the animation is finished, if it doesn't loop.  
 `spin(chara, speed)`: Spins the character.  
 `slideTo(chara, x, y, speed)`: Moves the character to the specified coordinates without changing facing direction. Returns a function that waits until the character reaches their intended position.  
 `shakeCharacter(chara, x, y)`: Shakes the character. Returns a function that waits until the character stops shaking.  
@@ -68,7 +68,6 @@ The argument after the previously used arguments refers to the time it will take
 
 If `options.wait` is either not defined or true, then return a function that waits until the textbox is continued, and the Textbox instance used.  
 `choicer(choices, options)`: Creates a textbox with choices. `choices` is a table of strings, referring to each option available, and `options` is a table of extra information, able to define `top` and `wait` similar to `text()`. Returns a function that waits until a choice is made, and the numerical index of the choice that was chosen.  
-`alignFollowers`, `keepFollowerPositions`: TO-DO: document these (probably after [Overworld](Overworld) is redocumented)  
 
 ### Battle
 
@@ -78,7 +77,7 @@ If `options.wait` is either not defined or true, then return a function that wai
 `getTarget()`: Returns the target of the current action, if one is being performed.  
 `resetSprites()`: Resets the sprites of all party members and enemies.  
 `setSprite(chara, sprite, speed)`: Sets the character's sprite to the specified path. `chara` is either a string referring to a party member or enemy ID, or a PartyBattler or EnemyBattler instance.  
-`setAnimation(chara, anim)`: Sets the battler's sprite to the specified animation (see `setAnimation()` for [sprites](Asset-Management) for detail about the animation argument). Returns a function that waits until the animation is finished, if it doesn't loop.  
+`setAnimation(chara, anim)`: Sets the battler's sprite to the specified animation (see `setAnimation()` for [sprites](Asset-Management#sprites-and-the-sprite-object) for detail about the animation argument). Returns a function that waits until the animation is finished, if it doesn't loop.  
 `moveTo(chara, x, y, speed)`: Moves the battler to the specified position. Returns a function that waits until the battler reaches their intended position.  
 `shakeCharacter(chara, x, y)`: Shakes the battler. Returns a function that waits until the character stops shaking.  
 `shakeCamera(shake)`: Shakes the camera. Returns a function that waits until the camera stops shaking.  
@@ -109,7 +108,6 @@ When making text in Kristal, you're able to input commands directly within the s
 * `reset`, which resets text color back to normal.  
 * `#ffffff` or any hex code. The `#` is optional.  
 
-`font`: Changes the font of the text. See [Fonts](Asset-Management) for more detail (TO-DO: make someone else write that because i don't want to).  
 `style`: Changes the style of the text. The available styles are:
 * `none`: Text with no special effects.  
 * `menu`: Text with a black shadow effect.  
