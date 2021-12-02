@@ -8,7 +8,7 @@ As mentioned on the [World Objects](World-Objects#characters) page, Characters a
 * `mercy`: Displays a mercy number, with `arg` being the amount of mercy added.  
 * any other: Displays a number message, with `arg` being the text displayed. The available characters for `arg` are 0-9, `+`, `-`, `%`, and `/`.  
 
-`Battler:setAnimation(anim, callback)`, `Battler:setCustomSprite(sprite, ox, oy, speed, loop, after)`: Shorthand for calling [ActorSprite](Actors) functions.  
+`Battler:setAnimation(anim, callback)`, `Battler:setCustomSprite(sprite, ox, oy, speed, loop, after)`: Shorthand for calling [ActorSprite](Actors#actorsprite) functions.  
 `PartyBattler:hurt(amount, exact)`: Damages a party member. If `exact` is not true, then it will calculate how much to damage the party member based on the amount provided and the battler's defense.  
 `PartyBattler:down()`: Knocks out a party member.  
 `PartyBattler:revive()`: Revives a party member if they're down. Does not heal them.  
@@ -62,7 +62,7 @@ The following are fields that can be defined in the init function:
 Additionally, functions that should be called in the init function are:
 
 `setActor(id)`: Sets the actor for the enemy to use.  
-`registerAct(name, description, party, tp, highlight)`: Adds an act that the player can use for the enemy. `name` is a mandatory argument, and is the name that will be displayed in the act menu, as well as what is passed into `onAct` (see [Overridable Functions](Enemies#overridable-functions) below). `description` is an optional string that displays when hovering over the act, briefly describing it. `party` is an optional argument, being either a string, referring to either a single party member ID or `all`, which refers to all party members, or a table of IDs that refer to party members; if defined, the listed party members will be required for the act. `tp` is the TP cost of the act, defaulting to 0 if undefined. `highlight` is an optional table of Battler instances; if defined, the listed Battlers will be highlighted when the ACT is hovered over.  
+`registerAct(name, description, party, tp, highlight)`: Adds an act that the player can use for the enemy. `name` is a mandatory argument, and is the name that will be displayed in the act menu, as well as what is passed into `onAct` (see [Overridable Functions](Battlers-and-Enemy-Creation#overridable-functions) below). `description` is an optional string that displays when hovering over the act, briefly describing it. `party` is an optional argument, being either a string, referring to either a single party member ID or `all`, which refers to all party members, or a table of IDs that refer to party members; if defined, the listed party members will be required for the act. `tp` is the TP cost of the act, defaulting to 0 if undefined. `highlight` is an optional table of Battler instances; if defined, the listed Battlers will be highlighted when the ACT is hovered over.  
 `registerShortAct(name, description, party, tp, highlight)`: Same as `registerAct()`, but for short actions. Short actions all occur at the same time, instead of giving each act their own message.  
 `registerActFor(chara, name, description, party, tp, highlight)`: Same as `registerAct()`, but allows you to specify which party member the ACT should be available for, if there are multiple ACTing party members.  
 `registerShortActFor(chara, name, description, party, tp, highlight)`: Same as `registerShortAct()`, but allows you to specify which party member the ACT should be available for, if there are multiple ACTing party members.  
@@ -73,7 +73,7 @@ Due to the complexity of battles, enemies have several functions that they can o
 Functions that can be overridden include:
 
 `onActStart(battler, name)`: Called for each act immediately after each party member has selected their action, but before any acts are actually processed. Used for changing party member sprites.  
-`onAct(battler, name)`: Called when the game processes an act. Enemy responses to acts, such as adding mercy (see [Misc. Functions](Enemies#misc-functions-and-variables) below), should be done here. Returning a string will set the message box to that text, and proceed to the next action. Returning nil causes the game to wait until `Game.battle:finishAction()` is called manually.  
+`onAct(battler, name)`: Called when the game processes an act. Enemy responses to acts, such as adding mercy (see [Misc. Functions](Battlers-and-Enemy-Creation#misc-functions-and-variables) below), should be done here. Returning a string will set the message box to that text, and proceed to the next action. Returning nil causes the game to wait until `Game.battle:finishAction()` is called manually.  
 `onShortAct(battler, name)`: If an act is a short act, this will be called instead of `onAct()`, then immediately be called again for any other short acts. Other than that, it functions the same as `onAct()`. The returned text will be combined, separated by newlines.  
 `onCheck(battler)`: Called when the enemy is checked.  
 `onSpareable()`: Called when the enemy reaches 100% mercy. By default, sets the enemy's animation to `spared` if it exists.  
