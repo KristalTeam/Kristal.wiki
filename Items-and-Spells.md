@@ -45,6 +45,22 @@ In order for items (particularly consumables) to perform actions, functions must
 
 Additionally, there exists an extension of `Item` called `HealItem`. This functions the same as `Item`, but has an extra variable called `heal_amount` that heals the target of the item by that amount of health. Useful as shorthand for making healing consumables.
 
+# Default Items
+
+Kristal has implemented many of Deltarune's items as items available for any mod to use. These item IDs are globally available, and can be used by anything that refers to items:
+
+### Items
+`dark_candy`, `darkburger`, `dd_burger`, `glowshard`, `manual`, `revivemint`, `tensionbit`
+
+### Key items
+`cell_phone`
+
+### Weapons
+`mane_ax`, `red_scarf`, `snow_ring`, `wood_blade`
+
+### Armors
+`amber_card`, `royal_pin`, `silver_watch`
+
 # Inventory
 The Inventory is a class that keeps track of all items the party has for a save file. `Game.inventory` is a global reference to the current save file's inventory. Inventory is split up into 4 tables (called storages), each correlating to a type of item: `items`, `key_items`, `weapons`, and `armors`.
 
