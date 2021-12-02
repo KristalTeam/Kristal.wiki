@@ -4,7 +4,7 @@ Objects on the overworld are usually created as an extension of Event. They're c
 2: If the mod has a .lua file with the same name as the shape in `scripts/world/events`  
 3: If Kristal has a default object with the shape's name (eg. "savepoint" or "transition")  
 
-The main method to create new events is to make a file for it in `scripts/world/events`. This file should extend Event (or one of its extensions, discussed below), taking in `x`, `y`, `width`, `height`, and `data` as arguments. `x` and `y`, `width` and `height` all correlate to their respective Object properties, and `data` refers to all of the properties that the shape has in the map file.
+The main method to create new events is to make a file for it in `scripts/world/events`. This file should extend Event (or one of its extensions, discussed below), taking in `data` as an argument. `data` is a table containing `name`, `x`, `y`, `center_x`, `center_y`, `width`, `height`, and `properties`, based on shapes in the map file for a room. `name` is the name of the shape, `x` and `y` refer to its topleft, `center_x` and `center_y` refer to its center, `width` and `height` refer to its width and height if it exists, and `properties` is a table containing all custom properties defined by the shape.
 
 Events have some extra variables and functions that can be used to make overworld object creation more convenient. These are:
 
