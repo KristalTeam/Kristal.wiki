@@ -33,6 +33,12 @@
 ## [**Party Members**](Party-Members)
 [Creating a party member](Party-Members#creating-a-party-member)  
 
+## [**Items and Spells**](Items-and-Spells)
+[Types of Items](Items-and-Spells#types-of-items)  
+[Default items](Items-and-Spells#default-items)  
+[Inventory](Items-and-Spells#inventory)  
+[Defining a spell](Items-and-Spells#defining-a-spell)  
+
 ## [**Overworld**](Overworld)
 [Making rooms](Overworld#making-rooms)  
 [Using rooms in your mod](Overworld#using-rooms-in-your-mod)  
@@ -65,9 +71,3 @@
 [Arena](Enemy-Attacks#arena)  
 [Bullets](Enemy-Attacks#bullets)  
 [Soul](Enemy-Attacks#soul)  
-
-## [**Items and Spells**](Items-and-Spells)
-[Types of Items](Items-and-Spells#types-of-items)  
-[Default items](Items-and-Spells#default-items)  
-[Inventory](Items-and-Spells#inventory)  
-[Defining a spell](Items-and-Spells#defining-a-spell)  
