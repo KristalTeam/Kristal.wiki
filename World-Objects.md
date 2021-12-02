@@ -1,0 +1,126 @@
+# Events
+Objects on the overworld are usually created as an extension of Event. They're created by the `objects` layer in maps: when a room loads, it will go through each shape on the object layer and attempt to load it. There are 3 different ways events can be loaded, and it attempts them in order (moving to the next method if one fails):  
+1: If the mod has a `loadObject()` function that returns an object for the shape's name (see [mod.lua](Mod-Information#modjson-and-modlua) for more detail)  
+2: If the mod has a .lua file with the same name as the shape in `scripts/world/events`  
+3: If Kristal has a default object with the shape's name (eg. "savepoint" or "transition")  
+
+The main method to create new events is to make a file for it in `scripts/world/events`. This file should extend Event (or one of its extensions, discussed below), taking in `x`, `y`, `width`, `height`, and `data` as arguments. `x` and `y`, `width` and `height` all correlate to their respective Object properties, and `data` refers to all of the properties that the shape has in the map file.
+
+Events have some extra variables and functions that can be used to make overworld object creation more convenient. These are:
+
+`solid`: If true, the event will be a solid to characters.  
+`world`: A reference to the current World instance.  
+`setFlag(flag, value)`: Sets a save data flag for the object to the specified value.  
+`getFlag(flag, default)`: Gets a save data flag for the object, returning default if the flag doesn't exist.  
+
+Additionally, there are several extensions to Event that exist for conveniently making several common object types for the overworld. The following is a list of these classes, along with what name to give the shape in the `objects` layer of the map to automatically load one of these events. Some events take a `data` argument in their constructor; this refers to a table containing fields correlating to custom properties that can be defined for shapes in the map.
+
+`Transition(data)` (`transition`): Creates a transition to another room. The shape needs to be a rectangle, and should define the following custom properties:
+* `x`, `y` OR `marker`: The position the player should spawn at in the new room. If `x` and `y` are defined as numbers, it refers to the coordinates in pixels from the topleft of the room; if `marker` is defined as a string, it refers to the position defined by a marker with that name.  
+* `map`: The name of the map to load.  
+
+`Readable(x, y, width, height, text)` (`readable`): Creates a region that can be interacted with to start a text cutscene. When created through code, `text` should be a table of strings for dialogue. The shape needs to be a rectangle, and should define the following custom properties:
+* `text` OR `text1`, `text2`, etc: Strings for dialogue. If a series is defined with `text1`, `text2`, etc, then the cutscene will have multiple textboxes, one for each string.  
+
+`Script(data)` (`script`): Creates a region that starts a world cutscene, passing in the script object itself and the player that triggered it as arguments (see [Cutscenes](Cutscenes) for more detail). The shape needs to be a rectangle, and should define the following custom properties:
+* `script`: The file path to the cutscene, relative to `scripts/world/cutscenes`. The file must return a function, as opposed to a table of functions.  
+
+`InteractScript(data)` (`interactscript`): Creates an event that can be interacted with to start a world cutscene, passing in the script object itself, the player that triggered it, and the facing direction of the player as arguments. The shape needs to be a rectangle, and should define the following custom properties:
+* `script`: The file path to the cutscene, relative to `scripts/world/cutscenes`. The file must return a function, as opposed to a table of functions.  
+
+`NPC(actor, x, y, data)` (`npc`): Creates an NPC. When created through code, `actor` should refer to the ID of the actor to use. The shape should be either a point or a rectangle, and should define the following custom properties:
+* `actor`: The ID of the actor to use.  
+* `sprite` OR `animation`: If `sprite` is defined, the NPC's sprite will be set to path specified. Otherwise, if `animation` is defined, the NPC's sprite will be set to the animation with the ID specified, if the actor has it defined.  
+* `facing`: An optional property, defining the initial facing direction of the NPC.  
+* `solid`: An optional property, defining whether the NPC is solid.  
+* `script` OR `text` OR `text1`, etc: Optional properties, defining cutscenes for the NPC. If `script` is defined, then interacting with the NPC will start a cutscene with the file path defined, relative to `scripts/world/cutscenes`, passing in the NPC itself, the player that triggered it, and the facing direction of the player as arguments. Otherwise, if `text` or a series of `text1`, `text2`, etc is defined, then interacting with the NPC will start a text cutscene.  
+
+`ChaserEnemy(actor, x, y, data)` (`enemy`): Creates an enemy that can be used to start an encounter. When created through code, `actor` should refer to the ID of the actor to use. The shape should be either a point or a rectangle, and should define the following custom properties:
+* `actor`: The ID of the actor to use.  
+* `encounter`: The ID of the encounter that this enemy will start upon collision.  
+* `path`: An optional property, referring to the name of the path shape the enemy will follow.  
+* `speed`: If `path` is defined, this is a number referring to the speed that the enemy will move along the path.  
+* `progress`: If `path` is defined, this is a number between 0 and 1 referring to the distance along the path the enemy is.  
+* `chase`: An optional property, defining whether the enemy will chase the player when they see them.  
+* `chasedist`: If `chase` is true, this is a number defining the distance (in pixels) that the enemy can see the player from (defaulting to 200).  
+* `chasespeed`: If `chase` is true, this is a number defining the speed (in pixels per frame at 30fps) that the enemy will chase the player (defaulting to 9)
+
+`TreasureChest(x, y, data)` (`chest`): Creates a chest that can contain either money or an item. The shape should be either a point or a rectangle, and should define the following custom properties:
+* `item` OR `money`: If `item` is defined, then interacting with the chest will give an item with the matching ID to the party. Otherwise, if `money` is defined, then interacting with the chest will give that amount of gold to the party.  
+
+`Outline(data)` (`outline`): Creates a region that will cause characters inside it to display an outline that displays over other objects. The shape must be a rectangle, and does not need any custom properties defined.  
+`Silhouette(data)` (`silhouette`): Creates a region that will cause characters inside it to display a transparent silhouette that displays over other objects. The shape must be a rectangle, and does not need any custom properties defined.  
+`Savepoint(data)` (`savepoint`): Creates a savepoint. The shape must be a rectangle, and does not need any custom properties defined.
+
+# Characters
+
+Characters are Objects that have actors as sprites, with several functions to make moving them around an overworld simple. In the overworld, every NPC and party member is an instance of a Character. (In battles, those become Battlers; Characters and Battlers are exclusive to their respective game states, and will not function in the other.)
+
+It is usually not necessary to directly instantiate a character within code; party members are automatically created by World, and NPCs can be created through the NPC class, which extends Character. However, understanding their variables and functions is helpful, as it allows you to manipulate characters in many different ways, which can be applied within cutscenes or any other code.
+
+The variables and functions used by characters are:
+
+`actor`: The table of data for the [actor](Actors) the character uses.  
+`sprite`: The ActorSprite instance for the character.  
+`facing`: A string, being `right`, `down`, `left`, or `up`, referring to the facing direction of the character. Defaults to `down`.  
+`noclip`: Whether the character ignores collision.  
+`setFlag(flag, value)`: Sets a save data flag for the character to the specified value.  
+`getFlag(flag, default)`: Gets a save data flag for the character, returning default if the flag doesn't exist.  
+`setActor(actor)`: Sets the character's actor. `actor` can be either a string referring to the ID of an actor, or a table of data to create an actor.  
+`setFacing(dir)`: Sets the character's facing direction to the string specified.  
+`moveTo(x, y)`: Moves the character to the specified position, relative to the topleft of the current room, in pixels.  
+`move(x, y, speed)`: Moves the character `x` pixels horizontally and `y` pixels vertically, multiplied by `speed` if provided.  
+`shake(x, y)`: Shakes the character's sprite.  
+`setSprite(sprite)`, `setCustomSprite(sprite, ox, oy)`, `resetSprite()`, `setAnimation(anim)`, `play(speed, loop, reset, on_finished)`: Shorthand for calling ActorSprite functions.  
+`jumpTo(x, y, speed, time, jump_sprite, land_sprite)`: Makes the character jump to the specified position, relative to the topleft of the room. `speed` is how high the character jumps, `time` is how long the jump takes, `jump_sprite` is an animation ID or sprite path to use for the jump animation, and `land_sprite` is an animation ID or sprite path to play when the character lands at the intended position.  
+`statusMessage(type, arg, color, kill)`: Spawns a DamageNumber at the character's position. `type` is the type of message, `arg` is an argument referring to data the type of message needs, `color` an optional field referring to the color of the message, and `kill` is an optional boolean defining whether other status messages should disappear when this one does. Returns the DamageNumber instance.  
+`convertToFollower(index)`: Converts the character to a follower (see below), inserting it at `index` if defined, and at the end otherwise. Returns the new Follower instance.  
+`convertToPlayer()`: Converts the character to the new party leader. Returns the new Player instance.  
+`convertToNPC(properties)`: Converts the character to an NPC. `properties` is a table of data correlating to properties that can be defined by a map NPC (see above). Returns the new NPC instance.  
+`spin(speed)`: Causes the character to start spinning. `speed` is a number referring to how fast the character spins, where positive numbers spin clockwise.  
+
+# Types of Characters
+
+Alongside the Character class exists multiple extensions of it. Each extension is responsible for handling specific functionality for different kinds of characters. The game handles the assignment of types automatically, and the `Character:convertTo...` functions can be used to change what type a Character is. Each of the following sections will describe an extension of Character, what it's responsible for, and the variables that can be changed for that specific extension.
+
+### Player
+
+The Player character is the party leader. This character is what the human player controls during overworld gameplay. It is also responsible for colliding with interacting with events, colliding with overworld bullets, and other important overworld activities. However, the Player doesn't necessarily need to have a PartyMember defined for it, as only characters listed in the mod's `party` table are actually considered part of the party. Players can be created through `Game.world:spawnPlayer(x, y, actor)`. By default, there only ever exists one Player instance at a time; spawning a new Player through the `World:spawnPlayer()` function gets rid of the old one.  
+
+`force_run`: If true, the player will always run, regardless of whether the run button is held or Auto Run is enabled.  
+
+### Follower
+
+Followers are characters that follow the Player; by default, this refers to any party members that aren't the first one. Similarly to the player, they don't strictly need to have party member data defined for them; any character can be a follower if converted to one. Followers can be created through `Follower(actor, x, y, target)`, where `target` is a Player instance.
+
+`index`: The placement of the follower in the list. The follower directly behind the player has an index of 1, and it increases for each follower.  
+`target`: The Player instance that the follower follows.
+
+### ChaserEnemy
+
+ChaserEnemies refer to any enemies on the overworld. As mentioned earlier in Events, they're responsible for starting encounters, and can be created through the class mentioned. They don't have any variables or functions useful to change.
+
+# Battle Areas and World Bullets
+
+Battle areas refer to regions where bullets will start spawning. When the player is colliding with one, the overworld will darken, the `battleareas` tile layer will become visible (if one is made for the room), all followers will turn invisible, and the player's soul will appear and they'll darken and get a colored outline. During this, `Game.world.in_battle` will be set to true; you can check this bool to see when to spawn bullets.
+
+WorldBullet is an Object that will damage the party when it collides with the player. They can be spawned through `Game.world:spawnBullet(bullet, ...)`. There are 2 different ways bullets can be loaded, and it attempts them in order (moving to the next method if one fails):  
+1: If a file that returns a WorldBullet extension exists at `scripts/world/bullets/[bullet].lua`, where `[bullet]` is the string passed into the first argument of `World:spawnBullet()`. When using this method, `...` will be passed into the WorldBullet's constructor as arguments.  
+2: If a sprite exists at the path defined by the first argument passed into `World:spawnBullet()`. When using this method, `...` refers to the `x`, `y`, and `sprite` of the bullet. `x` and `y` are relative to the topleft of the current room in pixels, and `sprite` will automatically be passed into `setSprite()` for the bullet (see below).  
+
+WorldBullets have many variables and functions that should be used to define information about them. Since they are Objects, the `physics` table can be used to move them automatically. The available variables and functions are:
+
+`damage`: How much damage the bullet will deal to each party member (defaults to 10).  
+`inv_timer`: How long the party will be invincible after being hit by the bullet (defaults to 1.33).  
+`destroy_on_hit`: Whether the bullet will remove itself upon colliding with the player (defaults to false).  
+`remove_offscreen`: Whether the bullet will remove itself when it goes offscreen (defaults to true).  
+`battle_fade`: Whether the bullet's opacity fades out when the battle area is exited (defaults to true).  
+`world`: Refers to the current World instance. Is defined when it's added to a parent, if the parent is a World instance.  
+`setSprite(texture, speed, loop, on_finished)`: Sets the sprite of the bullet, automatically setting its origin to 0.5, 0.5 and its scale to 2, as these are the settings for most Deltarune bullets. `speed`, `loop`, and `on_finished` will be passed into the [sprite's](Asset-Management#sprites-and-the-sprite-object) `play()` function.  
+`isBullet(id)`: Returns whether the bullet either is the bullet with the specified ID, or extends it.
+
+Additionally, if you make an extension of WorldBullet in `scripts/world/bullets`, there exists a few functions that can be overridden to define extra functionality if desired:
+
+`getDamage()`: How much damage the bullet will deal to each party member. Returns `damage` by default.  
+`onCollide(soul)`: Called when the player collides with the bullet. Responsible for calling `onDamage()` and removing the bullet if `destroy_on_hit` is true.  
+`onDamage(soul)`: Called by `onCollide()` if the soul's invincibility timer is 0. Responsible for damaging the player by the amount returned by `getDamage()`.
