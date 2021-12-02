@@ -65,7 +65,7 @@ _A note for screen position functions: the screen position accounts for the wind
 `getRelativePos(other, x, y)`: Gets the position of the object x units horizontally and y units vertically from another object.  
 `getStage()`: Gets the highest parent of the object. In other words, if the object's parent has its own parent, return `parent:getStage()` instead.  
 `getDrawColor()`: Gets the color of the object, multiplied by its parent's color if `inherit_color` is true.  
-`collidesWith(other)`: Returns whether the object is colliding with `other`. `other` can be either a Collider or an Object with `collider` defined. See [Collision](Objects#collision) for more detail.  
+`collidesWith(other)`: Returns whether the object is colliding with `other`. `other` can be either a Collider or an Object with `collider` defined. See [Collision](Objects#collision) below for more detail.  
 `remove()`: Removes the object.  
 `explode()`  
 `addChild(child)`: Makes the object the parent of the specified child.  
