@@ -28,7 +28,7 @@ The following variables and functions can be used to set information for the enc
 `music`: File path for the encounter's music, relative to `assets/music`.  
 `default_xactions`: Determines whether the battle has X-Actions enabled. True by default.  
 `no_end_message`: If true, the encounter will not display the victory message when the battle is won.  
-`addEnemy(enemy, x, y)`: Adds an enemy to the battle at the x and y positions. `enemy` is a string referring to the file name of an enemy file (see [Enemies](Enemies) for more detail).  
+`addEnemy(enemy, x, y)`: Adds an enemy to the battle at the x and y positions. `enemy` is a string referring to the file name of an enemy file (see [Enemies](Battlers-and-Enemy-Creation#creating-enemies) for more detail).  
 
 Additionally, the following functions can be overridden (though it is not necessary to do so for an encounter to work):
 
@@ -47,7 +47,6 @@ Additionally, the following functions can be overridden (though it is not necess
 Beyond functions that the Encounter class has for itself, there are also variables and functions in the state `Game.battle`. These are generally used by encounters, enemies, and waves. These include:
 
 `arena`: Refers to the Arena instance when it exists.  
-`timer`: A timer from the [hump timer library](https://hump.readthedocs.io/en/latest/timer.html) included in Kristal, starting when the battle starts.  
 `party`: A table of the party members in the battle.  
 `enemies`: A table of the enemies in the battle.  
 `soul`: Refers the the instance of the player during waves.  
@@ -58,7 +57,7 @@ Beyond functions that the Encounter class has for itself, there are also variabl
 
 `registerXAction(party, name, description, tp)`: Adds an X-Action to a party member. `party` refers to the ID of a party member that receives the action, `name` is the name of the X-Action, `description` is the brief description used in battle, and `tp` is how much TP the act costs to use (defaults to 0).  
 `finishAction(action)`: Marks an action as processed and moves on. If `action` is not specified, it will refer to the current action being processed.  
-`checkSolidCollision(collider)`: Returns whether the collider is colliding with the arena. If true, it also returns the arena itself. See [Collision](Enemy-Attacks#collision) for more detail.  
+`checkSolidCollision(collider)`: Returns whether the collider is colliding with the arena. If true, it also returns the arena itself. See [Collision](Objects#collision) for more detail.  
 `hurt(amount, element)`: Damages a random player. Currently half-implemented.  
 `setWaves(waves)`: Called just before the waves start, clearing previous waves and setting the new wave to what `waves` specifies. `waves` is either a table of Wave instances or a table of strings referring to wave IDs. `selectWave()` must be called on at least one enemy for waves to work properly; see [Waves](Enemy-Attacks#waves) for more detail.  
 `nextTurn()`: Sets the battle to the next player turn.  
