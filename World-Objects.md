@@ -15,17 +15,17 @@ Events have some extra variables and functions that can be used to make overworl
 
 Additionally, there are several extensions to Event that exist for conveniently making several common object types for the overworld. The following is a list of these classes, along with what name to give the shape in the `objects` layer of the map to automatically load one of these events. Some events take a `data` argument in their constructor; this refers to a table containing fields correlating to custom properties that can be defined for shapes in the map.
 
-`Transition(data)` (`transition`): Creates a transition to another room. The shape needs to be a rectangle, and should define the following custom properties:
+`Transition(x, y, w, h, data)` (`transition`): Creates a transition to another room. The shape needs to be a rectangle, and should define the following custom properties:
 * `x`, `y` OR `marker`: The position the player should spawn at in the new room. If `x` and `y` are defined as numbers, it refers to the coordinates in pixels from the topleft of the room; if `marker` is defined as a string, it refers to the position defined by a marker with that name.  
 * `map`: The name of the map to load.  
 
-`Readable(x, y, width, height, text)` (`readable`): Creates a region that can be interacted with to start a text cutscene. When created through code, `text` should be a table of strings for dialogue. The shape needs to be a rectangle, and should define the following custom properties:
+`Readable(text, x, y, w, h)` (`readable`): Creates a region that can be interacted with to start a text cutscene. When created through code, `text` should be a table of strings for dialogue. The shape needs to be a rectangle, and should define the following custom properties:
 * `text` OR `text1`, `text2`, etc: Strings for dialogue. If a series is defined with `text1`, `text2`, etc, then the cutscene will have multiple textboxes, one for each string.  
 
-`Script(data)` (`script`): Creates a region that starts a world cutscene, passing in the script object itself and the player that triggered it as arguments (see [Cutscenes](Cutscenes) for more detail). The shape needs to be a rectangle, and should define the following custom properties:
+`Script(script, x, y, w, h)` (`script`): Creates a region that starts a world cutscene, passing in the script object itself and the player that triggered it as arguments (see [Cutscenes](Cutscenes) for more detail). When created through code, `script` should refer to the file path to a cutscene. The shape needs to be a rectangle, and should define the following custom properties:
 * `script`: The file path to the cutscene, relative to `scripts/world/cutscenes`. The file must return a function, as opposed to a table of functions.  
 
-`InteractScript(data)` (`interactscript`): Creates an event that can be interacted with to start a world cutscene, passing in the script object itself, the player that triggered it, and the facing direction of the player as arguments. The shape needs to be a rectangle, and should define the following custom properties:
+`InteractScript(script, x, y, w, h)` (`interactscript`): Creates an event that can be interacted with to start a world cutscene, passing in the script object itself, the player that triggered it, and the facing direction of the player as arguments. When created through code, `script` should refer to the file path to a cutscene. The shape needs to be a rectangle, and should define the following custom properties:
 * `script`: The file path to the cutscene, relative to `scripts/world/cutscenes`. The file must return a function, as opposed to a table of functions.  
 
 `NPC(actor, x, y, data)` (`npc`): Creates an NPC. When created through code, `actor` should refer to the ID of the actor to use. The shape should be either a point or a rectangle, and should define the following custom properties:
@@ -48,9 +48,11 @@ Additionally, there are several extensions to Event that exist for conveniently 
 `TreasureChest(x, y, data)` (`chest`): Creates a chest that can contain either money or an item. The shape should be either a point or a rectangle, and should define the following custom properties:
 * `item` OR `money`: If `item` is defined, then interacting with the chest will give an item with the matching ID to the party. Otherwise, if `money` is defined, then interacting with the chest will give that amount of gold to the party.  
 
-`Outline(data)` (`outline`): Creates a region that will cause characters inside it to display an outline that displays over other objects. The shape must be a rectangle, and does not need any custom properties defined.  
-`Silhouette(data)` (`silhouette`): Creates a region that will cause characters inside it to display a transparent silhouette that displays over other objects. The shape must be a rectangle, and does not need any custom properties defined.  
-`Savepoint(data)` (`savepoint`): Creates a savepoint. The shape must be a rectangle, and does not need any custom properties defined.
+`Savepoint(text, x, y)` (`savepoint`): Creates a savepoint. When created through code, `text` should be a table of strings for text. The shape must be a rectangle, and should define the following custom properties:
+* `text` OR `text1`, `text2`, etc: Strings for text to display upon interaction, before the save prompt. If a series is defined with `text1`, `text2`, etc, then the savepoint will have multiple textboxes, one for each string.  
+
+`Outline(x, y, w, h)` (`outline`): Creates a region that will cause characters inside it to display an outline that displays over other objects. The shape must be a rectangle, and does not need any custom properties defined.  
+`Silhouette(x, y, w, h)` (`silhouette`): Creates a region that will cause characters inside it to display a transparent silhouette that displays over other objects. The shape must be a rectangle, and does not need any custom properties defined.  
 
 # Characters
 
