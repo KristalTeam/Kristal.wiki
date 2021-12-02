@@ -47,10 +47,10 @@ Defines paths that enemies and cutscenes can use to assist movement. Any shapes 
 Defines solid collision for specifically enemies.
 
 ### `battleareas`
-Defines areas where bullets will spawn, triggering certain visual effects. See [Battle Areas](World-Objects#battle-areas) for more detail.
+Defines areas where bullets will spawn, triggering certain visual effects. See [Battle Areas](World-Objects#battle-areas-and-world-bullets) for more detail.
 
 ### `battleborder` (Tile Layer)
-Defines tiles that will appear during battle areas on the overworld. See [Battle Areas](World-Objects#battle-areas) for more detail.
+Defines tiles that will appear during battle areas on the overworld. See [Battle Areas](World-Objects#battle-areas-and-world-bullets) for more detail.
 
 ## Step 4: Exporting
 Once your room is finished, you can export it for usage in Kristal. Go to File -> Export As, and export the file as a .lua file (see [below](Overworld#using-rooms-in-your-mod) for where to export it to). After you've done this once, you can then do File -> Export (Ctrl+E) to export the map without having to specify the location.
@@ -113,4 +113,4 @@ Additionally, some functions can be extended for extra functionality:
 `heal(target, amount)`: Heals a Character by the specified amount.  
 `hurtParty(amount)`: Hurts all party members by the specified amount.  
 `startCutscene(group, id, ...)`, `showText(text, after)`: See [Starting Cutscenes](Cutscenes#starting-cutscenes).  
-`spawnBullet(bullet, ...)`: Spawns an overworld bullet. See [Battle Areas](World-Objects#battle-areas) for more detail.  
+`spawnBullet(bullet, ...)`: Spawns an overworld bullet. See [Battle Areas](World-Objects#battle-areas-and-world-bullets) for more detail.  
