@@ -85,8 +85,9 @@ Outside of the Utils library, Kristal also has several global variables that can
 Enabling Debug Hotkeys in the main menu enables several debug keybinds to use for debugging and coding purposes. These include:  
 
 ### Common
-`F6`: Toggles `DEBUG_RENDER`, a global variable that can be checked in code. By default, renders text describing the current gamestate, and draws hitboxes for most objects.  
+`F6`: Toggles `DEBUG_RENDER`, a global variable that can be checked in code. By default, `DEBUG_RENDER` is checked to render text describing the current gamestate and draw hitboxes for most objects.  
 `m`: Pauses or resumes music.  
+`\``: Opens a console that allows you to execute Lua code.  
 
 ### Battle
 `h`: Heals every party member to full health.  
