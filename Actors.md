@@ -42,7 +42,8 @@ Many IDs are used by Kristal when certain actions are done. They are optional, a
 
 ### For enemies
 `hurt`: Used when the enemy is hit.  
-`spared`: Used when the enemy is spareable.
+`spared`: Used when the enemy is spareable or spared.  
+`defeat`: Used when the enemy is defeated, if it doesn't run away or die.  
 
 ### For party members
 `battle/idle`: Idle animation when the player is in battle.  
