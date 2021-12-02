@@ -20,7 +20,24 @@ The index for each animation is its ID, and animations can be played by referrin
 
 `offsets`: A table similar to `animations`, which defines how far offset a sprite is from the default sprite's position. Each index refers to an animation ID from `animations`, and the value is a table of 2 values, representing the x and y offset.
 
+# ActorSprite
+
+ActorSprite is a class that extends Sprite. Objects that use actors use an ActorSprite for their `sprite` variable instead of a normal Sprite. ActorSprites are useful for these objects because they have extra variables and functions that are commonly useful for actors:
+
+`actor`: The table of data corresponding to this actor.  
+`sprite`: The actor's Sprite instance that it changes the texture of.  
+`directional`: Whether the current animation has facing directions.  
+`facing`: The facing direction of the actor, checked if `directional` is true. Defaults to `down`.  
+`shake_x`, `shake_y`: How much the sprite should shake visually.  
+`aura`: If true, the actor will emit a red aura. Used by overworld enemies.  
+`resetSprite()`: Resets the sprite to its default animations.  
+`setSprite(texture, keep_anim)`: Sets the sprite to the specified path, relative to the actor's path.
+`setCustomSprite(sprite, ox, oy, keep_anim)`: Sets the sprite to the specified path, relative to `assets/sprites`. `ox` and `oy` will offset the texture by the specified amount if defined.  
+`setAnimation(anim, callback)`: Sets the sprite's animation. `anim` can be either a string, referring to the ID of an animation defined for the actor, or a table, corresponding to the same arguments for [Sprite's `setAnimation()` function](Asset-Management#sprites-and-the-sprite-object). `callback`, if defined, will be called when the animation is complete.  
+`set(name, callback)`: Sets the sprite. If `name` refers to an animation ID for the actor, it will set that animation, and call `callback` when the animation completes if defined; otherwise, it will attempt to set the sprite to the specified path, and call `callback` immediately if defined.  
+
 # Default Animations
+
 Many IDs are used by Kristal when certain actions are done. They are optional, and the game will just not play an animation when trying to use a default ID that has not been specified. The following is a list of default IDs called by the game:
 
 ### For enemies
