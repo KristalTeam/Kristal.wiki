@@ -62,7 +62,7 @@ The following functions are functions that can be defined:
 * `onRegisterCutscenes()`  
 * `onRegisterMaps()`  
 
-`loadObject(world, name, data)`: Called every time an overworld object loads. `world` refers to the current `Game.world` instance, `name` is the name of the object, and `data` is a table of the object's properties. Should return an object if it successfully loaded; otherwise, return `nil`. See [Events](Events-and-Characters#Events) for more detail.  
+`loadObject(world, name, data)`: Called every time an overworld object loads. `world` refers to the current `Game.world` instance, `name` is the name of the object, and `data` is a table of the object's properties. Should return an object if it successfully loaded; otherwise, return `nil`. See [Events](World-Objects#Events) for more detail.  
 `getActionButtons(battler, types)`: Called for each party member when the game retrieves the list of action buttons for the member for battle. `battler` is an instance of the PartyBattler, and `types` is a table of strings referring to the list of actions the battler would normally have. Returning a table of strings will cause the battler passed into the function to have the action buttons specified by the table (eg. returning `{"act", "defend"}` if `battler.chara.id` is `kris` will make it so Kris only has ACT and DEFEND buttons in battles). This is not necessary for basic action bars; see [Party Members](Party-Members) for more detail.  
 
 # Save Data
