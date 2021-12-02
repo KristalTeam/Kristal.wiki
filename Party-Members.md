@@ -24,8 +24,8 @@ The following are fields that the table can contain:
 `head_icons`: Path to the sprite used as the icon in battle UI.  
 `name_sprite`: Path to the sprite used for the name of the party member in battle UI.  
 `has_act`, `has_spells`: Booleans that represent whether the party member can act or use spells.  
-`spells`: A table of strings, each referring to a spell ID (see [Spells](Spells) for more detail). Saved to the save file.  
+`spells`: A table of strings, each referring to a spell ID (see [Spells](Items-and-Spells#defining-a-spell) for more detail). Saved to the save file.  
 `stats`: A table representing the base stats for the party member. Contains the fields `health`, `attack`, `defense`, and `magic`. Saved to the save file.  
 `weapon_icon`: Path to the sprite used for the weapon type for this party member.  
-`equipped`: A table representing the default equipment the party member starts with. Contains `weapon`, a string referring to a weapon ID, and `armor`, a table of IDs of armor. (See [Items](Items) for more detail.) Saved to the save file.  
+`equipped`: A table representing the default equipment the party member starts with. Contains `weapon`, a string referring to a weapon ID, and `armor`, a table of IDs of armor. (See [Items](Items-and-Spells#types-of-items) for more detail.) Saved to the save file.  
 `vars`: A table of any arbitrary fields, used for storing extra data about the party member for gameplay. Saved to the save file.
