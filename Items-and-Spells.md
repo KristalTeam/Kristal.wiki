@@ -1,5 +1,5 @@
 # Types of Items
-There are multiple kinds of items available to make in Kristal. These types are `armors`, `weapons`, `consumables`, and `key`, and their files go in `scripts/data/items/[type]`, with `[type]` being one of the four mentioned. All items are created in the same fashion. They're created similarly to [party members](Party-Members), where you create an instance of the `Item` class, passing in a table of data, and return it. However, unlike party members, most items need functions overridden for them; thus, you'll want to save the instance as a variable, and change that variables functions before returning it. A basic item file looks something like this:
+There are multiple kinds of items available to make in Kristal. These types are `armors`, `weapons`, `consumables`, and `key`, and their files go in `scripts/data/items/[type]`, with `[type]` being one of the four mentioned. All items are created in the same fashion. They're created similarly to [party members](Party-Members), where you create an instance of the `Item` class, passing in a table of data, and return it. Since most items need functions overridden for them, you'll want to do the method involving saving the instance to a local variable to allow you to edit the item. A basic item file looks something like this:
 
 ```lua
 local item = Item{
