@@ -32,6 +32,7 @@
 
 ## [**Party Members**](Party-Members)
 [Creating a party member](Party-Members#creating-a-party-member)  
+[Using functions](Party-Members#using-functions)  
 
 ## [**Items and Spells**](Items-and-Spells)
 [Types of Items](Items-and-Spells#types-of-items)  
