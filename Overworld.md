@@ -38,7 +38,7 @@ Used to indicate significant points for rooms, such as room transition entry poi
 The spawn point object used to indicate the starting position of the room when loaded via entering the mod or from loading a save must be called `spawn`. All markers other than this initial spawn point can be named whatever you like; the name will be referenced later by other objects.
 
 ### `objects`
-All NPCs, items, events, and transitions go on this layer; basically everything that the player has a special interaction with (excluding [encounters](Encounters)). Its placement follows similar rules to markers, where either rectangles or points are valid; however, some objects, such as transitions, need to be rectangles. See [Events](Events-and-Characters) for more detail.
+All NPCs, items, events, and transitions go on this layer; basically everything that the player has a special interaction with (excluding [encounters](Encounters)). Its placement follows similar rules to markers, where either rectangles or points are valid; however, some objects, such as transitions, need to be rectangles. See [Events](World-Objects) for more detail.
 
 ### `paths`
 Defines paths that enemies and cutscenes can use to assist movement. Any shapes on this layer will define a path, with its name to be referenced by other objects.
@@ -47,22 +47,21 @@ Defines paths that enemies and cutscenes can use to assist movement. Any shapes 
 Defines solid collision for specifically enemies.
 
 ### `battleareas`
-Defines areas where bullets will spawn, triggering certain visual effects. See [Battle Areas](Events-and-Characters#battle-areas) for more detail.
+Defines areas where bullets will spawn, triggering certain visual effects. See [Battle Areas](World-Objects#battle-areas) for more detail.
 
 ### `battleborder` (Tile Layer)
-Defines tiles that will appear during battle areas on the overworld. See [Battle Areas](Events-and-Characters#battle-areas) for more detail.
+Defines tiles that will appear during battle areas on the overworld. See [Battle Areas](World-Objects#battle-areas) for more detail.
 
 ## Step 4: Exporting
 Once your room is finished, you can export it for usage in Kristal. Go to File -> Export As, and export the file as a .lua file (see [below](Overworld#using-rooms-in-your-mod) for where to export it to). After you've done this once, you can then do File -> Export (Ctrl+E) to export the map without having to specify the location.
 
 # Using rooms in your mod
 
-Map files can be stored for a mod in 3 different ways. These methods are:
+Map files can be stored for a mod in 2 different ways. These methods are:
 * The exported map.lua file goes in `scripts/world/maps`, and its file name is the name of the room.
 * The exported map.lua file goes in `scripts/world/maps/[roomname]`, and the file is named `data.lua`; the folder name is the name of the room. If you put a `map.lua` file in the same folder, it will load code from that file when the room is loaded (see the [Map Class](Overworld#the-map-class) documentation below for more detail).  
-* The exported map.lua file goes in `scripts/data/maps`, and its file name is the name of the room. If you put a `[roomname].lua` file in `scripts/world/maps`, it will load code from that file when the room is loaded.
 
-To indicate the room that your mod initially loads into, you can set the `map` field in your mod's [mod.json](Basic-Setup#modjson) file to be the name of the room. Other rooms can be referenced by objects like transitions, or other code.
+To indicate the room that your mod initially loads into, you can set the `map` field in your mod's [mod.json](Mod-Information#modjson-and-modlua) file to be the name of the room. Other rooms can be referenced by objects like transitions, or other code.
 
 # The Map Class
 
@@ -107,11 +106,11 @@ Additionally, some functions can be extended for extra functionality:
 `width`, `height`: The width and height of the current room, in pixels.  
 `camera`: The [Camera instance](https://hump.readthedocs.io/en/latest/camera.html) used for the room.  
 `camera_attached`: Whether the camera is currently panning to the party leader.  
-`player`: The current Player instance. See [Characters](Events-and-Characters) for more detail.  
+`player`: The current Player instance. See [Characters](World-Objects#characters) for more detail.  
 `soul`: The current Soul instance, if the player is in a battle area.  
 `timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html).  
 
 `heal(target, amount)`: Heals a Character by the specified amount.  
 `hurtParty(amount)`: Hurts all party members by the specified amount.  
 `startCutscene(group, id, ...)`, `showText(text, after)`: See [Starting Cutscenes](Cutscenes#starting-cutscenes).  
-`spawnBullet(bullet, ...)`: Spawns an overworld bullet. See [Battle Areas](Events-and-Characters#battle-areas) for more detail.  
+`spawnBullet(bullet, ...)`: Spawns an overworld bullet. See [Battle Areas](World-Objects#battle-areas) for more detail.  
