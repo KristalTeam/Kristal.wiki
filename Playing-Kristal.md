@@ -1,5 +1,5 @@
 # Installing and Playing Mods
-Mods can be installed in one of 2 places: inside the Kristal directory itself (at `kristal/mods`), or at `AppData/roaming/LOVE/kristal/mods`. The latter folder can be found by selecting "Open mods folder" on the main menu. To play a mod, download it and put its folder at one of those locations. You don't need to extract if it's a .zip.
+Mods can be installed in one of 2 places: inside the Kristal directory itself (at `kristal/mods`), or at the location where the game stores saves, either  `AppData/Roaming/LOVE/kristal/mods` or `AppData/Roaming/kristal/mods`, depending on whether the game is run as a .exe or through LOVE. The latter folder can be found by selecting "Open mods folder" on the main menu. To play a mod, download it and put its folder at one of those locations. You don't need to extract if it's a .zip.
 
 Mods can optionally have save file compatibility. If a mod does not have this, then it automatically saves and loads to a single file for a mod. Save files are located at `AppData/roaming/LOVE/kristal/saves`.
 
