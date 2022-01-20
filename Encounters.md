@@ -1,3 +1,5 @@
+*Relevant files: [encounter.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/scripts/encounter.lua), [battle.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/battle.lua)*
+
 # Making an Encounter
 Encounters are what the game uses to create battles against enemies. They contain information about what enemies are present, what the environment is like (background, music, etc), and so on. Encounter files should go in `scripts/battle/encounters`.
 
