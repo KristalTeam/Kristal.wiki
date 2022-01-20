@@ -99,7 +99,7 @@ Some facets of Kristal modding are incredibly important to understanding how to 
 The wiki will frequently denote global variables in paragraphs with code blocks, eg. `Object` or `Utils`. These global variables will likely refer to either a table, a [class](Utilities-and-Debugging#class), or an (extension of) [Object](Objects). These variables, unless otherwise specified, can be used globally within the code. Each type also has specific rules regarding how they can be used in code:
 * Tables, such as `Utils` or `Assets`, exist mostly to organize functions or data in an easily accessible manner. To call functions for them, you call the function without passing in the table itself (eg. `Utils.round()`).  
 * Classes, such as `Music` or `Encounter`, are simple classes that do not extend anything else. They do not contain any functions or variables other than the ones specified by the wiki (though sometimes the wiki will not document variables that are largely intended for internal Kristal use only). The variables themselves cannot be used to reference variables; instead, an instance needs to be created, through calling the variable as if it is a function (eg. `local mus = Music()`). This instance can then be used to call   
-* Objects, such as `Sprite` or `Wave`, are special classes containing many functions and variables that can be used. See [Objects](Objects) for more details.
+* Objects, such as `Sprite` or `Bullet`, are special classes containing many functions and variables that can be used. See [Objects](Objects) for more details.
 
 Majority of Kristal's global variables are Objects; hence, it is strongly recommended to familiarize yourself with the [Objects](Objects) page, as it defines all relevant functions and variables.
 
