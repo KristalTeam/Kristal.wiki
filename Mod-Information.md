@@ -90,3 +90,18 @@ Additionally, the `Game` table has the following functions available related to 
 * If `...` is either a table with 2 numbers, or a series of 2 numbers, the player will spawn at the coordinates specified, in pixels from the topleft of the room.  
 
 `Game:loadQuick()`: Loads the most recent quicksave, or most recent save if there is no quicksave.
+
+# Important Tips
+
+Some facets of Kristal modding are incredibly important to understanding how to make a mod, but they may not be entirely intuitive to learn. **It is very important for modders to read this section to be able to understand both the documentation and the code itself.**
+
+### Global Tables and Classes
+The wiki will frequently denote global variables in paragraphs with code blocks, eg. `Object` or `Utils`. These global variables will likely refer to either a table, a [class](Utilities-and-Debugging#class), or an (extension of) [Object](Objects). These variables, unless otherwise specified, can be used globally within the code. Each type also has specific rules regarding how they can be used in code:
+* Tables, such as `Utils` or `Assets`, exist mostly to organize functions or data in an easily accessible manner. To call functions for them, you call the function without passing in the table itself (eg. `Utils.round()`).  
+* Classes, such as `Music` or `Encounter`, are simple classes that do not extend anything else. They do not contain any functions or variables other than the ones specified by the wiki (though sometimes the wiki will not document variables that are largely intended for internal Kristal use only). The variables themselves cannot be used to reference variables; instead, an instance needs to be created, through calling the variable as if it is a function (eg. `local mus = Music()`). This instance can then be used to call   
+* Objects, such as `Sprite` or `Wave`, are special classes containing many functions and variables that can be used. See [Objects](Objects) for more details.
+
+Majority of Kristal's global variables are Objects; hence, it is strongly recommended to familiarize yourself with the [Objects](Objects) page, as it defines all relevant functions and variables.
+
+### Consistency across Framerates
+Kristal, unlike Deltarune, runs at an uncapped framerate; while Deltarune runs at a constant 30 FPS, Kristal can run at any FPS. In order to maintain consistency between framerates, Kristal implements a global `DTMULT` variable. This variable is updated every frame, and is equal to the difference of time between frames multiplied by 30. In other words, at 30 FPS, this value will be equal to 1; at 60 FPS, it will be equal to 0.5, etc. Multiplying changes of any values by `DTMULT` is necessary to ensure the change is consistent at any FPS.
