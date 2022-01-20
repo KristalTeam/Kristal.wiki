@@ -1,4 +1,4 @@
-*Relevant files: [sprite.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/objects/sprite.lua), [assets.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/assets.lua), [music.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/music.lua)
+*Relevant files: [sprite.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/objects/sprite.lua), [assets.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/assets.lua), [music.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/music.lua)*
 
 ### _Before reading this page, it is recommended to read [Objects](Objects) first._
 
