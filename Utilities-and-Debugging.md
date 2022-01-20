@@ -1,4 +1,4 @@
-*Relevant files: [utils.lua](https://github.com/SylviBlossom/kristal/blob/main/src/utils/utils.lua), [lib](https://github.com/SylviBlossom/kristal/tree/main/src/lib), [vars.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/vars.lua)*
+*Relevant files: [utils.lua](https://github.com/SylviBlossom/kristal/blob/main/src/utils/utils.lua), [lib folder](https://github.com/SylviBlossom/kristal/tree/main/src/lib), [vars.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/vars.lua)*
 
 # External Libraries
 Kristal implements the Timer, Class, and Vector-light libraries from [hump libraries](https://hump.readthedocs.io/en/latest/index.html) for use within mods. Kristal does make some slight alterations, however; this section will detail these changes.
