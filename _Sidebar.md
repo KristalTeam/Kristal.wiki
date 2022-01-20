@@ -9,6 +9,7 @@
 [File structure](Mod-Information#file-structure)  
 [mod.json and mod.lua](Mod-Information#modjson-and-modlua)  
 [Save data](Mod-Information#save-data)  
+[Important tips](Mod-Information#important-tips)  
 
 ## [**Objects**](Objects)
 [Using objects](Objects#using-objects)  
