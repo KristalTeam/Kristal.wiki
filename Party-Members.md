@@ -1,3 +1,5 @@
+*Relevant files: [partymember.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/scripts/partymember.lua)*
+
 ### _Before reading this page, it is recommended to read [Actors](Actors) first._
 
 # Creating a Party Member
