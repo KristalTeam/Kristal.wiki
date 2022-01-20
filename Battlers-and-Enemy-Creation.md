@@ -1,3 +1,5 @@
+*Relevant files: [battler.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/battle/battler.lua), [partybattler.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/battle/partybattler.lua), [enemybattler.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/battle/enemybattler.lua)*
+
 # PartyBattlers and EnemyBattlers
 As mentioned on the [World Objects](World-Objects#characters) page, Characters are not used in the Battle game state. Instead, an object called a Battler is used. There are 2 kinds of battlers: PartyBattler and EnemyBattler. The majority of this page details EnemyBattlers, as it's important to know in detail how they work in order to make any battles, but this section will briefly explain the Battler and PartyBattler functions available.
 
