@@ -1,3 +1,5 @@
+*Relevant files: [actorsprite.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/actorsprite.lua)*
+
 # Making an Actor
 Actors are sets of data used to define basic information for characters. NPCs, enemies, and party members all use actors to define their animations and hitboxes.
 
@@ -22,7 +24,7 @@ The index for each animation is its ID, and animations can be played by referrin
 
 # ActorSprite
 
-ActorSprite is a class that extends Sprite. Objects that use actors use an ActorSprite for their `sprite` variable instead of a normal Sprite. ActorSprites are useful for these objects because they have extra variables and functions that are commonly useful for actors:
+`ActorSprite` is a class that extends Sprite. Objects that use actors use an ActorSprite for their `sprite` variable instead of a normal Sprite. ActorSprites are useful for these objects because they have extra variables and functions that are commonly useful for actors:
 
 `actor`: The table of data corresponding to this actor.  
 `sprite`: The actor's Sprite instance that it changes the texture of.  
