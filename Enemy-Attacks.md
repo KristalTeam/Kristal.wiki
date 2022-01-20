@@ -1,3 +1,5 @@
+*Relevant files: [wave.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/scripts/wave.lua), [arena.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/battle/arena.lua), [bullet.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/battle/bullet.lua), [soul.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/battle/soul.lua)*
+
 # Waves
 A wave is an attack that an enemy uses. Wave files are responsible for containing information about a wave and spawning the bullets and handling all behavior for the attack. Wave files are made by extending the Wave class, and should go in `scripts/battle/waves`. A basic wave file looks something like this:
 
@@ -33,7 +35,7 @@ Waves also have the following variables and functions for usage:
 `objects`: A table of all objects added to the wave through either `spawnBullet()` or `spawnSprite()`.  
 `encounter`: Refers to the instance of the encounter for the battle. Gets defined after `init()`, and thus cannot be used within that function.  
 `finished`: Whether the wave is finished or not. Can be set to true to manually end a wave.  
-`spawnBullet(bullet, ...)`: Spawns a bullet parented to `Game.battle`. `bullet` can be either an existing instance of a Bullet class, a string referring to a bullet ID (see [Bullets](Enemy-Attacks#bullets) below), or a path to a sprite for the new bullet to use. If `bullet` refers to a bullet ID, `...` will be passed into the `init()` function for the new bullet class; if `bullet` refers to a sprite path, the first two arguments of `...` refer to the coordinates of the bullet, relative to the topleft of the screen. Returns the bullet if it succeeds in making one.  
+`spawnBullet(bullet, ...)`: Spawns a bullet parented to `Game.battle`. `bullet` can be either an existing instance of a Bullet class, a string referring to a bullet ID (see [Bullets](Enemy-Attacks#bullets) below), or a path to a sprite for the new bullet to use. If `bullet` refers to a bullet ID, `...` will be passed into the `init()` function for the new bullet class; if `bullet` refers to a sprite path, the first two arguments of `...` refer to the coordinates of the bullet, relative to the topleft of the screen. After successfully spawning a bullet, it adds the bullet to the wave's `bullets` table. Returns the bullet if it succeeds in making one.  
 `spawnBulletTo(parent, bullet, ...)`: Spawns a bullet and parents it to the specified object. Follows the same rules as `spawnBullet()`.  
 `spawnSprite(texture, x, y, layer)`: Spawns a sprite parented to `Game.battle`. `texture` is the path to the sprite image, `x` and `y` are coordinates relative to the topleft of the screen, and `layer` is the layer of the sprite. Automatically sets the sprite's origin to 0.5, 0.5 (meaning its position refers to its center), and its scale to 2. If `layer` is not specified, it defaults to LAYERS.above_arena (see [Global Variables](Utilities-and-Debugging#global-variables) for a list of layer constants). Returns the sprite.  
 `spawnSpriteTo(parent, texture, x, y, layer)`: Spawns a sprite and parents it to the specified object. Follows the same rules as `spawnSprite()`.  
@@ -41,7 +43,7 @@ Waves also have the following variables and functions for usage:
 
 Overriding functions is necessary for waves to work. Wave extends Object, meaning it has the usual overridable functions like `update()` and `draw()`. The following functions can be overridden:
 
-`onStart()`: Called when the attack starts. Anything that needs to be set up at the beginning should be done here, **not in init()**.  
+`onStart()`: Called when the attack starts. Anything that needs to be set up at the beginning should be done here, ***not in init()***.  
 `onEnd()`: Called when the attack ends.
 
 There are many, many valid ways to code a wave. To give some pointers, a few examples of how you could code a wave include:
@@ -74,20 +76,20 @@ The arena refers to the shape that the player is confined to during a wave. You 
 If an object is parented to either `Game.battle.mask` or `Arena.mask`, then the object will only render inside the arena. The layer of both mask objects is equivalent to the arena's layer, and thus object layers will be relative to that.
 
 # Bullets
-Bullets are the most important part of any attack, and as such, they can be complicated to set up. This section will first address making a generic instance of the Bullet class, then go into making extensions of Bullet.
+Bullets are the most important part of any attack, and as such, they can be complicated to set up. By default, all bullets have a scale of 2, and an origin of 0.5, 0.5. This means its collider, sprite, and any other children will be relative to the topleft of the bullet's `width` and `height`, which are automatically set to the dimensions of its sprite if the bullet is initiated with a path specified (in other words, making all children relative to the topleft of the bullet's sprite). When making any bullet's collider, remember that it will be scaled 2x because of this.
 
 ### Generic
-Generic bullets should be spawned through `Wave:spawnBullet(sprite, x, y)`. These bullets automatically get added to `Wave.bullets`. The Bullet class has the following variables and functions:
+Generic bullets can be spawned through `Wave:spawnBullet(sprite, x, y)`. The Bullet class has the following variables and functions which can be changed during initiation or after spawning:
 
-`wave`: A reference to the current Wave class that is active. Gets defined after `init()`, but only if spawned through `spawnBullet()`.  
-`tp`: The amount of TP the player gains from grazing the bullet. Defaults to 1.6 (1/10th of a defend).  
+`wave`: A reference to the current Wave class that is active. Gets defined after `init()`, but only if spawned through `spawnBullet()`; otherwise, it is never defined.  
+`tp`: The amount of TP (in percentage) the player gains from grazing the bullet. Defaults to 1.6 (1/10th of a defend).  
 `time_bonus`: The number of frames, based on 30fps, that the wave's length will be reduced by when grazing the bullet. Apparently this is a mechanic in Deltarune.  
 `damage`: Amount of damage the bullet does. If not provided, the game will calculate damage based on the enemy's `attack`.  
 `inv_timer`: How long the player will be invulnerable after being hit by the bullet.  
 `destroy_on_hit`: Whether the bullet will be removed when it collides with the player. True by default.  
 `remove_offscreen`: Whether the bullet will be removed when it goes offscreen. True by default.  
 
-`setSprite(texture, speed, loop, on_finished)`: Sets the sprite of the bullet. `texture` is the path to the image to use, `speed` is the time between frames if it's an animation, `loop` is whether the animation loops, and `on_finished` is a function that is called when the animation ends if it doesn't loop.  
+`setSprite(texture, speed, loop, on_finished)`: Sets the sprite of the bullet to the specified path, and changes the bullet's `width` and `height` variables to the dimensions of the sprite. `speed`, `loop`, and `on_finished` will be passed into the [sprite's](Asset-Management#sprites-and-the-sprite-object) `play()` function.  
 `getDirection()`: Returns `direction` if it's defined, otherwise returns `rotation`.  
 `isBullet(id)`: Returns whether the bullet either is the bullet with the specified ID, or extends it.
 
