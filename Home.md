@@ -12,7 +12,7 @@ Each page will go into depth about how to use everything necessary to make a Kri
 
 ### General
 * [Playing Kristal](Playing-Kristal): Explains how to install Kristal mods, and what options do.
-* [Mod Information](Mod-Information): Describes how Kristal mods are structured.
+* [Mod Information](Mod-Information): Describes how Kristal mods are structured, and gives important information on how to make them.
 * [Objects](Objects): How to create and use objects.
 * [Asset Management](Asset-Management): Describes how to utilize assets within a mod, such as sprites and sound.
 * [Utilities and Debugging](Utilities-and-Debugging): Explains Kristal's built-in global functions and variables.
