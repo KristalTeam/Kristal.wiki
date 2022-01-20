@@ -1,3 +1,5 @@
+*Relevant files: [cutscene.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/cutscene.lua), [worldcutscene.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/worldcutscene.lua), [battlecutscene.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/battle/battlecutscene.lua), [text.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/objects/text.lua), [dialoguetext.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/objects/dialoguetext.lua)*
+
 # Making a Cutscene
 
 Cutscenes are ways to make scripted events play out in a controlled manner. They can be used in either battles or the overworld. Battle cutscenes go in `scripts/battle/cutscenes`, and overworld cutscenes go in `scripts/world/cutscenes`.
