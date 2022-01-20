@@ -1,4 +1,4 @@
-*Relevant files: [object.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/object.lua)*
+*Relevant files: [object.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/object.lua), [colliders](https://github.com/SylviBlossom/kristal/tree/main/src/engine/colliders)*
 
 # Using Objects
 Objects are the basic form of entity in Kristal. Everything in Kristal is an object: UI elements, characters, the overworld, bullets, _everything_. As such, understanding the basics of how they work is important to being able to use Kristal.
