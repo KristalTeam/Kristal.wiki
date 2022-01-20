@@ -1,3 +1,5 @@
+*Relevant files: [sprite.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/objects/sprite.lua), [assets.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/assets.lua), [music.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/music.lua)
+
 ### _Before reading this page, it is recommended to read [Objects](Objects) first._
 
 # Sprites, and the Sprite Object
@@ -32,7 +34,7 @@ Alternatively, `anim` can be a function instead, with the format `function(sprit
 `setProgress(progress)`: If the sprite has multiple frames, set the frame to this fraction of the animation. For example, for an animation with 10 frames, `setProgress(0.3)` would set the animation to the 3rd frame.
 
 # Sounds and Music
-Sounds can be used via functions within the global `Assets` table. The `Assets` table is responsible for storing and using all assets loaded in Kristal mods. The functions relevant to using sounds are:
+Sounds can be used via functions within the global `Assets` table. The `Assets` table is responsible for storing and using all assets loaded in Kristal mods. It is worth specifying that `Assets` is not a class, and thus, calling functions for it do not require passing in the table itself; in other words, you would call `Assets.getSound()` instead of `Assets:getSound()`. The functions relevant to using sounds are:
 
 `getSound(sound)`: Returns a static LÖVE [Source](https://love2d.org/wiki/Source) instance for the sound located at the path specified by `sound`. Changing this Source will affect all future instances of the sound.  
 `newSound(sound)`: Returns a new Source instance for the sound at the specified path.  
