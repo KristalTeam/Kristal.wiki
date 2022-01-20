@@ -21,7 +21,8 @@
 [Sounds and music](Asset-Management#sounds-and-music)  
 
 ## [**Utilities and Debugging**](Utilities-and-Debugging)
-[Utilities](Utilities-and-Debugging#utilities)  
+[External libraries](Utilities-and-Debugging#external-libraries)  
+[Utility functions](Utilities-and-Debugging#utility-functions)  
 [Global variables](Utilities-and-Debugging#global-variables)  
 [Debugging](Utilities-and-Debugging#debugging)  
 
