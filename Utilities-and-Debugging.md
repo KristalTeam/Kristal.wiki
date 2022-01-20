@@ -1,7 +1,32 @@
-# Utilities
-Kristal contains a Utils library with many functions that can be used to assist coding. Additionally, it implements the Timer, Class, and Vector-light libraries from [hump libraries](https://hump.readthedocs.io/en/latest/index.html). Timer is implemented as an [Object](Objects); this means that you create new instances of timers through `Timer()` instead of `Timer.new()`, and you don't need to manually call update on new timers (since parents automatically update their children). This also means you can't use the global `Timer` variable as a timer instance itself, like the hump documentation says; instead, you'll likely want to use existing timers already parented to objects. `Game.battle.timer` and `Game.world.timer` are examples of easily accessible Timer objects.
+*Relevant files: [utils.lua](https://github.com/SylviBlossom/kristal/blob/main/src/utils/utils.lua), [lib](https://github.com/SylviBlossom/kristal/tree/main/src/lib), [vars.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/vars.lua)*
 
-The rest of this page details functions defined by Kristal. All of the following functions in this section are contained within the global `Utils` table, and can be called universally.
+# External Libraries
+Kristal implements the Timer, Class, and Vector-light libraries from [hump libraries](https://hump.readthedocs.io/en/latest/index.html) for use within mods. Kristal does make some slight alterations, however; this section will detail these changes.
+
+### [Class](https://hump.readthedocs.io/en/latest/class.html)
+As the [Objects](Objects#creating-new-objects) page said previously, Kristal makes heavy usage of the `Class` library. Kristal also adds functionality to this library; in addition to the special methods of extending other files already detailed in the Objects page, there are functions all Classes can use:
+
+`includes(other)`: Returns whether a class extends `other`. For example, `Sprite:includes(Object)` will return true. Classes that extend an extension will also be considered to extend their original class; if something were to extend Sprite, it will still return true for `includes(Object)`.
+
+### [Timer](https://hump.readthedocs.io/en/latest/timer.html)
+Timer is implemented as an [Object](Objects) instead of a simple class; this means that you create new instances of timers through `Timer()` instead of `Timer.new()`, and you need to parent the Timer to an Object for it to update. This also means you can't use the global `Timer` variable as a timer instance itself, like the hump documentation says; instead, you'll likely want to use existing timers already parented to objects. `Game.battle.timer` and `Game.world.timer` are examples of easily accessible Timer objects.
+
+### [Vector-light](https://hump.readthedocs.io/en/latest/vector-light.html)
+This library's functions can be utilized through the global `Vector` table. Kristal does not change the library.
+
+### [Easing](https://github.com/EmmanuelOga/easing)
+Kristal implements an Easing table containing functions to ease between 2 values. Each function can be referred to in 2 ways: with lower camel case, e.g. `Ease.inOutQuad()`, or snake case with dashes, e.g. `Ease["in-out-quad"]()`. The values each function takes, in order, are:
+* 1. The elapsed time since starting the easing.  
+* 2. The starting value of the easing.  
+* 3. How much the value should change.  
+* 4. The total duration of the easing.  
+
+For example, to find the eased value after 2 seconds of a 5 second long transformation from the value 10 to the value 16, they would call `Ease.easeType(2, 10, 6, 5)`. `2` refers to how long the transformation has been occurring, `10` refers to the starting value of the transformation, `6` refers to how much the value `10` needs to change by to reach its final value, and `5` is how long the transformation will last in total.
+
+For an alternative usage of easing, more consistent with other code in Kristal, see `Utils.ease()` below.
+
+# Utility Functions
+Kristal contains a Utils library with many functions that can be used to assist coding. The rest of this page details functions defined by Kristal. All of the following functions in this section are contained within the global `Utils` table, and can be called universally.
 
 `copy(table, deep)`: Returns a copy of a table. If `deep` is true, all tables within the table will be copies of themselves as well.  
 `dump(table)`: Returns a string detailing the contents of a table. Useful for debugging.  
