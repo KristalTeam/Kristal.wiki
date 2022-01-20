@@ -23,14 +23,14 @@ As per most classes, waves need certain information to be defined in their `init
 `time`: How long the wave will last, in seconds. If it's set to -1, the wave will last forever.  
 `setArenaPosition(x, y)`: Sets the initial position of the arena, relative to the topleft of the screen.  
 `setArenaOffset(x, y)`: Sets the initial position of the arena, relative to its default position.  
-`setArenaSize(width, height)`: Sets the initial size of the arena.  
+`setArenaSize(width, height)`: Sets the initial size of the arena. If only one argument is provided, it will set the arena to a square with the side length specified.  
 `setArenaShape(...)`: Sets the initial shape of the arena, taking in a series of tables with 2 values each, referring to the x and y position of each point of a polygon. For example, the default shape of the arena is `{{0, 0}, {142, 0}, {142, 142}, {0, 142}}`.  
 `setSoulPosition(x, y)`: Sets the soul's starting position, relative to the topleft of the screen.  
 `setSoulOffset(x, y)`: Sets the soul's starting position, relative to its default starting position.  
 
 Waves also have the following variables and functions for usage:
 
-`timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html).  
+`timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html). It is recommended to do actions based on this timer instead of `Game.battle.timer`, as the wave's timer will only update while the wave is active.  
 `bullets`: A table of all bullets added to the wave through `spawnBullet()`.  
 `objects`: A table of all objects added to the wave through either `spawnBullet()` or `spawnSprite()`.  
 `encounter`: Refers to the instance of the encounter for the battle. Gets defined after `init()`, and thus cannot be used within that function.  
