@@ -1,3 +1,5 @@
+*Relevant files: [map.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/scripts/map.lua), [world.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world.lua)*
+
 # Making rooms
 
 Kristal uses the tool [Tiled](https://www.mapeditor.org/) for making rooms for the overworld. They have [in-depth docs](https://doc.mapeditor.org/en/stable/) describing how to use them. For making a new room for usage in Kristal:
