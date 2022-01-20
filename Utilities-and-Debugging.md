@@ -11,15 +11,19 @@ As the [Objects](Objects#creating-new-objects) page said previously, Kristal mak
 ### [Timer](https://hump.readthedocs.io/en/latest/timer.html)
 Timer is implemented as an [Object](Objects) instead of a simple class; this means that you create new instances of timers through `Timer()` instead of `Timer.new()`, and you need to parent the Timer to an Object for it to update. This also means you can't use the global `Timer` variable as a timer instance itself, like the hump documentation says; instead, you'll likely want to use existing timers already parented to objects. `Game.battle.timer` and `Game.world.timer` are examples of easily accessible Timer objects.
 
+In addition to this change, Kristal's implementation of Timer adds and changes functions. These edits are:
+* `Timer:everyInstant(delay, func, count)` is a function added that behaves similarly to `Timer:every()`, except it also calls `func()` immediately upon being called, instead of waiting for `delay` to pass. This first call does not subtract from `count` if it is provided; in other words, `Timer:everyInstant(0.5, function() print("called") end, 2)` will print `called` immediately, then again after 0.5 and 1 seconds, for a total of 3 times.
+* The implementation of the `wait()` function for `Timer:script(func)` is altered slightly; in addition to calling it with a number to wait a specified amount of seconds, you can call it with no arguments, which will cause the game to wait for a single frame, regardless of framerate.
+
 ### [Vector-light](https://hump.readthedocs.io/en/latest/vector-light.html)
 This library's functions can be utilized through the global `Vector` table. Kristal does not change the library.
 
 ### [Easing](https://github.com/EmmanuelOga/easing)
 Kristal implements an Easing table containing functions to ease between 2 values. Each function can be referred to in 2 ways: with lower camel case, e.g. `Ease.inOutQuad()`, or snake case with dashes, e.g. `Ease["in-out-quad"]()`. The values each function takes, in order, are:
-* 1. The elapsed time since starting the easing.  
-* 2. The starting value of the easing.  
-* 3. How much the value should change.  
-* 4. The total duration of the easing.  
+* 1: The elapsed time since starting the easing.  
+* 2: The starting value of the easing.  
+* 3: How much the value should change.  
+* 4: The total duration of the easing.  
 
 For example, to find the eased value after 2 seconds of a 5 second long transformation from the value 10 to the value 16, they would call `Ease.easeType(2, 10, 6, 5)`. `2` refers to how long the transformation has been occurring, `10` refers to the starting value of the transformation, `6` refers to how much the value `10` needs to change by to reach its final value, and `5` is how long the transformation will last in total.
 
