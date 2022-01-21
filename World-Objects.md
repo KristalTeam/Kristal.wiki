@@ -112,6 +112,8 @@ WorldBullet is an Object that will damage the party when it collides with the pl
 1: If a file that returns a WorldBullet extension exists at `scripts/world/bullets/[bullet].lua`, where `[bullet]` is the string passed into the first argument of `World:spawnBullet()`. When using this method, `...` will be passed into the WorldBullet's constructor as arguments.  
 2: If a sprite exists at the path defined by the first argument passed into `World:spawnBullet()`. When using this method, `...` refers to the `x`, `y`, and `sprite` of the bullet. `x` and `y` are relative to the topleft of the current room in pixels, and `sprite` will automatically be passed into `setSprite()` for the bullet (see below).  
 
+By default, all bullets have a scale of 2, and an origin of 0.5, 0.5. This means its collider, sprite, and any other children will be relative to the topleft of the bullet's `width` and `height`, which are automatically set to the dimensions of its sprite if the bullet is initiated with a path specified (in other words, making all children relative to the topleft of the bullet's sprite). When making any bullet's collider, remember that it will be scaled 2x because of this.
+
 WorldBullets have many variables and functions that should be used to define information about them. Since they are Objects, the `physics` table can be used to move them automatically. The available variables and functions are:
 
 `damage`: How much damage the bullet will deal to each party member (defaults to 10).  
