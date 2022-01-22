@@ -35,21 +35,25 @@ Kristal contains a Utils library with many functions that can be used to assist 
 `copy(table, deep)`: Returns a copy of a table. If `deep` is true, all tables within the table will be copies of themselves as well.  
 `dump(table)`: Returns a string detailing the contents of a table. Useful for debugging.  
 `split(string, sep, remove_empty)`: Splits `string` with `sep` as a separator, and returns a table of the new strings. If `remove_empty` is true, empty strings (`""`) won't be added to the table.  
-`hook(target, name, func)`: Allows you to hook a function. `target` is the table that holds the function, `name` is the name of the function you're hooking, and `func` is the new function that you're replacing the old with, passing in the original function as the first argument. For example, if you want to hook Utils.hook (please don't), you would do something like:
+`hook(target, name, func)`: Hooks a function, allowing you to add code to existing functions. `target` is the table that holds the function, `name` is the name of the function you're hooking, and `func` is the new function that you're replacing the old with, passing in the original function as the first argument. For example, if you want to hook Object.getRelativePos, you would do something like:
 ```lua
-Utils.hook(Utils, "hook", function(orig, target, name, hook)
+Utils.hook(Object, "getRelativePos", function(orig, object, x, y, other)
+  -- the original arguments of the function are x, y, and other
+  -- but since the function comes from a class, that means we need to pass in
+  -- the object instance into the original function as well
+
   -- code here gets executed before the original
 
-  -- since Utils.hook usually returns something, your code should also return something
+  -- since getRelativePos returns something, your code should also return something
   -- usually you'd want to return the results that the original function returns
   -- so you can keep the values the original returns as variables, then return them later
-  -- Utils.hook only returns 1 value, so we only need to keep 1 variable
-  local result = orig(target, name, hook)
+  -- getRelativePos returns 2 values, so we'll want to store both of them
+  local orig_x, orig_y = orig(object, x, y, other)
 
   -- code here gets executed after the original
 
   -- return the result gotten earlier
-  return result
+  return orig_x, orig_y
 end)
 ```  
 `equal(a, b, deep)`: If `a` and `b` are tables, the function returns whether their contents are the same (and if `deep` is true, it checks this for all tables within the table as well). Otherwise, it simply returns whether `a` and `b` are equal.  
