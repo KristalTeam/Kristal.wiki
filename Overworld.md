@@ -99,10 +99,11 @@ Additionally, some functions can be extended for extra functionality:
 `unload()`: Called when the map is exited.  
 `update(dt)`: Called every frame, before any objects have been updated.  
 `draw()`: Called every frame, after all objects have been drawn.  
-`loadObject(name, data)`: Called for every object in the `objects` layer of a room. `name` is the name of the object, and `data` is a list of all of its properties. Returns the object that was loaded, if it loaded successfully. Responsible for loading all objects in a room; make sure to call `super:loadObject(self, name, data)` if overridden.
+`loadObject(name, data)`: Called for every object in the `objects` layer of a room. `name` is the name of the object, and `data` is a list of all of its properties. Returns the object that was loaded, if it loaded successfully. Responsible for loading all objects in a room; make sure to call `super:loadObject(self, name, data)` if overridden.  
+`onFootstep(chara, num)`: Called each time a [character](World-Objects#characters) takes a step. `chara` refers to the Character instance that is stepping, and `num` is a number that alternates between 1 and 2 each step.
 
 # `Game.world` Functions
-`Game.world` is a globally existing instance of the World object, responsible for keeping track of everything overworld related. It too has several variables and functions for usage; these functions can be called anywhere, though they're intended only for use in the overworld.
+`Game.world` is a globally existing instance of the World object, responsible for keeping track of everything overworld related. It too has several variables and functions for usage; these functions can be called anywhere in the overworld.
 
 `map`: Refers to the Map instance for the currently loaded room.  
 `width`, `height`: The width and height of the current room, in pixels.  
@@ -111,8 +112,21 @@ Additionally, some functions can be extended for extra functionality:
 `player`: The current Player instance. See [Characters](World-Objects#characters) for more detail.  
 `soul`: The current Soul instance, if the player is in a battle area.  
 `timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html).  
+`layers`: A table of constants that refers to the layers of objects in the overworld. The indexes, from bottom to top, are:
+* `tiles`: 0
+* `objects`: 1
+* `below_soul`: 100
+* `soul`: 200
+* `above_soul`, `below_bullets`: 300
+* `bullets`: 400
+* `above_bullets`: 500
+* `below_ui`: 900
+* `ui`: 1000
+* `above_ui`: 1100
+
 
 `heal(target, amount)`: Heals a Character by the specified amount.  
 `hurtParty(amount)`: Hurts all party members by the specified amount.  
 `startCutscene(group, id, ...)`, `showText(text, after)`: See [Starting Cutscenes](Cutscenes#starting-cutscenes).  
+`spawnObject(obj, layer)`: Adds an object to the world. `obj` refers to an instance of an object, and `layer` refers to a string representing an index from `layers`. If `layer` is not provided, the object will be set to the `objects` layer.  
 `spawnBullet(bullet, ...)`: Spawns an overworld bullet. See [Battle Areas](World-Objects#battle-areas-and-world-bullets) for more detail.  
