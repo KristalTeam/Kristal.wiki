@@ -25,7 +25,7 @@ Kristal implements an Easing table containing functions to ease between 2 values
 * 3: How much the value should change.  
 * 4: The total duration of the easing.  
 
-For example, to find the eased value after 2 seconds of a 5 second long transformation from the value 10 to the value 16, they would call `Ease.easeType(2, 10, 6, 5)`. `2` refers to how long the transformation has been occurring, `10` refers to the starting value of the transformation, `6` refers to how much the value `10` needs to change by to reach its final value, and `5` is how long the transformation will last in total.
+For example, to find the eased value after 2 seconds of a 5 second long transformation from the value 10 to the value 16, you would call `Ease.easeType(2, 10, 6, 5)`. `2` refers to how long the transformation has been occurring, `10` refers to the starting value of the transformation, `6` refers to how much the value `10` needs to change by to reach its final value, and `5` is how long the transformation will last in total.
 
 A visual representation of all ease types is available [here](https://hump.readthedocs.io/en/latest/timer.html#tweening-methods). For an alternative method of using easing, more consistent with other code in Kristal, see `Utils.ease()` below.
 
