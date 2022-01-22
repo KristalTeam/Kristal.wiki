@@ -41,7 +41,7 @@ end
 return EnemyName
 ```
 
-The following are fields that can be defined in the init function:
+The following are fields for EnemyBattler. Most of these values should be set in the init function to define the enemy's data:
 
 `name`: Name of the enemy that displays in menus.  
 `max_health`: Maximum health the enemy can have.  
@@ -60,14 +60,16 @@ The following are fields that can be defined in the init function:
 `tired_percentage`: A number between 0 and 1 representing how much the enemy needs to be damaged to feel tired (defaults to 0.5, meaning at 50% health an enemy can be pacified).  
 `dialogue`: A table of strings or tables, containing lines of dialogue that the enemy will randomly select from by default. If a value is a table of strings, the enemy will have multiple dialogue boxes. If not defined, the game will skip giving the enemy dialogue.  
 `acts`: A table of tables, each containing data for an ACT available for the enemy.  
+`encounter`: A reference to the Encounter instance the enemy is in. Cannot be referenced within `init`, and should not be set.
 
-Additionally, functions that should be called in the init function are:
+Additionally, functions that can be called to initialize data are:
 
 `setActor(id)`: Sets the actor for the enemy to use.  
 `registerAct(name, description, party, tp, highlight)`: Adds an act that the player can use for the enemy. `name` is a mandatory argument, and is the name that will be displayed in the act menu, as well as what is passed into `onAct` (see [Overridable Functions](Battlers-and-Enemy-Creation#overridable-functions) below). `description` is an optional string that displays when hovering over the act, briefly describing it. `party` is an optional argument, being either a string, referring to either a single party member ID or `all`, which refers to all party members, or a table of IDs that refer to party members; if defined, the listed party members will be required for the act. `tp` is the TP cost of the act, defaulting to 0 if undefined. `highlight` is an optional table of Battler instances; if defined, the listed Battlers will be highlighted when the ACT is hovered over.  
 `registerShortAct(name, description, party, tp, highlight)`: Same as `registerAct()`, but for short actions. Short actions all occur at the same time, instead of giving each act their own message.  
 `registerActFor(chara, name, description, party, tp, highlight)`: Same as `registerAct()`, but allows you to specify which party member the ACT should be available for, if there are multiple ACTing party members.  
 `registerShortActFor(chara, name, description, party, tp, highlight)`: Same as `registerShortAct()`, but allows you to specify which party member the ACT should be available for, if there are multiple ACTing party members.  
+`getAttackTension(points)`: Returns a value determining how much TP% the player gets when attacking the enemy. `points` is a number determined by how accurate the attack was; a critical hit gives 150 points, and other accuracies give a value between 0 and 120. By default, this returns `points` divided by 25 (giving 6% TP for a crit).  
 
 # Overridable Functions
 Due to the complexity of battles, enemies have several functions that they can override to define behavior. Many of these functions contain overlap in variable names: `battler` is the party member that is performing the action, and `name` is the name of the action. Note that `battler` refers to the instance of a *PartyBattler* class, and not the PartyMember; to get the PartyMember instance, you use `battler.chara`, and to get the ID of the PartyBattler (useful for performing character-specific actions), you can check `battler.chara.id`.
@@ -87,7 +89,7 @@ Functions that can be overridden include:
 `onDefeatRun(damage, battler)`, `onDefeatFatal(damage, battler)`: Called by `onDefeat()` based on the corresponding `defeat_type`.  
 `getXAction(battler)`: Returns the name of what the X-Action is for a specific party member. By default, the function returns `"Standard"`. It is not necessary to override this to use X-Actions: you can simply check if the act name is `"Standard"` in `onAct()` or `onShortAct()`.  
 `isXActionShort(battler)`: Returns a boolean defining whether a specific party member's X-Action is considered a short act or a normal act. By default, it returns true.  
-`fetchEncounterText()`: Returns a message for the encounter to use, called at the start of each player turn. By default, if the enemy is made tired through violence, it returns `low_health_text`; otherwise, it returns a randomly selected message from `text`.  
+`getEncounterText()`: Returns a message for the encounter to use, called at the start of each player turn. By default, if the enemy is made tired through violence, it returns `low_health_text`; otherwise, it returns a randomly selected message from `text`.  
 `getEnemyDialogue()`: Returns dialogue for the enemy to use, called at the start of each enemy turn. By default, if `dialogue_override` is defined, it will return that; otherwise, it returns a randomly selected dialogue from `dialogue`.  
 `getNextWaves()`: Returns a table of strings referring to wave IDs. By default, returns `waves`.  
 `selectWave()`: Returns a string referring to a wave ID. By default, calls `getNextWaves()`, randomly selects a value from the result, and sets the enemy's `selected_wave` to the result before returning it. If overridden, **it is important to set `selected_wave` to the wave ID returned**; if this is not done, bullets spawned by the wave will not deal damage, as they have no enemy associated with it.
