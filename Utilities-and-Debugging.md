@@ -65,7 +65,7 @@ end)
 `sign(value)`: Returns -1, 0, or 1, based on the polarity of the value.  
 `approach(value, target, amount)`: If `value` is less than `target`, returns `value + amount`, otherwise it returns `value - amount`. `amount` should always be a positive number. If `value ± amount` goes past `target`, it returns `target` instead. In simple terms, it moves `value` towards `target` by `amount`, not allowing it to exceed it.  
 `lerp(a, b, t, oob)`: Returns a value between `a` and `b`, by `100*t`%. For example, if `t` is 0.5, the function will return the value halfway between `a` and `b`. If `a` and `b` are both tables with the same number of values, return a new table with each value being lerped between `a` and `b`. If `oob` is not true, then `t` will be clamped between 0 and 1.  
-`ease(a, b, t, mode)`: Returns a value between `a` and `b`, eased by `100*t`%. The easing methods available are the same as are available for the [Timer's tweening methods](https://hump.readthedocs.io/en/latest/timer.html#tweening-methods).  
+`ease(a, b, t, mode)`: Returns a value between `a` and `b`, eased by `100*t`%. The easing methods available are specified [above](Utilities-and-Debugging#easing).  
 `clampMap(value, min_a, max_a, min_b, max_b, mode)`: Gets the ratio `value` is at between `min_a` and `max_a`, and returns a new value with the same ratio between `min_b` and `max_b`. For example, `Utils.clampMap(5, 0,10, 20,40)` would give 30, since 5 is 50% between 0 and 10, so it returns the value 50% between 20 and 40. `mode` is an optional argument referring to an easing method; if not specified, the function assumes linear.  
 `random()`: Returns a random decimal between 0 and 1.  
 `random(val)`: Returns a random decimal between 0 and `val`.  
