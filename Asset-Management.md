@@ -11,8 +11,6 @@ Sprites will automatically gather a set of images under the correct conditions. 
 
 Sprites have many variables and functions available to use, making them very powerful objects. These are:
 
-`color_mask`: A table of RGB. When `color_mask_alpha` is greater than 0, this color will be overlaid on top of the sprite.  
-`color_mask_alpha`: The alpha of the sprite's color masking. Defaults to 0.  
 `wrap_texture_x`, `wrap_texture_y`: Whether the image repeats horizontally and vertically, respectively. Defaults to false.  
 `frame`: If the sprite is an animation, refers to the current frame number of the animation.  
 `getTexture()`: Returns the current texture of the sprite.  
