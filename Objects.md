@@ -161,17 +161,23 @@ object.collider = Collider(object, ...)
 
 Objects can have other variables defined as colliders as well, but only `collider` will be checked by other code within Kristal; you'll have to manually collide check for anything else.
 
-The following are the types of colliders available:
+All colliders follow the same rules for their arguments: the first argument is the object the collider should be attached to, then it takes arguments correlating to the shape of the collider, then there's an optional final argument called `data` which allows defining extra options for the collider. The following are the types of colliders available:
 
-`Hitbox(parent, x, y, width, height)`: Rectangular collision. x and y refer to the topleft of the rectangle.  
-`CircleCollider(parent, x, y, radius)`: Circular collision. x and y refer to the center of the circle.  
-`LineCollider(parent, x1, y1, x2, y2)`: Linear collision. x1, y1 and x2, y2 refer to the coordinates of the 2 points.  
-`PointCollider(parent, x, y)`: Singular point collision. x and y refer to the coordinates of the point.  
-`PolygonCollider(parent, points)`: Polygon collision. `points` is a table of tables with 2 values each, referring to the coordinates of each point of the polygon.  
-`ColliderGroup(parent, colliders)`: A group of colliders. `colliders` is a table of other Collider instances.
+`Hitbox(parent, x, y, width, height, data)`: Rectangular collision. x and y refer to the topleft of the rectangle.  
+`CircleCollider(parent, x, y, radius, data)`: Circular collision. x and y refer to the center of the circle.  
+`LineCollider(parent, x1, y1, x2, y2, data)`: Linear collision. x1, y1 and x2, y2 refer to the coordinates of the 2 points.  
+`PointCollider(parent, x, y, data)`: Singular point collision. x and y refer to the coordinates of the point.  
+`PolygonCollider(parent, points, data)`: Polygon collision. `points` is a table of tables with 2 values each, referring to the coordinates of each point of the polygon.  
+`ColliderGroup(parent, colliders, data)`: A group of colliders. `colliders` is a table of other Collider instances.
+
+The `data` argument is a table that can define certain boolean fields to change how the collider works. Enabling multiple fields causes their effects to combine as one would expect. The following are fields that can be defined:
+
+`inverted`: Simply inverts the result of the collision, returning `true` if it is not being collided with and vice versa.  
+`inside`: Causes the collision to only return true if the checking collider is entirely within this collider. In other words, with this enabled, if any point of the checking collider is not colliding with this, the result is false.  
 
 Variables and functions that all colliders can use:
 
 `collidable`: If set to false, the collider will not collide with anything.  
 `collidesWith(other)`: Returns whether the collider is colliding with `other`. `other` can be either a Collider, or an Object with `collider` defined.  
-`draw(r, g, b, a)`: Draws the bounds of the collider. Useful for debugging.
+`draw(r, g, b, a)`: Draws the bounds of the collider.  
+`drawFill(r, g, b, a)`: Draws the filled shape of the collider.  
