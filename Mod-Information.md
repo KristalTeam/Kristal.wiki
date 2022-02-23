@@ -2,7 +2,7 @@
 
 Files in Kristal mods need to follow a specific structure to be loaded properly. The following folders describe what kinds of files should go where.
 
-`assets`: All sprites and sounds go in this folder. This folder is subdivided into `fonts`, `music`, `sounds`, and `sprites`. _All_ textures go inside `assets/sprites`, regardless of how they're used (with the exception of `preview.png` and `icon.png`, which goes in the mod base).  
+`assets`: All sprites and sounds go in this folder. This folder is subdivided into `fonts`, `music`, `sounds`, and `sprites`. _All_ textures go inside `assets/sprites`, regardless of how they're used (with the exception of `preview.png` and `icon.png`, which go in the mod base).  
 `scripts`: All code files go in this folder. This folder is subdivided into `battle`, `world`, `objects`, and `data`, which can have further subdivision. The rest of the wiki will detail where files go and how to use them.  
 
 Additionally, some files go in the mod base:
