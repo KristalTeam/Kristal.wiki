@@ -64,7 +64,7 @@ Kristal has implemented many of Deltarune's items as items available for any mod
 `amber_card`, `royal_pin`, `silver_watch`
 
 # Inventory
-The Inventory is a class that keeps track of all items the party has for a save file. `Game.inventory` is a global reference to the current save file's inventory. Inventory is split up into 4 tables (called storages), each correlating to a type of item: `item`, `key`, `weapon`, and `armor`.
+The Inventory is a class that keeps track of all items the party has for a save file. `Game.inventory` is a global reference to the current save file's inventory, and the default inventory of a mod can be set in the [mod.json](Mod-Information#modjson-and-modlua). Inventory is split up into 4 tables (called storages), each correlating to a type of item: `item`, `key`, `weapon`, and `armor`.
 
 Inventory has the following functions available for usage:
 
