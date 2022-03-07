@@ -54,7 +54,14 @@ Defines areas where bullets will spawn, triggering certain visual effects. See [
 ### `battleborder` (Tile Layer)
 Defines tiles that will appear during battle areas on the overworld. See [Battle Areas](World-Objects#battle-areas-and-world-bullets) for more detail.
 
-## Step 4: Exporting
+## Step 4: Properties
+You can define properties of a room by going into Map -> Map Properties and changing its properties or adding custom properties like you would for an object. Custom properties that can be defined are:
+
+`name`: Name of the room used when the game is saved.  
+`music`: File path to the audio file used as music for the room, relative to `assets/music`.  
+`light`: A boolean property that defines whether the room is considered a light world room or not (affecting elements like UI). Off by default.
+
+## Step 5: Exporting
 Once your room is finished, you can export it for usage in Kristal. Go to File -> Export As, and export the file as a .lua file (see [below](Overworld#using-rooms-in-your-mod) for where to export it to). After you've done this once, you can then do File -> Export (Ctrl+E) to export the map without having to specify the location.
 
 # Using rooms in your mod
