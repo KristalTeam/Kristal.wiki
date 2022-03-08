@@ -117,12 +117,17 @@ Outside of the Utils library, Kristal also has several global variables that can
 Enabling Debug Hotkeys in the main menu enables several debug keybinds to use for debugging and coding purposes. These include:  
 
 ### Common
-`m`: Pauses or resumes music.  
-`F6`: Toggles `DEBUG_RENDER`, a global variable that can be checked in code. By default, `DEBUG_RENDER` is checked to render text describing the current gamestate and draw hitboxes for most objects.  
+`M`: Pauses or resumes music.  
 `` ` ``: Opens a console that allows you to execute Lua code.  
+`Ctrl+R`: Makes a quicksave and reloads the mod, allowing you to reload any changes to code or assets.  
+`Ctrl+Shift+R`: Reloads the mod without making a quicksave.  
+`F1`: Toggles an FPS display.  
+`F2`: Toggles VSync.  
+`F3`: Prints performance information to the console.
+`F6`: Toggles `DEBUG_RENDER`, a global variable that can be checked in code. By default, `DEBUG_RENDER` is checked to render text describing the current gamestate and draw hitboxes for most objects.  
 
 ### Battle
-`h`: Heals every party member to full health.  
-`k`: Sets current TP to 200%.  
-`f`: Ends the current wave if one is active.  
-`b`: Kills every party member.
+`H`: Heals every party member to full health.  
+`K`: Sets current TP to 200%.  
+`F`: Ends the current wave if one is active.  
+`B`: Kills every party member.
