@@ -123,7 +123,7 @@ Enabling Debug Hotkeys in the main menu enables several debug keybinds to use fo
 `Ctrl+Shift+R`: Reloads the mod without making a quicksave.  
 `F1`: Toggles an FPS display.  
 `F2`: Toggles VSync.  
-`F3`: Prints performance information to the console.
+`F3`: Prints performance information to the console.  
 `F6`: Toggles `DEBUG_RENDER`, a global variable that can be checked in code. By default, `DEBUG_RENDER` is checked to render text describing the current gamestate and draw hitboxes for most objects.  
 
 ### Battle
