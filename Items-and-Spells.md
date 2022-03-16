@@ -43,7 +43,7 @@ In order for items (particularly consumables) to perform actions, functions must
 `getBattleText(user, target)`: Returns a string used when the item is consumed in battle.  
 `onEquip(character)`: Called when the item is equipped to a party member. `character` refers to a PartyMember instance, since this function is called in the overworld.  
 `onWorldUse(character)`: Called when the item is consumed in the overworld.  
-`applyGoldBonus(gold)`: Passes in the current gold you would get from a battle, and returns a value based how the item affects the gold earned. By default, it returns `gold` directly, as most items don't affect gold outcome of a battle.  
+`applyGoldBonus(gold)`: Useful if the item changes how much gold is earned from battles. `gold` is the current value of how much gold the party will receive, and the function returns that value.  
 
 Additionally, there exists an extension of `Item` called `HealItem`. This functions the same as `Item`, but has an extra variable called `heal_amount` that heals the target of the item by that amount of health. Useful as shorthand for making healing consumables.
 
