@@ -11,6 +11,7 @@ As mentioned on the [World Objects](World-Objects#characters) page, Characters a
 * any other: Displays a number message, with `arg` being the text displayed. The available characters for `arg` are 0-9, `+`, `-`, `%`, and `/`.  
 
 `Battler:setAnimation(anim, callback)`, `Battler:setCustomSprite(sprite, ox, oy, speed, loop, after)`: Shorthand for calling [ActorSprite](Actors#actorsprite) functions.  
+`Battler:getActiveSprite()`: Returns either `overlay_sprite` or `sprite`, depending on which is currently active.  
 `PartyBattler:hurt(amount, exact)`: Damages a party member. If `exact` is not true, then it will calculate how much to damage the party member based on the amount provided and the battler's defense.  
 `PartyBattler:down()`: Knocks out a party member.  
 `PartyBattler:revive()`: Revives a party member if they're down. Does not heal them.  
@@ -110,4 +111,3 @@ Enemies also have miscellaneous other functions and variables that can be used d
 `freeze()`: Freezes the enemy if `can_freeze` is true.  
 `defeat(reason, violent)`: Defeats the enemy. `reason` is a string referring to the method the enemy was defeated, and `violent` is a bool determining whether the enemy was defeated violently.  
 `toggleOverlay(state)`: Enables or disables the enemy's `overlay_sprite`.  
-`getActiveSprite()`: Returns either `overlay_sprite` or `sprite`, depending on which is currently active.  
