@@ -42,7 +42,8 @@ end
 
 The following functions are functions that can be defined:
 
-`init()`: Called when the mod loads.  
+`preInit()`: Called before the mod loads.  
+`init()`: Called after the mod loads.  
 `save(data)`: Called when the game is saved. `data` is a table containing all [save data](Mod-Information#save-data) for the save.  
 `load(data, index)`: Called when the game loads a save. `data` is a table containing all save data for the save, and `index` is the index of the file chosen, if the mod has save files; if it doesn't, then `index` will always be 1.  
 `preUpdate(dt)`: Called every frame, before anything else updates. If this returns `true`, then nothing else will update.  
