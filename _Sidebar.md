@@ -16,6 +16,7 @@
 [Creating new objects](Objects#creating-new-objects)  
 [Extra notes](Objects#extra-notes)  
 [Collision](Objects#collision)  
+[DrawFX](Objects#drawfx)  
 
 ## [**Asset Management**](Asset-Management)
 [Sprites and the Sprite object](Asset-Management#sprites-and-the-sprite-object)  
