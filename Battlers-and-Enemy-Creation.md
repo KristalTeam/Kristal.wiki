@@ -1,8 +1,10 @@
 *Relevant files: [battler.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/battle/battler.lua), [partybattler.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/battle/partybattler.lua), [enemybattler.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/battle/enemybattler.lua)*
 
 # PartyBattlers and EnemyBattlers
-As mentioned on the [World Objects](World-Objects#characters) page, Characters are not used in the Battle game state. Instead, an object called a Battler is used. There are 2 kinds of battlers: PartyBattler and EnemyBattler. The majority of this page details EnemyBattlers, as it's important to know in detail how they work in order to make any battles, but this section will briefly explain the Battler and PartyBattler functions available.
+As mentioned on the [World Objects](World-Objects#characters) page, Characters are not used in the Battle game state. Instead, an object called a Battler is used. There are 2 kinds of battlers: PartyBattler and EnemyBattler. The majority of this page details EnemyBattlers, as it's important to know in detail how they work in order to make any battles, but this section will briefly explain the Battler and PartyBattler variables and functions available.
 
+`Battler.highlight`: An instance of a white [ColorMaskFX](Objects#drawfx).  
+`Battler.hit_count`: How many times the battler has been hit recently. Used when creating damage numbers to create the stacking effect.  
 `Battler:flash(sprite)`: Makes the specified sprite flash white, or the battler's sprite if `sprite` isn't defined.  
 `Battler:sparkle(r, g, b)`: Makes sparkles appear around the enemy. If `r`, `g`, and `b` are defined, the sparkles will be the specified color.  
 `Battler:statusMessage(x, y, type, arg, color, kill)`: Spawns a DamageNumber at the specified position. `type` is the type of message, `arg` is an argument referring to data the type of message needs, `color` an optional table referring to the color of the message, and `kill` is an optional boolean defining whether other status messages should disappear when this one does. Returns the DamageNumber instance. The following are the possible `type`s that can be passed in:
@@ -12,6 +14,14 @@ As mentioned on the [World Objects](World-Objects#characters) page, Characters a
 
 `Battler:setAnimation(anim, callback)`, `Battler:setCustomSprite(sprite, ox, oy, speed, loop, after)`: Shorthand for calling [ActorSprite](Actors#actorsprite) functions.  
 `Battler:getActiveSprite()`: Returns either `overlay_sprite` or `sprite`, depending on which is currently active.  
+
+`PartyBattler.chara`: The battler's associated [PartyMember](Party-Members) instance.  
+`PartyBattler.actor`: The battler's [actor data table](Actors).  
+`PartyBattler.sprite`: The battler's [ActorSprite](Actors) instance.  
+`PartyBattler.overlay_sprite`: A second ActorSprite copy. Enabled on occasion to display certain animations (eg. hurt animation) without interrupting the main animation.  
+`PartyBattler.defending`: Whether the party member is defending this turn.  
+`PartyBattler.hurt_timer`: How long to display the party member's `overlay_sprite` before reverting back to `sprite`.  
+`PartyBattler.is_down`: Whether the party member is downed.  
 `PartyBattler:hurt(amount, exact)`: Damages a party member. If `exact` is not true, then it will calculate how much to damage the party member based on the amount provided and the battler's defense.  
 `PartyBattler:down()`: Knocks out a party member.  
 `PartyBattler:revive()`: Revives a party member if they're down. Does not heal them.  
@@ -60,13 +70,19 @@ The following are fields for EnemyBattler. Most of these values should be set in
 `low_health_text`: The message that displays when the enemy is tired.  
 `tired_percentage`: A number between 0 and 1 representing how much the enemy needs to be damaged to feel tired (defaults to 0.5, meaning at 50% health an enemy can be pacified).  
 `dialogue`: A table of strings or tables, containing lines of dialogue that the enemy will randomly select from by default. If a value is a table of strings, the enemy will have multiple dialogue boxes. If not defined, the game will skip giving the enemy dialogue.  
-`acts`: A table of tables, each containing data for an ACT available for the enemy.  
+`acts`: A table of tables, each containing data for an ACT available for the enemy. The following fields can be defined for each act:
+* `name`: The name that will be displayed in the act menu, as well as what is passed into `onAct` (see [Overridable Functions](Battlers-and-Enemy-Creation#overridable-functions) below).  
+* `description`: An optional string that displays when hovering over the act, briefly describing it.  
+* `party`: An optional value, being either a string, referring to either a single party member ID or `all`, which refers to all party members, or a table of IDs that refer to party members; if defined, the listed party members will be required for the act.  
+* `tp`: The TP cost of the act. Defaults to 0.  
+* `highlight`: An optional table of Battler instances; if defined, the listed Battlers will be highlighted when the ACT is hovered over.  
+
 `encounter`: A reference to the Encounter instance the enemy is in. Cannot be referenced within `init`, and should not be set.
 
 Additionally, functions that can be called to initialize data are:
 
 `setActor(id)`: Sets the actor for the enemy to use.  
-`registerAct(name, description, party, tp, highlight)`: Adds an act that the player can use for the enemy. `name` is a mandatory argument, and is the name that will be displayed in the act menu, as well as what is passed into `onAct` (see [Overridable Functions](Battlers-and-Enemy-Creation#overridable-functions) below). `description` is an optional string that displays when hovering over the act, briefly describing it. `party` is an optional argument, being either a string, referring to either a single party member ID or `all`, which refers to all party members, or a table of IDs that refer to party members; if defined, the listed party members will be required for the act. `tp` is the TP cost of the act, defaulting to 0 if undefined. `highlight` is an optional table of Battler instances; if defined, the listed Battlers will be highlighted when the ACT is hovered over.  
+`registerAct(name, description, party, tp, highlight)`: Adds an act that the player can use for the enemy, with each argument correlating with values that can be defined in the enemy's initial `acts` table.  
 `registerShortAct(name, description, party, tp, highlight)`: Same as `registerAct()`, but for short actions. Short actions all occur at the same time, instead of giving each act their own message.  
 `registerActFor(chara, name, description, party, tp, highlight)`: Same as `registerAct()`, but allows you to specify which party member the ACT should be available for, if there are multiple ACTing party members.  
 `registerShortActFor(chara, name, description, party, tp, highlight)`: Same as `registerShortAct()`, but allows you to specify which party member the ACT should be available for, if there are multiple ACTing party members.  
@@ -100,6 +116,7 @@ Enemies also have miscellaneous other functions and variables that can be used d
 
 `sprite`: The enemy's ActorSprite.  
 `overlay_sprite`: A second instance of the enemy's ActorSprite. This is used by certain actions like hurting the enemy, so that it doesn't interrupt the enemy's current animation.  
+`hurt_timer`: How long to display the enemy's `overlay_sprite` before reverting to `sprite`.  
 `tired`: A boolean that states whether the enemy is tired or not.  
 `mercy`: A number between 0 and 100 that determines how close the enemy is to being spared. Generally, you should not set this directly; instead, use `addMercy()`.  
 `dialogue_override`: If defined, `getEnemyDialogue` will return this, instead of selecting randomly from `dialogue`.  
