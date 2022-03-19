@@ -68,6 +68,9 @@ _A note for screen position functions: the screen position accounts for the wind
 `getStage()`: Gets the highest parent of the object. In other words, if the object's parent has its own parent, return `parent:getStage()` instead.  
 `getDrawColor()`: Gets the color of the object, multiplied by its parent's color if `inherit_color` is true.  
 `collidesWith(other)`: Returns whether the object is colliding with `other`. `other` can be either a Collider or an Object with `collider` defined. See [Collision](Objects#collision) below for more detail.  
+`addFX(effect, id)`: Adds the specified visual effect to the object. `effect` is an instance of a DrawFX class, and `id` is an optional string that allows the player to define the effect's ID. See [Effects](Objects#effects) below for more detail.  
+`getFX(id)`: Returns the specified visual effect from the object if it has it. `id` can either be a string, referring to an effect ID, or it can be an effect class (eg. `ColorMaskFX`), returning a visual effect that extends the specified class. See [Effects](Objects#effects) below for more detail.  
+`removeFX(id)`: Removes the specified visual effect from the object if it has it. `id` can either be a string, referring to an effect ID, or an effect instance. See [Effects](Objects#effects) below for more detail.  
 `remove()`: Removes the object.  
 `explode()`  
 `addChild(child)`: Makes the object the parent of the specified child.  
@@ -181,3 +184,28 @@ Variables and functions that all colliders can use:
 `collidesWith(other)`: Returns whether the collider is colliding with `other`. `other` can be either a Collider, or an Object with `collider` defined.  
 `draw(r, g, b, a)`: Draws the bounds of the collider.  
 `drawFill(r, g, b, a)`: Draws the filled shape of the collider.  
+
+# Effects
+Objects can be given special visual effects, internally called DrawFX, by using `addFX()`. DrawFX can be used to apply code to an object's [Canvas](https://love2d.org/wiki/Canvas) as it's being rendered. Objects can have multiple DrawFX at once, and they will render in priority order; every DrawFX takes a `priority` argument, which is a number that defines how early an effect should be rendered when there are multiple, with larger priority values rendering before smaller ones.
+
+Kristal implements multiple DrawFX for general usage. These effects are:
+
+`AlphaFX(alpha, priority)`: Renders the object at the specified alpha.  
+`RecolorFX(r,g,b,a, priority)`: Renders the object multiplied by the specified color.  
+`ColorMaskFX(color, amount, priority)`: Overlays color over the object. `color` is a table of RGB (defaulting to white), and `amount` is the alpha amount of the color (defaulting to 1).  
+`MaskFX(mask, draw_children, priority)`: Masks the object to another object. `mask` is either an instance of an Object or a function that returns an instance of an Object, and `draw_children` is a boolean that determines whether the mask object should consider its children as part of the mask (defaulting to true). If `mask` is not specified, then the object itself will be a mask for all of its children.  
+`ShaderFX(shader, vars, priority)`: Renders the object with the specified shader. `shader` is a string of [OpenGL shader code](https://love2d.org/wiki/Shader), and `vars` is a table of variables to be sent to the shader. If a value in `vars` is a function, the shader will receive whatever the function returns every frame.  
+
+Custom DrawFX can also be defined in mods. Similar to custom Objects, the file name determines the name of the global class. DrawFX go in `scripts/objects`, and should be made by extending the global `FXBase` class.
+
+The following variables should be defined in the `init` function of the DrawFX:
+
+`priority`: As explained earlier, this determines the order in which DrawFX will render. DrawFX with a higher priority will render before others. Defaults to 0.  
+`id`: The default ID for the DrawFX.  
+`active`: Whether the DrawFX should be rendered. Defaults to true.  
+
+Additionally, the following functions can be overridden:
+
+`update(dt)`: Called every frame.  
+`draw(texture, object)`: Responsible for drawing the object with the effect desired. `texture` is a [Canvas](https://love2d.org/wiki/Canvas) of the object at its current draw state, and `object` is the instance of the object being drawn. This function must call `love.graphics.drawCanvas(texture)`, otherwise the object will not be drawn.  
+`isActive()`: Returns whether the DrawFX should be rendered. Returns `active` by default.  
