@@ -87,9 +87,10 @@ Spells are created in the same way as Items, by creating a local `spell` instanc
 `description`: The description used in the overworld menu.  
 `cost`: The TP cost of the spell.  
 `target`: A string representing the side of the battle this spell effects, either `party`, `enemy`, or `none`. If `party` or `enemy`, then selecting the spell will bring up the respective party member / enemy select menu; otherwise, it is assumed the spell doesn't target a specific object.  
-`pacify`: Will cause the spell to be suggested if an enemy is tired.  
+`tags`: A table of strings, listing properties of the spell. These tags can be checked by code in other places, to apply effects to certain kinds of spells. Example tags used in Kristal's code are `rude`, `ice`, and `spare_tired`. If a spell has the `spare_tired` tag, it will be highlighted when an enemy is tired.  
 
-Similarly to items, all spells have `user` and `target` variables, referring to PartyBattlers or EnemyBattlers. Functions that can be overridden include:
+Similarly to items, all spells have `user` and `target` variables, referring to PartyBattlers or EnemyBattlers. Functions that can be overridden or called include:
 
 `getCastMessage(user, target)`: Text that's used when the spell is cast.  
 `onCast(user, target)`: Code that gets run when the spell is cast. This is where you would want to handle the effects of the spell, such as damage or healing.  
+`hasTag(tag)`: Returns whether the spell has the specified tag.  
