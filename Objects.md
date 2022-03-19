@@ -185,7 +185,7 @@ Variables and functions that all colliders can use:
 `draw(r, g, b, a)`: Draws the bounds of the collider.  
 `drawFill(r, g, b, a)`: Draws the filled shape of the collider.  
 
-# Effects
+# DrawFX
 Objects can be given special visual effects, internally called DrawFX, by using `addFX()`. DrawFX can be used to apply code to an object's [Canvas](https://love2d.org/wiki/Canvas) as it's being rendered. Objects can have multiple DrawFX at once, and they will render in priority order; every DrawFX takes a `priority` argument, which is a number that defines how early an effect should be rendered when there are multiple, with larger priority values rendering before smaller ones.
 
 Kristal implements multiple DrawFX for general usage. These effects are:
