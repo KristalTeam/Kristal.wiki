@@ -134,6 +134,6 @@ When making text in Kristal, you're able to input commands directly within the s
 * `none`, which makes the text not play any sound.  
 * `reset`, which makes the text play the sound associated with its character.  
 
-`face`: Changes the current dialogue portrait. The argument is the file name of the sprite to use, relative to the current folder.  
+`face`: Adds a mini dialogue to the textbox. The argument is the index of which face to use when `faces` is defined for the text.  
 `noskip`: Determines whether the player is allowed to skip the text. The argument refers to whether to enable or disable the command.  
 `spacing`: Determines the spacing between letters for the text. The argument is the number of pixels between characters.  
