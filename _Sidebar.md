@@ -75,5 +75,5 @@
 ## [**Enemy Attacks**](Enemy-Attacks)
 [Waves](Enemy-Attacks#waves)  
 [Arena](Enemy-Attacks#arena)  
-[Bullets](Enemy-Attacks#bullets)  
+[Bullets and solids](Enemy-Attacks#bullets-and-solids)  
 [Soul](Enemy-Attacks#soul)  
