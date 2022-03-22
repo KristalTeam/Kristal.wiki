@@ -41,7 +41,8 @@ Additionally, the following functions can be overridden (though it is not necess
 `update(dt)`: Called every frame.  
 `drawBackground(fade)`: Called every frame, before anything has rendered. `fade` is a value between 0 and 1, representing the opacity of the background as it fades in from the overworld.  
 `draw(fade)`: Called every frame, after everything else has rendered. `fade` is a value between 0 and 1, equivalent to the opacity of the background.  
-`fetchEncounterText()`: Returns a string to set the encounter message as at the start of a turn. By default, this function randomly selects an enemy from the encounter and returns the result of their `fetchEncounterText()`.  
+`getEncounterText()`: Returns a string to set the encounter message as at the start of a turn. By default, this function randomly selects an enemy from the encounter and returns the result of their `getEncounterText()`.  
+`getDialogueCutscene()`: If this function returns arguments, start a battle cutscene with those arguments instead of displaying enemy dialogue like normal. When the cutscene ends, the battle automatically moves on to the waves state. See [Starting Cutscenes](Cutscenes#starting-cutscenes) for more detail.  
 `getNextWaves()`: Returns a table of strings referring to wave IDs. By default, this function calls `selectWave()` for each enemy, and returns a table of all results returned. `selectWave()` must be called on at least one enemy for waves to work properly; see [Waves](Enemy-Attacks#waves) for more detail.  
 `createSoul(x, y)`: Returns an instance of a Soul class. Called at the beginning of each wave. By default, returns `Soul(x, y)`, passing in the `x` and `y` provided. See [Soul](Enemy-Attacks#soul) for details about how to use this to implement custom soul types.  
 
@@ -56,6 +57,7 @@ Beyond functions that the Encounter class has for itself, there are also variabl
 `mask`: An Object that masks its children to the arena. See [Arena](Enemy-attacks#arena) for more detail.  
 `waves`: A table of the current wave instances, if an attack is happening.  
 `timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html#).  
+`state`: A string referring to the current state of the battle. Should not be set directly; see [Battle States](Encounters#battle-states) below for more detail.  
 
 `registerXAction(party, name, description, tp)`: Adds an X-Action to a party member. `party` refers to the ID of a party member that receives the action, `name` is the name of the X-Action, `description` is the brief description used in battle, and `tp` is how much TP the act costs to use (defaults to 0).  
 `finishAction(action)`: Marks an action as processed and moves on. If `action` is not specified, it will refer to the current action being processed.  
@@ -69,9 +71,35 @@ Beyond functions that the Encounter class has for itself, there are also variabl
 `infoText(text)`: Sets the current message to the string `text`. Messages created by this cannot be proceeded by the player, and will only proceed if other text is set.  
 `spawnEnemyTextbox(enemy, text)`: Sets dialogue for the specified enemy to the string `text`. `enemy` should be an instance of an EnemyBattler.  
 `startCutscene()`, `startActCutscene()`: See [Starting Cutscenes](Cutscenes#starting-cutscenes) for more detail.  
+`setState(state, reason)`: Changes the encounter's current state. `state` is a string referring to the new state the battle is going into, and `reason` is a second optional string providing more information if necessary. See [Battle States](Encounters#battle-states) below for more detail.  
 `swapSoul(soul)`: If there's a current instance of the player, swap its instance with the instance passed into the function. See [Soul](Enemy-Attacks#soul) for more detail.  
 `removeEnemy(enemy, defeated)`: Removes an enemy from the encounter. If `defeated` is true, it will also consider the enemy to be defeated.  
 `getActiveEnemies()`: Returns a table of all currently participating enemies.  
 `getActiveParty()`: Returns a table of all currently alive party members.  
 `getEnemyByID(id)`: Returns an enemy with the specified ID, if one is present.  
 `getPartyByID(id)`: Returns a party member with the specified ID, if one is present.  
+
+# Battle States
+Battles work by using "states" to define what behavior should be happening at each moment, and to transition between different phases of a turn in a battle. `Battle.state` refers to the current state of the battle, and `Battle:setState()` is called every time the battle changes state, in order to end the previous state and set up the next. `Battle:setState()` can also be called by other code to manipulate the progression of a turn.
+
+The following is a list of all states that the battle goes through, as well as a description of what they do, and what information they may need (provided by the `reason` argument in `Battle:setState()`). The available states are:
+
+`TRANSITION`: Used if the battle is transitioning from the overworld into the battle. This only occurs once, and only if the battle is transitioned into (if not, the battle starts immediately in INTRO).  
+`INTRO`: Used when the battle starts, after the transition completes. This only occurs once, at the beginning of the battle. `Encounter:onBattleStart()` is called when this state is set.  
+to-do: document the rest of these im too tired atm
+`BATTLETEXT`:  
+`ACTIONSELECT`:  
+`ENEMYSELECT`:  
+`MENUSELECT`:  
+`XACTENEMYSELECT`:  
+`PARTYSELECT`:  
+`ACTING`:  
+`SPARING`:  
+`USINGITEMS`:  
+`ATTACKING`:  
+`ACTIONSDONE`:  
+`ENEMYDIALOGUE`:  
+`DIALOGUEEND`:  
+`DEFENDING`:  
+`DEFENDINGEND`:  
+`VICTORY`:  
