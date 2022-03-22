@@ -100,6 +100,9 @@ The `Game` table also has variables and functions available that are separate fr
 `world`: The current instance of the `World` object. Will never be nil, even when an encounter is happening. See [World](Overworld#gameworld-functions) for more detail.  
 `battle`: The current instance of the `Battle` object. Will be nil if no encounter is happening. See [Battle](Encounters#gamebattle-functions) for more detail.  
 `inventory`: The current instance of the `Inventory` object. See [Inventory](Items-and-Spells#inventory) for more detail.  
+`music`: A globally active [Music](Asset-Management#sounds-and-music) instance.  
+`lock_input`: If true, the player will not be able to control the overworld player.  
+`started`: Determines whether the mod has started yet. Will be false during the initial transition if `transition` is true in mod.json.  
 
 `gameOver(x, y)`: Creates a game over screen, with a heart sprite breaking at the specified coordinates.  
 `encounter(encounter, transition, enemy)`: Starts an [encounter](Encounters). `encounter` can be either the ID of an encounter or an existing Encounter instance, `transition` is an optional boolean determining whether the game should transition into the encounter or start it immediately (defaulting to true), and `enemy` is an optional [EnemyBattler instance](Battlers-and-Enemy-Creation#creating-an-enemy) that will be moved to its starting position in the specified encounter.  
