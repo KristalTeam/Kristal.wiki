@@ -65,11 +65,12 @@ The argument after the previously used arguments refers to the time it will take
 `text(text, portrait, actor, options)`: Creates a textbox. Optionally, `portrait` refers to the sprite used for the textbox, `actor` refers to the actor that is speaking, and `options` is a table of extra information the textbox uses. `options` can contain the following fields:
 * `top`: If true, makes the textbox spawn at the top of the screen.  
 * `faces`: A table of tables, each containing data to spawn a smaller dialogue within the current one. Each table defines the actor and face sprite used, the x and y positions of the face, and the dialogue, in that order. x and y can be strings as well, referring to existing positions; x can be `left`, `leftmid`, `mid`, `middle`, `rightmid`, or `right`, and y can be `top`, `mid`, `middle`, `bottommid`, and `bottom`.  
-* `wait`: If false, the cutscene will pause indefinitely when the textbox spawns.  
+* `wait`: If false, the cutscene will return a function that waits until the textbox is continued, and the Textbox instance used.  
 * `x`, `y`, `advance`, `auto`: TO-DO
 
-If `options.wait` is either not defined or true, then return a function that waits until the textbox is continued, and the Textbox instance used.  
+If `options.wait` is either not defined or true, then the cutscene will automatically pause until the text is continued.  
 `choicer(choices, options)`: Creates a textbox with choices. `choices` is a table of strings, referring to each option available, and `options` is a table of extra information, able to define `top` and `wait` similar to `text()`. Returns a function that waits until a choice is made, and the numerical index of the choice that was chosen.  
+`encounter(encounter, transition, enemy)`: Starts an [encounter](Encounters). `encounter` can be either the ID of an encounter or an existing Encounter instance, `transition` is an optional boolean determining whether the game should transition into the encounter or start it immediately (defaulting to true), and `enemy` is an optional [ChaserEnemy instance](World-Objects#events) that will be moved to its starting position in the specified encounter.  
 
 ### Battle
 
