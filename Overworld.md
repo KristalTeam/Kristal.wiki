@@ -134,6 +134,27 @@ Additionally, some functions can be extended for extra functionality:
 
 `heal(target, amount)`: Heals a Character by the specified amount.  
 `hurtParty(amount)`: Hurts all party members by the specified amount.  
+`openMenu(menu)`: Sets the world state to `MENU` (locking overworld movement), and sets `World.menu` to the provided object. If `menu` is not defined, then a [DarkMenu](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/ui/darkmenu.lua) is created instead. Returns the `World.menu` object.  
+`closeMenu()`: Removes the current `World.menu` object, and sets the world state to `GAMEPLAY`.  
+`showHealthBars()`: Shows the health bar UI for each party member at the bottom of the screen.  
+`hideHealthBars()`: Hides the health bar UI for each party member if it previously existed.  
 `startCutscene(group, id, ...)`, `showText(text, after)`: See [Starting Cutscenes](Cutscenes#starting-cutscenes).  
+`stopCutscene()`: Stops any currently playing cutscene.  
 `spawnObject(obj, layer)`: Adds an object to the world. `obj` refers to an instance of an object, and `layer` refers to a string representing an index from `layers`. If `layer` is not provided, the object will be set to the `objects` layer.  
 `spawnBullet(bullet, ...)`: Spawns an overworld bullet. See [Battle Areas](World-Objects#battle-areas-and-world-bullets) for more detail.  
+`spawnPlayer(x, y, chara)`, `spawnPlayer(marker, chara)`: Spawns a [party leader](World-Objects#player), removing the previous one if one existed. `x` and `y` refer to the coordinates that the player should spawn at, or `marker` refers to the marker the player should spawn at, and `chara` is either a string referring to an [actor](Actors) ID, or a table of actor data.  
+`spawnFollower(chara, options)`: Spawns a [follower](World-Objects#follower). `chara` is either a string referring to an actor ID, a table of actor data, or a Follower instance, and `options` is a table of extra information for spawning the follower. Returns the Follower instance. `options` can define the following fields:
+* `x`, `y`: The coordinates the follower should initially spawn at. If unspecified, the follower will spawn at the party leader's coordinates.  
+* `index`: The party index the follower should spawn into. If undefined, the follower will be at the end of the party order.  
+* `temp`: If undefined or true, the follower will disappear at the next room transition; if false, the follower will persist between rooms.  
+
+`removeFollower(chara)`: Removes a follower from the party. `chara` is either a string referring to the actor ID or the table of actor data for a current follower, or a current Follower instance.  
+`spawnParty(marker, party, extra, facing)`: Spawns the party. `marker` is either a string referring to a room marker or a table of 2 values referring to coordinates, `party` is an optional table of strings referring to party member IDs defining who should be in the party (defaulting to `Game.party`), `extra` is an optional table of actor IDs for extra followers to be spawned for the current room, and `facing` is an optional string defining which direction the party should be facing when spawning.  
+`spawnNPC(actor, x, y, properties)`: See [Events](World-Objects#events) for more detail.  
+`getActorForParty(chara)`: Returns the actor of the provided [party member](Party-Members). If the room is a `light` room, and the party member has `lw_actor` defined, it will return that; otherwise, returns the party's `actor`.  
+`transition(...)`: Transitions to a new room. This function can take arguments in multiple different ways:
+* `map`, `x`, `y`, `facing`: `map` is either a string referring to a room ID or a Map instance, `x` and `y` are optional coordinates to spawn the party at (defaulting to the position of the `spawn` marker in the new room), and `facing` is an optional string to define the initial facing direction of the party.  
+* `map`, `marker`, `facing`: `map` is either a string referring to a room ID or a Map instance, `marker` is an optional string referring to a marker in the new room to spawn the party at, and `facing` is an optional string to define the initial facing direction of the party.  
+* `data`: `data` is a table defining properties of the transition, including the fields `map`, `x`, `y`, `marker`, and `facing`.  
+
+`transitionImmediate(...)`: Same as `transition()`, but does not fade the screen to and from black between the rooms.
