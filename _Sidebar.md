@@ -64,6 +64,7 @@
 ## [**Encounters**](Encounters)
 [Making an encounter](Encounters#making-an-encounter)  
 [Game.battle functions](Encounters#gamebattle-functions)  
+[Battle states](Encounters#battle-states)  
 
 ## [**Battlers and Enemy Creation**](Battlers-and-Enemy-Creation)
 [PartyBattlers and EnemyBattlers](Battlers-and-Enemy-Creation#partybattlers-and-enemybattlers)  
