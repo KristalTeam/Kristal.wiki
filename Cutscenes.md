@@ -35,6 +35,7 @@ Cutscenes have several variables and functions available to them, as well as spe
 `wait(seconds)`: If `seconds` is a number, pause the cutscene for the specified amount of seconds. If `seconds` is a function, then it will wait until the function ends, if the function supports this. Some cutscene functions will return functions to define how long they last; passing these functions into `wait()` will pause the cutscene until the function is done. If such a function returns a wait function and additional values, then `wait()` will return the additional values when it completes. For example, the overworld cutscene `choicer()` function returns a function that waits for the choice, and the value that was chosen; thus, `choice = cutscene:wait(cutscene:choicer(...))` will retrieve the value chosen once a choice is made.  
 `pause()`: Pauses the cutscene indefinitely.  
 `resume()`: Resumes the cutscene if it was paused.  
+`after(func, replace)`: Defines a callback to be called when the cutscene ends, adding onto previously defined callbacks. If `replace` is true, however, it will remove all previously defined callbacks.  
 `endCutscene()`: Ends the cutscene.  
 
 ### Overworld
@@ -100,6 +101,8 @@ Cutscenes are started by calling specific functions from either `Game.world` or 
 `Battle:startCutscene(group, id, ...)`: Starts a cutscene relative to `scripts/battle/cutscenes`, same as `World:startCutscene()`.  
 `Battle:startActCutscene(group, id, dont_finish)`: Starts a cutscene that will set the state to the next action when finished, passing in the current action user and target into the cutscene function. By default, `dont_finish` is false, which will cause the current action to finish properly when the cutscene ends as well.  
 
+When starting a Battle cutscene, it will automatically call `Battle:setState("CUTSCENE"), and when the cutscene ends it will set the state back to what it was before, via `cutscene:after()`. This causes the battle to temporarily pause the current state until the cutscene is finished. If you need to set the battle to a specific state once the cutscene is done, you'll need to call `cutscene:after()` with a function that sets the battle state, and with `replace` being true.
+
 # In-text commands
 
 When making text in Kristal, you're able to input commands directly within the string, with the format of `[command:argument]`. These commands will affect all characters after their use. Some of these commands function anywhere, while others only function within textbox dialogue.
@@ -131,5 +134,6 @@ When making text in Kristal, you're able to input commands directly within the s
 * `none`, which makes the text not play any sound.  
 * `reset`, which makes the text play the sound associated with its character.  
 
+`face`: Changes the current dialogue portrait. The argument is the file name of the sprite to use, relative to the current folder.  
 `noskip`: Determines whether the player is allowed to skip the text. The argument refers to whether to enable or disable the command.  
 `spacing`: Determines the spacing between letters for the text. The argument is the number of pixels between characters.  
