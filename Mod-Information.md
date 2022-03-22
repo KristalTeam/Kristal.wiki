@@ -92,6 +92,22 @@ Additionally, the `Game` table has the following functions available related to 
 
 `Game:loadQuick()`: Loads the most recent quicksave, or most recent save if there is no quicksave.
 
+# `Game` Variables and Functions
+
+The `Game` table also has variables and functions available that are separate from saving the game.
+
+`stage`: An object that is responsible for being the highest parent object. This object is updated directly by the game, and is the parent of other important objects, such as `World` and `Battle`. See [Objects](Objects) for more detail.  
+`world`: The current instance of the `World` object. Will never be nil, even when an encounter is happening. See [`World`](Overworld#gameworld-functions) for more detail.  
+`battle`: The current instance of the `Battle` object. Will be nil if no encounter is happening. See [`Battle`](Encounters#gamebattle-functions) for more detail.  
+`inventory`: The current instance of the `Inventory` object. See [`Inventory`](Items-and-Spells#inventory) for more detail.  
+
+`gameOver(x, y)`: Creates a game over screen, with a heart sprite breaking at the specified coordinates.  
+`encounter(encounter, transition, enemy)`: Starts an [encounter](Encounters). `encounter` can be either the ID of an encounter or an existing Encounter instance, `transition` is an optional boolean determining whether the game should transition into the encounter or start it immediately (defaulting to true), and `enemy` is an optional [EnemyBattler instance](Battlers-and-Enemy-Creation#creating-an-enemy) that will be moved to its starting position in the specified encounter.
+`addPartyMember(chara, index)`: Adds a [party member](Party-Members) to the current party. `chara` is either a string referring to a party member ID or a [Character instance](World-Objects#characters), and `index` is an optional number determining where in the party order the party member should be placed.  
+`removePartyMember(chara)`: Removes the specified party member from the party. `chara` is either a string referring to a party member ID or a Character instance.  
+`movePartyMember(chara, index)`: Moves the specified party member to the specified party position. `chara` is either a string referring to a party member ID or a Character instance, and `index` is a number determining where in the party order the party member should be placed.  
+`getSoulPartyMember()`: Returns the party member with the highest `soul_priority` value. Used to determine which party member the Soul object should be associated with.
+
 # Important Tips
 
 Some facets of Kristal modding are incredibly important to understanding how to make a mod, but they may not be entirely intuitive to learn. **It is very important for modders to read this section to be able to understand both the documentation and the code itself.**
