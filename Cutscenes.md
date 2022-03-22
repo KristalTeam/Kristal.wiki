@@ -101,7 +101,7 @@ Cutscenes are started by calling specific functions from either `Game.world` or 
 `Battle:startCutscene(group, id, ...)`: Starts a cutscene relative to `scripts/battle/cutscenes`, same as `World:startCutscene()`.  
 `Battle:startActCutscene(group, id, dont_finish)`: Starts a cutscene that will set the state to the next action when finished, passing in the current action user and target into the cutscene function. By default, `dont_finish` is false, which will cause the current action to finish properly when the cutscene ends as well.  
 
-When starting a Battle cutscene, it will automatically call `Battle:setState("CUTSCENE"), and when the cutscene ends it will set the state back to what it was before, via `cutscene:after()`. This causes the battle to temporarily pause the current state until the cutscene is finished. If you need to set the battle to a specific state once the cutscene is done, you'll need to call `cutscene:after()` with a function that sets the battle state, and with `replace` being true.
+When starting a Battle cutscene, it will automatically call `Battle:setState("CUTSCENE")`, and when the cutscene ends it will set the state back to what it was before, via `cutscene:after()`. This causes the battle to temporarily pause the current state until the cutscene is finished. If you need to set the battle to a specific state once the cutscene is done, you'll need to call `cutscene:after()` with a function that sets the battle state, and with `replace` being true.
 
 # In-text commands
 
