@@ -9,6 +9,7 @@
 [File structure](Mod-Information#file-structure)  
 [mod.json and mod.lua](Mod-Information#modjson-and-modlua)  
 [Save data](Mod-Information#save-data)  
+[Game variables and functions](Mod-Information#game-variables-and-functions)  
 [Important tips](Mod-Information#important-tips)  
 
 ## [**Objects**](Objects)
