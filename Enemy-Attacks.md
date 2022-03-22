@@ -37,8 +37,10 @@ Waves also have the following variables and functions for usage:
 `finished`: Whether the wave is finished or not. Can be set to true to manually end a wave.  
 `spawnBullet(bullet, ...)`: Spawns a bullet parented to `Game.battle`. `bullet` can be either an existing instance of a Bullet class, a string referring to a bullet ID (see [Bullets](Enemy-Attacks#bullets) below), or a path to a sprite for the new bullet to use. If `bullet` refers to a bullet ID, `...` will be passed into the `init()` function for the new bullet class; if `bullet` refers to a sprite path, the first two arguments of `...` refer to the coordinates of the bullet, relative to the topleft of the screen. After successfully spawning a bullet, it adds the bullet to the wave's `bullets` table. Returns the bullet if it succeeds in making one.  
 `spawnBulletTo(parent, bullet, ...)`: Spawns a bullet and parents it to the specified object. Follows the same rules as `spawnBullet()`.  
-`spawnSprite(texture, x, y, layer)`: Spawns a sprite parented to `Game.battle`. `texture` is the path to the sprite image, `x` and `y` are coordinates relative to the topleft of the screen, and `layer` is the layer of the sprite. Automatically sets the sprite's origin to 0.5, 0.5 (meaning its position refers to its center), and its scale to 2. If `layer` is not specified, it defaults to LAYERS.above_arena (see [Global Variables](Utilities-and-Debugging#global-variables) for a list of layer constants). Returns the sprite.  
+`spawnSprite(texture, x, y, layer)`: Spawns a sprite parented to `Game.battle` that will be automatically removed when the wave ends. `texture` is the path to the sprite image, `x` and `y` are coordinates relative to the topleft of the screen, and `layer` is the layer of the sprite. Automatically sets the sprite's origin to 0.5, 0.5 (meaning its position refers to its center), and its scale to 2. If `layer` is not specified, it defaults to LAYERS.above_arena (see [Global Variables](Utilities-and-Debugging#global-variables) for a list of layer constants). After successfully making a sprite, it adds the sprite to the wave's `objects` table. Returns the sprite.  
 `spawnSpriteTo(parent, texture, x, y, layer)`: Spawns a sprite and parents it to the specified object. Follows the same rules as `spawnSprite()`.  
+`spawnObject(object, x, y)`: Parents the specified object to `Game.battle`, and automatically removes the object when the wave ends. `object` is any Object instance, and `x` and `y` are optional coordinates of where the object should spawn. Adds the object to the wave's `objects` table. Returns the object.  
+`spawnObjectTo(parent, object, x, y)`: Parents the object to the specified parent. Follows the same rules as `spawnObject()`.  
 `getAttackers()`: Returns a table of enemies that the attack belongs to.
 
 Overriding functions is necessary for waves to work. Wave extends Object, meaning it has the usual overridable functions like `update()` and `draw()`. The following functions can be overridden:
@@ -75,7 +77,7 @@ The arena refers to the shape that the player is confined to during a wave. You 
 
 If an object is parented to either `Game.battle.mask` or `Arena.mask`, then the object will only render inside the arena. The layer of both mask objects is equivalent to the arena's layer, and thus object layers will be relative to that.
 
-# Bullets
+# Bullets and Solids
 Bullets are the most important part of any attack, and as such, they can be complicated to set up. This section will first explain creating generic bullets without making new files for them, then detail how to extend them.
 
 By default, all bullets have a scale of 2, and an origin of 0.5, 0.5. This means its collider, sprite, and any other children will be relative to the topleft of the bullet's `width` and `height`, which are automatically set to the dimensions of its sprite if the bullet is initiated with a path specified (in other words, making all children relative to the topleft of the bullet's sprite). When making any bullet's collider, remember that it will be scaled 2x because of this.
@@ -117,9 +119,11 @@ When extending a bullet class, some extra functions are available for overriding
 `onCollide(soul)`: Called when the player collides with the bullet, regardless of invincibility frames. By default, calls `onDamage()` if the player does not have active invincibility frames, and removes the bullet if `destroy_on_hit` is true.  
 `onDamage(soul)`: Called when the player collides with the bullet without invincibility frames. By default, damages the player and sets their invincibility frames.  
 
-A reminder: Since global variables aren't created for bullet classes, you'll need to use the alternate extension method mentioned in the [extra notes for Objects](Objects#extra-notes) if you want to extend an existing extension of a bullet.
+A reminder: Since global variables aren't created for bullet classes, you'll need to use the alternate extension method mentioned in the [extra notes for Objects](Objects#extra-notes) if you want to extend an existing extension of a bullet. Another important thing to note is that `wave` for bullets is set *after* initialization, and thus `init()` will not be able to reference it. If you need to refer to `wave` for setting up the bullet, you can override `onAdd()` (see [Objects](Objects#creating-new-objects) for more detail).
 
-An important thing to note is that `wave` for bullets is set *after* initialization, and thus `init()` will not be able to reference it. If you need to refer to `wave` for setting up the bullet, you can override `onAdd()` (see [Objects](Objects#creating-new-objects) for more detail).
+Solids can also be added during waves, though the processes for spawning and extending them are different. Solids are simply Objects, and must be instantiated by calling the global `Solid` class, in the form of `Solid(filled, x, y, width, height)`. `filled` is a boolean determining whether the solid should draw its collider with the arena's color, `x` and `y` are the coordinates of the topleft of the solid, and `width` and `height` are optional arguments determining the size of the solid if it's rectangular. If you want the solid to be a shape other than rectangular, you can set its `collider` directly (see [Colliders](Objects#collision) for more detail). Once you instantiate a solid, you can add it to the wave via `Wave:spawnObject()`.
+
+If you want to extend a Solid, you'll need to create a new Object for it (see [Creating new Objects](Objects#creating-new-objects) for more detail). Solids have a function called `onSquished(soul)` that can be overridden if extended, which is called when the solid crushes the soul against another solid or the arena. By default, this function takes the value of the solid's `squish_damage` variable (which defaults to 80), damages a random party member by that amount, explodes the soul, and ends the wave immediately. This behavior may be temporary, and **solids moving is not yet fully functional**, so expect potential bugs if you try to do so.
 
 # Soul
 
@@ -138,5 +142,7 @@ The primary reason a coder may need to know about souls is to create new soul mo
 
 `doMovement()`: Called in update. Handles moving the player.  
 `onCollide(bullet)`: Called when the player collides with a bullet. Handles calling the bullet's `onCollide()`.  
+`onDamage(bullet, amount)`: Called when the soul takes damage from a bullet. Does not handle actually hurting party members.  
+`onSquished(solid)`: Called when the soul is squished by a solid. Handles calling the solid's `onSquished()`.
 
 There are two primary ways to use a custom soul mode. The first is by overriding `Encounter:createSoul()` to set soul mode at the start of a wave; the Soul object returned by that function will be used for the wave. The other method is by calling `Game.battle:swapSoul()` with a new soul instance, if the player soul already exists, which can be used to change soul mode in the middle of a wave. For example, if you have a custom soul mode at `scripts/objects/BlueSoul.lua`, you would call `Game.battle:swapSoul(BlueSoul())` to set the battle's soul mode to that.
