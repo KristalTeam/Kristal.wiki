@@ -32,6 +32,7 @@ Cutscenes have several variables and functions available to them, as well as spe
 ### Common
 
 `finished_callback`: A function that, if defined, will be called when the cutscene ends.  
+
 `wait(seconds)`: If `seconds` is a number, pause the cutscene for the specified amount of seconds. If `seconds` is a function, then it will wait until the function ends, if the function supports this. Some cutscene functions will return functions to define how long they last; passing these functions into `wait()` will pause the cutscene until the function is done. If such a function returns a wait function and additional values, then `wait()` will return the additional values when it completes. For example, the overworld cutscene `choicer()` function returns a function that waits for the choice, and the value that was chosen; thus, `choice = cutscene:wait(cutscene:choicer(...))` will retrieve the value chosen once a choice is made.  
 `pause()`: Pauses the cutscene indefinitely.  
 `resume()`: Resumes the cutscene if it was paused.  
@@ -39,6 +40,11 @@ Cutscenes have several variables and functions available to them, as well as spe
 `endCutscene()`: Ends the cutscene.  
 
 ### Overworld
+
+`textbox`: Refers to the current Textbox instance if there is one.  
+`choicebox`: Refers to the current Choicebox instance if there is one.  
+`choice`: Refers to the number of the last choice made in a Choicebox.  
+`camera_target`: A table of 2 values, referring to the position the camera should be panning to. Should not be set directly, see `panTo()` below.  
 
 `getCharacter(id, index)`: Gets a Character with the specified ID. If `index` is defined, then it will return the `index`th number of that type of character (eg. if you have 3 Ralseis in your party and you call `cutscene:getCharacter("ralsei", 2)`, it will return the second Ralsei).  
 `getMarker(name)`: Gets a marker with the specified name. See [Overworld](Overworld#markers) for more details.  
