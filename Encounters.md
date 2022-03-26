@@ -60,14 +60,19 @@ Beyond functions that the Encounter class has for itself, there are also variabl
 `state`: A string referring to the current state of the battle. Should not be set directly; see [Battle States](Encounters#battle-states) below for more detail.  
 
 `registerXAction(party, name, description, tp)`: Adds an X-Action to a party member. `party` refers to the ID of a party member that receives the action, `name` is the name of the X-Action, `description` is the brief description used in battle, and `tp` is how much TP the act costs to use (defaults to 0).  
-`finishAction(action)`: Marks an action as processed and moves on. If `action` is not specified, it will refer to the current action being processed.  
+`finishAction(action, keep_animation)`: Marks an action as processed and moves on. `action` is a table of data which can be received via `getActionBy()` (see below), and `keep_animation` is a boolean that determines whether party members should continue their current animations or have it reset (defaulting to false). If `action` is not specified, it will refer to the current action being processed.  
+`finishActionBy(battler)`: Marks the action for the specified battler as processed.  
+`getCurrentAction()`: Returns the current action.  
+`getActionBy(battler)`: Returns the action for the specified battler.  
+`markAsFinished(action, keep_animation)`: Prepares an action to be processed, but does not automatically move on; the action will be properly processed during `setActText()` (see below for more detail) if this is called. `action` is a table of data which can be received by `getActionBy()`, and `keep_animation` is a boolean that determines whether party members should continue their current animations or have it reset (defaulting to false). If `action` is not specified, it will refer to the current action being processed.  
+`resetAttackers()`: If any party members are currently attacking, end the attack prematurely.  
 `checkSolidCollision(collider)`: Returns whether the collider is colliding with the arena. If true, it also returns the arena itself. See [Collision](Objects#collision) for more detail.  
 `hurt(amount, element)`: Damages a random player. Currently half-implemented.  
 `setWaves(waves)`: Called just before the waves start, clearing previous waves and setting the new wave to what `waves` specifies. `waves` is either a table of Wave instances or a table of strings referring to wave IDs. `selectWave()` must be called on at least one enemy for waves to work properly; see [Waves](Enemy-Attacks#waves) for more detail.  
 `nextTurn()`: Sets the battle to the next player turn.  
 `returnToWorld()`: Ends the battle and returns to the overworld.  
 `battleText(text, post_func)`: Sets the current message to the string `text`. `post_func` is an optional function that will be called after the text is proceeded.  
-`setActText(text)`: Sets the current message to the string `text`, and automatically calls `finishAction()` when the text is proceeded.  
+`setActText(text, dont_finish)`: Sets the current message to the string `text`. `dont_finish` is an optional boolean determining whether the current action should not be finished (defaulting to false). If an action is prepared via `markAsFinished()`, `finishAction()` will be called on that action when this function is called.  
 `infoText(text)`: Sets the current message to the string `text`. Messages created by this cannot be proceeded by the player, and will only proceed if other text is set.  
 `spawnEnemyTextbox(enemy, text)`: Sets dialogue for the specified enemy to the string `text`. `enemy` should be an instance of an EnemyBattler.  
 `startCutscene()`, `startActCutscene()`: See [Starting Cutscenes](Cutscenes#starting-cutscenes) for more detail.  
