@@ -65,9 +65,11 @@ Cutscenes have several variables and functions available to them, as well as spe
 The argument after the previously used arguments refers to the time it will take for the camera to pan to its target, and the argument after that will be a function that gets called when the camera reaches its destination. Returns a function that will wait until the camera reaches its destination.  
 `text(text, portrait, actor, options)`: Creates a textbox. Optionally, `portrait` refers to the sprite used for the textbox, `actor` refers to the actor that is speaking, and `options` is a table of extra information the textbox uses. `options` can contain the following fields:
 * `top`: If true, makes the textbox spawn at the top of the screen.  
-* `faces`: A table of tables, each containing data to spawn a smaller dialogue within the current one. Each table defines the actor and face sprite used, the x and y positions of the face, and the dialogue, in that order. x and y can be strings as well, referring to existing positions; x can be `left`, `leftmid`, `mid`, `middle`, `rightmid`, or `right`, and y can be `top`, `mid`, `middle`, `bottommid`, and `bottom`.  
+* `reactions`: A table of tables, each containing data to spawn a smaller dialogue within the current one. Each table defines the actor and face sprite used, the x and y positions of the face, and the dialogue, in that order. x and y can be strings as well, referring to existing positions; x can be `left`, `leftmid`, `mid`, `middle`, `rightmid`, or `right`, and y can be `top`, `mid`, `middle`, `bottommid`, and `bottom`. Must be used in combination with a `react` text command (see [In-text Commands](Cutscenes#in-text-commands) below for more detail.)  
 * `wait`: If false, the cutscene will return a function that waits until the textbox is continued, and the Textbox instance used.  
-* `x`, `y`, `advance`, `auto`: TO-DO
+* `x`, `y`: If there's a portrait, `x` and `y` will offset the portrait's coordinates.  
+* `advance`: If false, the player will be unable to advance the textbox themself.  
+* `auto`: If true, the textbox will automatically advance when it finishes.  
 
 If `options.wait` is either not defined or true, then the cutscene will automatically pause until the text is continued.  
 `choicer(choices, options)`: Creates a textbox with choices. `choices` is a table of strings, referring to each option available, and `options` is a table of extra information, able to define `top` and `wait` similar to `text()`. Returns a function that waits until a choice is made, and the numerical index of the choice that was chosen.  
@@ -134,6 +136,6 @@ When making text in Kristal, you're able to input commands directly within the s
 * `none`, which makes the text not play any sound.  
 * `reset`, which makes the text play the sound associated with its character.  
 
-`face`: Adds a mini dialogue to the textbox. The argument is the index of which face to use when `faces` is defined for the text.  
+`react`: Adds a mini dialogue to the textbox. The argument is the index of which face to use when `reactions` is defined for the text.  
 `noskip`: Determines whether the player is allowed to skip the text. The argument refers to whether to enable or disable the command.  
 `spacing`: Determines the spacing between letters for the text. The argument is the number of pixels between characters.  
