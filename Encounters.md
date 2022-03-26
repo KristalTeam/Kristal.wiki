@@ -91,7 +91,7 @@ The following is a list of all states that the battle goes through, as well as a
 
 `TRANSITION`: Used if the battle is transitioning from the overworld into the battle. This only occurs once, and only if the battle is transitioned into (if not, the battle starts immediately in INTRO).  
 `INTRO`: Used when the battle starts, after the transition completes. This only occurs once, at the beginning of the battle. `Encounter:onBattleStart()` is called when this state is set.  
-to-do: document the rest of these im too tired atm
+to-do: document the rest of these im too tired atm  
 `BATTLETEXT`:  
 `ACTIONSELECT`:  
 `ENEMYSELECT`:  
