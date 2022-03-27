@@ -44,6 +44,9 @@ Additionally, the following functions can be overridden (though it is not necess
 `getEncounterText()`: Returns a string to set the encounter message as at the start of a turn. By default, this function randomly selects an enemy from the encounter and returns the result of their `getEncounterText()`.  
 `getDialogueCutscene()`: If this function returns arguments, start a battle cutscene with those arguments instead of displaying enemy dialogue like normal. When the cutscene ends, the battle automatically moves on to the waves state. See [Starting Cutscenes](Cutscenes#starting-cutscenes) for more detail.  
 `getNextWaves()`: Returns a table of strings referring to wave IDs. By default, this function calls `selectWave()` for each enemy, and returns a table of all results returned. `selectWave()` must be called on at least one enemy for waves to work properly; see [Waves](Enemy-Attacks#waves) for more detail.  
+`onDialogueEnd()`: Called after enemy dialogue finishes. Responsible for creating and starting the next wave, and setting the battle state to `DEFENDING` (see [Battle States](Encounters#battle-states) below for more detail).  
+`onWavesDone()`: Called when a wave finishes. Responsible for ending the wave and starting the next turn, and setting the battle state to `DEFENDINGEND`.  
+`onStateChange(old, new)`: Called when the battle state changes. `old` is a string referring to the previous state, and `new` is a string referring to the newly set state. See [Battle States](Encounters#battle-states) below for more detail.  
 `createSoul(x, y)`: Returns an instance of a Soul class. Called at the beginning of each wave. By default, returns `Soul(x, y)`, passing in the `x` and `y` provided. See [Soul](Enemy-Attacks#soul) for details about how to use this to implement custom soul types.  
 
 # `Game.battle` Functions
@@ -77,6 +80,7 @@ Beyond functions that the Encounter class has for itself, there are also variabl
 `spawnEnemyTextbox(enemy, text)`: Sets dialogue for the specified enemy to the string `text`. `enemy` should be an instance of an EnemyBattler.  
 `startCutscene()`, `startActCutscene()`: See [Starting Cutscenes](Cutscenes#starting-cutscenes) for more detail.  
 `setState(state, reason)`: Changes the encounter's current state. `state` is a string referring to the new state the battle is going into, and `reason` is a second optional string providing more information if necessary. See [Battle States](Encounters#battle-states) below for more detail.  
+`returnToWorld()`: Ends the battle and removes the `Game.battle` instance.  
 `swapSoul(soul)`: If there's a current instance of the player, swap its instance with the instance passed into the function. See [Soul](Enemy-Attacks#soul) for more detail.  
 `removeEnemy(enemy, defeated)`: Removes an enemy from the encounter. If `defeated` is true, it will also consider the enemy to be defeated.  
 `getActiveEnemies()`: Returns a table of all currently participating enemies.  
@@ -92,19 +96,17 @@ The following is a list of all states that the battle goes through, as well as a
 `TRANSITION`: Used if the battle is transitioning from the overworld into the battle. This only occurs once, and only if the battle is transitioned into (if not, the battle starts immediately in INTRO).  
 `INTRO`: Used when the battle starts, after the transition completes. This only occurs once, at the beginning of the battle. `Encounter:onBattleStart()` is called when this state is set.  
 to-do: document the rest of these im too tired atm  
-`BATTLETEXT`:  
-`ACTIONSELECT`:  
-`ENEMYSELECT`:  
-`MENUSELECT`:  
-`XACTENEMYSELECT`:  
-`PARTYSELECT`:  
-`ACTING`:  
-`SPARING`:  
-`USINGITEMS`:  
-`ATTACKING`:  
-`ACTIONSDONE`:  
-`ENEMYDIALOGUE`:  
-`DIALOGUEEND`:  
-`DEFENDING`:  
-`DEFENDINGEND`:  
-`VICTORY`:  
+`BATTLETEXT`: Used when encounter text is being displayed.  
+`ACTIONSELECT`: Used at the start of each party member's turn, before they select any action (such as attacking, using an item, etc).  
+`ENEMYSELECT`: Used when an action requires selecting an enemy, such as attacking or sparing. `reason` will be the specific action being used (`ATTACK`, `ACT`, `ITEM`, `SPELL`, or `SPARE`).  
+`MENUSELECT`: Used when an action requires selecting some subaction. Selecting an ACT, item or spell all use this. `reason` will be the specific action being used.  
+`XACTENEMYSELECT`: Used when selecting an enemy for an X-Action.  
+`PARTYSELECT`: Used when an action requires selecting a party member, such as using an item or spell. `reason` will be the specific action being used.  
+`ATTACKING`: Used while party members are in the attacking phase. Updates attack boxes while set.  
+`ACTIONSDONE`: Used after party members have attacked, while the damage numbers are present. Sets state to `ENEMYDIALOGUE` once damage numbers are gone.  
+`ENEMYDIALOGUE`: Used while enemies are saying dialogue. Note that this state is ***not*** used during dialogue cutscenes created by `Encounter:getDialogueCutscene()`; the `CUTSCENE` state is used instead. Sets state to `VICTORY` if no enemies are present when set.  
+`DIALOGUEEND`: Used after enemy dialogue ends. Calls `Encounter:onDialogueEnd()` when set.  
+`DEFENDING`: Used during the dodging phase of a turn, when a wave is active. Updates waves while set.  
+`DEFENDINGEND`: Used after a wave ends, while transitioning to the next turn.  
+`VICTORY`: Used when the battle is won. Ends battle, updates values such as gold and EXP, displays end message, calls `Encounter:onBattleEnd()`, and sets state to `TRANSITIONOUT` when set.  
+`TRANSITIONOUT`: Used to transition from the battle to the overworld. Calls `Battle:returnToWorld()` after the transition is finished.  
