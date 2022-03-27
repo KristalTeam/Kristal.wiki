@@ -62,13 +62,14 @@ Cutscenes have several variables and functions available to them, as well as spe
 `shakeCamera(x, y)`: Shakes the camera. Returns a function that waits until the camera stops shaking.  
 `detachCamera()`: Makes the camera stop following the party leader.  
 `attachCamera(time)`: Makes the camera reattach to the party leader, panning to them. Returns a function that waits until the camera finishes panning.  
-`setSpeaker(actor)`: Sets the specified actor to be the current speaker, used for textboxes. `actor` can refer to either an actor ID, a Character instance, or an actor's data.  
+`attackCameraImmediate()`: Immediately attaches the camera to follow the party leader.  
 `panTo(...)`: Pans the camera. The function takes multiple possible kinds of arguments:
 * If the first two arguments are numbers, it will pan to the specified coordinates.  
 * If the first argument is a string, it will pan to a marker with that name.  
 * If the first argument is a Character instance, it will pan to that character.  
 
 The argument after the previously used arguments refers to the time it will take for the camera to pan to its target, and the argument after that will be a function that gets called when the camera reaches its destination. Returns a function that will wait until the camera reaches its destination.  
+`setSpeaker(actor)`: Sets the specified actor to be the current speaker, used for textboxes. `actor` can refer to either an actor ID, a Character instance, or an actor's data.  
 `text(text, portrait, actor, options)`: Creates a textbox. Optionally, `portrait` refers to the sprite used for the textbox, `actor` refers to the actor that is speaking, and `options` is a table of extra information the textbox uses. `options` can contain the following fields:
 * `top`: If true, makes the textbox spawn at the top of the screen.  
 * `reactions`: A table of tables, each containing data to spawn a smaller dialogue within the current one. Each table defines the actor and face sprite used, the x and y positions of the face, and the dialogue, in that order. x and y can be strings as well, referring to existing positions; x can be `left`, `leftmid`, `mid`, `middle`, `rightmid`, or `right`, and y can be `top`, `mid`, `middle`, `bottommid`, and `bottom`. Must be used in combination with a `react` text command (see [In-text Commands](Cutscenes#in-text-commands) below for more detail.)  
