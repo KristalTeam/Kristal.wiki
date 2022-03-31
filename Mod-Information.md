@@ -68,7 +68,7 @@ The following functions are functions that can be defined:
 
 # Save Data
 
-Every mod keeps track of a play session in a save file. Kristal automatically saves and loads certain information, most of which are kept track of in the global `Game` table. The fields that the game saves and loads to `Game` are:
+Every mod keeps track of a play session in a save file. Kristal automatically saves and loads certain information, most of which are kept track of in the global `Game` class. The fields that the game saves and loads to `Game` are:
 
 `chapter`: The chapter number of the mod.  
 `name`: The name of the save file.  
@@ -94,7 +94,7 @@ Additionally, the `Game` table has the following functions available related to 
 
 # `Game` Variables and Functions
 
-The `Game` table also has variables and functions available that are separate from saving the game.
+The `Game` class also has variables and functions available that are separate from saving the game.
 
 `stage`: An object that is responsible for being the highest parent object. This object is updated directly by the game, and is the parent of other important objects, such as `World` and `Battle`. See [Objects](Objects) for more detail.  
 `world`: The current instance of the `World` object. Will never be nil, even when an encounter is happening. See [World](Overworld#gameworld-functions) for more detail.  
