@@ -20,7 +20,10 @@ The index for each animation is its ID, and animations can be played by referrin
 * `next`: A string that refers to a different animation ID; when the animation ends, the animation with this ID will play.  
 * `temp`: If true, then when the animation ends, it will go back to the animation that was playing previously.  
 
-`offsets`: A table similar to `animations`, which defines how far offset a sprite is from the default sprite's position. Each index refers to an animation ID from `animations`, and the value is a table of 2 values, representing the x and y offset.
+`offsets`: A table similar to `animations`, which defines how far offset a sprite is from the default sprite's position. Each index refers to an animation ID from `animations`, and the value is a table of 2 values, representing the x and y offset.  
+`text_sound`: The path to an audio file to be used for dialogue spoken by this actor, relative to `assets/sounds/voice`.  
+`portrait_path`: The path to a folder containing portrait images for dialogue spoken by this actor.  
+`portrait_offset`: A table of 2 numbers that, if specified, will offset the portrait's position by the specified values.  
 
 # ActorSprite
 
