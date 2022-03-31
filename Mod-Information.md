@@ -31,7 +31,7 @@ If neither `preview.png` or `preview.lua` are provided, the mod loader will disp
 `hidden`: If true, the mod will not appear in the mod list.  
 `hardReset`: Forces LÖVE to restart upon reloading the mod.  
 
-`mod.lua` is an optional file that will be run when the mod is loaded. It can define functions inside the global `Mod` table, which can be called later during specific Kristal functions. A basic mod.lua file looks something like this:
+`mod.lua` is an optional file that will be run when the mod is loaded. It can define functions inside the global `Mod` class, which can be called later during specific Kristal functions. A basic mod.lua file looks something like this:
 
 ```lua
 function Mod:init()
@@ -42,8 +42,8 @@ end
 
 The following functions are functions that can be defined:
 
-`preInit()`: Called before the mod loads.  
-`init()`: Called after the mod loads.  
+`init()`: Called before the mod loads.  
+`postInit()`: Called after the mod loads.  
 `save(data)`: Called when the game is saved. `data` is a table containing all [save data](Mod-Information#save-data) for the save.  
 `load(data, index)`: Called when the game loads a save. `data` is a table containing all save data for the save, and `index` is the index of the file chosen, if the mod has save files; if it doesn't, then `index` will always be 1.  
 `preUpdate(dt)`: Called every frame, before anything else updates. If this returns `true`, then nothing else will update.  
