@@ -29,7 +29,7 @@ Layers are usually used by applying the available shape tools. These tools are I
 
 Additionally, most shapes placed will need properties changed or defined for them. To edit a shape's properties, select it if it's not selected (shapes will be automatically selected when you first place them), go to the Properties tab (if it's not visible, enable it in View -> Views and Toolbars -> Properties), and either change the field you need to change if it already exists, or right click in the Custom Properties section and select Add Property. Adding a property prompts you to choose the name of the property, as well as its type. Once it's added, you can edit it like any other properties.
 
-The following subsections describe the names of layers that Kristal will read from, and what they do.
+The following subsections describe the names of layers that Kristal will read from, and what they do. As long as a layer name *starts* with one of the following names, it will be recognized as a layer of that type (eg. `objects_enemies` will be recognized as an `objects` layer).  
 
 ### `collision`
 Defines the solid collision of the room. All shapes on this layer will be solid to all characters.
