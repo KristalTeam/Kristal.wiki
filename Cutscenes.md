@@ -112,6 +112,10 @@ Cutscenes are started by calling specific functions from either `Game.world` or 
 
 When starting a Battle cutscene, it will automatically call `Battle:setState("CUTSCENE")` upon starting, and when the cutscene ends it will set the state to the correct next state or what the state was before, via `cutscene:after()`. This causes the battle to temporarily pause the current state until the cutscene is finished. If you need to set the battle to a specific state once the cutscene is done, you'll need to call `cutscene:after()` with a function that sets the battle state, and with `replace` being true as to override the automatic state setting.
 
+# The Text Object
+
+TO-DO
+
 # In-text commands
 
 When making text in Kristal, you're able to input commands directly within the string, with the format of `[command:argument]`. These commands will affect all characters after their use. Some of these commands function anywhere, while others only function within textbox dialogue.
