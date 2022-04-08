@@ -22,7 +22,9 @@ As mentioned on the [World Objects](World-Objects#characters) page, Characters a
 `PartyBattler.defending`: Whether the party member is defending this turn.  
 `PartyBattler.hurt_timer`: How long to display the party member's `overlay_sprite` before reverting back to `sprite`.  
 `PartyBattler.is_down`: Whether the party member is downed.  
-`PartyBattler:hurt(amount, exact)`: Damages a party member. If `exact` is not true, then it will calculate how much to damage the party member based on the amount provided and the battler's defense.  
+`PartyBattler:hurt(amount, exact)`: Damages a party member, calling `removeHealth()` and playing animations. If `exact` is not true, then it will adjust `amount` based on the party member's defense.  
+`PartyBattler:removeHealth(amount)`: Removes health from the party member's `chara.health` value, and calls `checkHealth()` after.  
+`PartyBattler:checkHealth()`: Checks the party member's health and calls `down()` or `revive()` if they aren't in the correct state.  
 `PartyBattler:down()`: Knocks out a party member.  
 `PartyBattler:revive()`: Revives a party member if they're down. Does not heal them.  
 `PartyBattler:heal(amount)`: Heals a party member.  
