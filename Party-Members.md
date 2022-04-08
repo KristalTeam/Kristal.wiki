@@ -3,31 +3,19 @@
 ### _Before reading this page, it is recommended to read [Actors](Actors) first._
 
 # Creating a Party Member
-Party members are special actors that define information for each member of the player's team. They do a lot more than actors do by default, and as such, making one is slightly more complicated than making an actor. Party members are made through making an instance of the PartyMember class.
+Party members are classes that define information for characters that can be a part of the mod's party. All party member files should be located in `scripts/data/party`. Party member files should extend the global `PartyMember` class.
 
-All party member files should be located in `scripts/data/party`. These files are similar in structure to actor files, but you return a PartyMember class instance instead of a table. The `init` function for PartyMember takes a single table as an argument, with that table containing all of the important information for the unique party member. You can use Lua's syntax `Function{...}` to make this simple:
-```lua
-return PartyMember{
-  ...
-}
-```
-Some values for party members get saved to the save file, and can be updated through gameplay. These fields will be specified.
-
-The following are fields that the table can contain:
+The following is a list of values that can be defined for PartyMember. Some values for party members get saved to the save file, and can be updated through gameplay. These fields will be specified.
 
 `id`: The ID that other files use to refer to this party member.  
 `name`: The string Kristal uses when displaying the name of this party member.  
-`actor`: The ID of the actor file this party member should use.  
-`lw_actor`: The ID of the actor that the party member will use in light world areas.  
 `level`: The current level of the player. Saved to the save file.  
 `title`: Used by the overworld menu to describe the party member. Saved to the save file.  
 `soul_priority`: A number indicating which character the soul will originate from when it animates. The party member with the highest number will be the character the soul originates from.  
 `has_act`, `has_spells`: Booleans that represent whether the party member can act or use spells.  
 `xact_name`: The name of the default X-Action displayed in battles for the party member.  
-`spells`: A table of strings, each referring to a spell ID (see [Spells](Items-and-Spells#defining-a-spell) for more detail). Saved to the save file.  
 `stats`: A table representing the base stats for the party member. Contains the fields `health`, `attack`, `defense`, and `magic`. Saved to the save file.  
 `health`: The current health of the party member. Saved to the save file.  
-`equipped`: A table representing the default equipment the party member starts with. Contains `weapon`, a string referring to a weapon ID, and `armor`, a table of IDs of armor. (See [Items](Items-and-Spells#types-of-items) for more detail.) Saved to the save file.  
 `color`: Color used by the action bar and HP bar in battles.  
 `dmg_color`: Color used for the numbers when attacking enemies.  
 `attack_bar_color`: Color used by the target bar that appears for determining damage to an enemy.  
@@ -46,17 +34,13 @@ The following are fields that the table can contain:
 `gameover_message`: An optional string or table of strings, referring to dialogue that will be displayed in the game over screen. Dialogue is randomly selected from a party member with `gameover_message` defined, if the party member is not the member with the highest soul priority.  
 `flags`: A table of any arbitrary fields, used for storing extra data about the party member for gameplay. Should not be referenced directly, see `setFlag()` and `getFlag()` below. Saved to the save file.
 
-Additionally, when creating a PartyMember in this way, you can save the instance as a local variable. This allows you to change the variable before returning it, which results in the ability to override PartyMember functions. An example of this would be:
+Additionally, since PartyMembers are used throughout gameplay, some values for them need to be defined via functions instead of setting variables so that it updates the game correctly. The following are functions that should be used during initiation to define these kinds of values:
 
-```lua
-local party = PartyMember{...}
-
-function party:onLevelUp(level)
-  print("leveled up to "..level.."!")
-end
-
-return party
-```
+`setActor(actor)`: Sets the party member's Actor. `actor` can be either a string referring to an actor ID, or an Actor instance.  
+`setLightActor(actor)`: Sets an Actor for the party member to be used during light world rooms. `actor` can be either a string referring to an actor ID, or an Actor instance.  
+`addSpell(spell)`: Adds a [spell](Items-and-Spells#defining-a-spell) to the party member's spell list. `spell` can be either a string referring to a spell ID, or a Spell instance.  
+`setWeapon(item)`: Sets the party member's current equipped weapon to the specified item. `item` can be either a string referring to an item ID, or an Item instance.  
+`setArmor(i, item)`: Sets the party member's specified armor slot to the specified item. `item` can be either a string referring to an item ID, or an Item instance.  
 
 Functions that can be overridden for PartyMembers include:
 
