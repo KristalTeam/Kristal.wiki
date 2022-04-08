@@ -148,8 +148,7 @@ When creating a Text or DialogueText object, there are many variables and functi
 * `shake`: Whether the text should be shaking.  
 
 `resetState()`: Resets the text's `state` to its default values.  
-`setText(text, draw)`: Calls `resetState()` and sets the text's `text` to the provided string. If `draw` is false, the text will not call `drawNodesAfterCreation()` immediately.  
-`drawNodesAfterCreation()`: Draws the text to its canvas, updating its appearance.  
+`setText(text)`: Calls `resetState()` and sets the text's `text` to the provided string.  
 `getFont()`: Returns the [Font](https://love2d.org/wiki/Font) used for the text, accounting for `font_size`.  
 `registerCommand(name, func)`: Creates a custom modifier that the text can use. `name` is the name of the modifier, and `func` is a function that takes the current Text object and the modifier node as arguments.  
 `isTrue(text)`: Returns whether the specified string would be considered a true value. `"true"`, `"1"`, `"yes"`, and `"on"` (and uppercase varieties thereof) are all considered true values; everything else is false.  
