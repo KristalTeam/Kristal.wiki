@@ -90,6 +90,7 @@ end)
 Outside of the Utils library, Kristal also has several global variables that can be used to help with code. These variables always exist, and can be read from anywhere. These variables are:
 
 `SCREEN_WIDTH`, `SCREEN_HEIGHT`: Refers to the current window size.  
+`SCREEN_CANVAS`: A reference to the [canvas](https://love2d.org/wiki/Canvas) used to render the entire screen.  
 `DT`: The time that has elapsed since the last game update. Usually approximately equal to the framerate.  
 `DTMULT`: `DT` multiplied by 30 (the default FPS of Deltarune). At 30fps, this value will be approximately equal to 1. When changing values over the course of time, the change should be multiplied by `DTMULT` so that it's consistent across different framerates.  
 `COLORS`: A table of default colors available. Each index contains a table of 4 values, referring to R, G, B, and alpha of a color. The available colors are `aqua`, `black`, `blue`, `dkgray`, `fuchsia`, `gray`, `green`, `lime`, `ltgray`, `maroon`, `navy`, `olive`, `orange`, `purple`, `red`, `silver`, `teal`, `white`, and `yellow`.  
