@@ -114,13 +114,55 @@ When starting a Battle cutscene, it will automatically call `Battle:setState("CU
 
 # The Text Object
 
-TO-DO
+The global `Text` object is used to render most text in Kristal, such as in dialogue or in menus. `Text` can be created by calling `Text(text, x, y, w, h, font, style)`, where `text` is the string that the text should use, `x` and `y` are the coordinates of the topleft of the text, `w` and `h` are the width and height of the [canvas](https://love2d.org/wiki/Canvas) the text is rendered to, `font` is an optional string defining the path to the [font](Asset-Management), defaulting to `main` if undefined, and `style` is an optional string defining the starting style of the text, defaulting to `none` if undefined (see [In-text commands](Cutscenes#in-text-commands) below for a list of styles available).
 
-# In-text commands
+`DialogueText` is a global extension of the Text object, used for dialogue boxes. It can be created with the same arguments as `Text`. The main difference between DialogeText and Text is that Text displays the whole string immediately, while DialogueText types each character at a time.
 
-When making text in Kristal, you're able to input commands directly within the string, with the format of `[command:argument]`. These commands will affect all characters after their use. Some of these commands function anywhere, while others only function within textbox dialogue.
+When defining a string for text, you can add modifiers in the string to change aspects of the text partway through it. Commands are made with the format of `[command:argument]`, where `command` is the name of the modifier being used, and `argument` can be data provided to the modifier. For example, the string `"This text [color:red]is red"` will change the color of the text "is red". `argument` can be either a single string, or a comma separated list of strings, eg. `[command:arg1,arg2]`. For a list of all available modifiers, see [In-text modifiers](Cutscenes#in-text-commands) below.
 
-### Common
+Text is processed using something called "nodes" internally. Nodes are tables containing data about the text string. A node is made for each character in the string, defining `type` as `"character"`, and `character` as whatever the character is. Additionally, a node is made for each command used in text, defining `type` as `"modifier"`, `command` as the command used, and `arguments` as a table of the arguments applied. This is helpful to know when overriding `Mod:onTextSound()`, as that function is called for each node with the `character` type, and it passes the node in as an argument.
+
+When creating a Text or DialogueText object, there are many variables and functions available. All variables and functions available for Text are also available for DialogueText.
+
+### Text
+
+`font`: A string referring to the file path of the font being used.  
+`font_size`: A number determining how large the text should be. `nil` by default.  
+`style`: A string referring to the current style being used.  
+`canvas`: The [canvas](https://love2d.org/wiki/Canvas) being used to draw the text.  
+`timer`: A number that increases by 1 every frame at 30fps.  
+`text`: The string that the text was given.  
+`draw_every_frame`: Whether the text should be drawn every frame, or if its canvas should be used instead. True if the text has a modifier that updates over time (such as when the text is shaking), but false otherwise for optimization purposes.  
+`state`: A table of values that the text uses to determine what the text should look like at each character. Commands usually function by changing a variable in `state`. The following is a list of values defined in `state`:  
+* `color`: A table of 4 values representing RGBA.  
+* `font`: A string referring to the file path of the font being used.  
+* `font_size`: A number determining how large the text should be. `nil` by default.  
+* `style`: A string referring to the current style being used.  
+* `current_x`, `current_y`: Numbers referring to the position of the current character being rendered.  
+* `typed_characters`: A number representing how many characters have been typed so far.  
+* `typed_string`: A string representing the current string that has been typed so far.  
+* `progress`: A number representing how many characters have been processed.  
+* `current_node`: A number representing the index of the current node being processed.  
+* `asterisk_mode`: Whether the text should automatically indent. Set to true if an asterisk is used as the first character in the text string.  
+* `spacing`: A number representing the horizontal space between characters.  
+* `shake`: Whether the text should be shaking.  
+
+`resetState()`: Resets the text's `state` to its default values.  
+`setText(text, draw)`: Calls `resetState()` and sets the text's `text` to the provided string. If `draw` is false, the text will not call `drawNodesAfterCreation()` immediately.  
+`drawNodesAfterCreation()`: Draws the text to its canvas, updating its appearance.  
+`getFont()`: Returns the [Font](https://love2d.org/wiki/Font) used for the text, accounting for `font_size`.  
+`registerCommand(name, func)`: Creates a custom modifier that the text can use. `name` is the name of the modifier, and `func` is a function that takes the current Text object and the modifier node as arguments.  
+`isTrue(text)`: Returns whether the specified string would be considered a true value. `"true"`, `"1"`, `"yes"`, and `"on"` (and uppercase varieties thereof) are all considered true values; everything else is false.  
+
+### DialogueText
+
+a
+
+# In-text modifiers
+
+The following is a list of all modifiers available when defining [text](Cutscenes#the-text-object). Some of these commands function anywhere, while others only function within DialogueText.
+
+### Text
 
 `color`: Changes the color of the text. Accepts 3 types of arguments:
 * A string representing a color name. Valid color names are `red`, `blue`, `yellow`, `green`, `white`, `black`, `purple`, `maroon`, `pink`, and `lime`.  
@@ -136,7 +178,7 @@ When making text in Kristal, you're able to input commands directly within the s
 
 `shake`: Makes the text shake. The argument is the intensity of the shaking.  
 
-### Dialogue
+### DialogueText
 
 `speed`: Affects how fast the text progresses. The argument is a multiplier to default speed (`[speed:1]` resets the dialog's speed to normal).  
 `instant`: Makes the textbox advance immediately. Takes no arguments.  
@@ -150,3 +192,9 @@ When making text in Kristal, you're able to input commands directly within the s
 `react`: Adds a mini dialogue to the textbox. The argument is the index of which face to use when `reactions` is defined for the text.  
 `noskip`: Determines whether the player is allowed to skip the text. The argument refers to whether to enable or disable the command.  
 `spacing`: Determines the spacing between letters for the text. The argument is the number of pixels between characters.  
+`face`: Changes the current portrait sprite. Takes multiple arguments: the first argument is a string referring to the path to the new sprite, relative to the current folder being used, and the second and third arguments are optional numbers defining the pixel offset of the new sprite.  
+`facec`: Same as `face`, but the sprite path argument is relative to `assets/sprites/face` instead of the current portrait folder.  
+
+### Custom
+
+It is also possible to define custom commands for text. There are two ways to do this
