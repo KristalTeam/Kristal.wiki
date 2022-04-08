@@ -156,7 +156,14 @@ When creating a Text or DialogueText object, there are many variables and functi
 
 ### DialogueText
 
-a
+`skip_speed`: Whether the text should be skipping.  
+`state`: DialogueText's `state` table, in addition to having all values defined in Text's `state`, has some extra values defined:
+* `typing`: Whether the text is currently typing characters.  
+* `speed`: The speed at which characters type.  
+* `waiting`: A number representing how long the text is waiting until it types the next character.  
+* `skipping`: Whether the text should be skipping.  
+* `typing_sound`: A string referring to the current sound being played for each character.  
+* `noskip`: Whether the player should not be allowed to skip the text.  
 
 # In-text modifiers
 
@@ -194,7 +201,3 @@ The following is a list of all modifiers available when defining [text](Cutscene
 `spacing`: Determines the spacing between letters for the text. The argument is the number of pixels between characters.  
 `face`: Changes the current portrait sprite. Takes multiple arguments: the first argument is a string referring to the path to the new sprite, relative to the current folder being used, and the second and third arguments are optional numbers defining the pixel offset of the new sprite.  
 `facec`: Same as `face`, but the sprite path argument is relative to `assets/sprites/face` instead of the current portrait folder.  
-
-### Custom
-
-It is also possible to define custom commands for text. There are two ways to do this
