@@ -7,7 +7,6 @@ Party members are classes that define information for characters that can be a p
 
 The following is a list of values that can be defined for PartyMember. Some values for party members get saved to the save file, and can be updated through gameplay. These fields will be specified.
 
-`id`: The ID that other files use to refer to this party member.  
 `name`: The string Kristal uses when displaying the name of this party member.  
 `level`: The current level of the player. Saved to the save file.  
 `title`: Used by the overworld menu to describe the party member. Saved to the save file.  
