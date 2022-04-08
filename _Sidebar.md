@@ -60,6 +60,7 @@
 ## [**Cutscenes**](Cutscenes)
 [Making a cutscene](Cutscenes#making-a-cutscene)  
 [Starting cutscenes](Cutscenes#starting-cutscenes)  
+[The Text object](Cutscenes#the-text-object)  
 [In-text commands](Cutscenes#in-text-commands)  
 
 ## [**Encounters**](Encounters)
