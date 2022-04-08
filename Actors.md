@@ -1,18 +1,32 @@
 *Relevant files: [actorsprite.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/actorsprite.lua)*
 
 # Making an Actor
-Actors are sets of data used to define basic information for characters. NPCs, enemies, and party members all use actors to define their animations and hitboxes.
+An Actor is a class used to define complex animation data for sprites. Party members, NPCs, and enemies all require actors to be defined for their sprites.
 
-All actor files should be located in `scripts/data/actors`. These files are .lua files that return a table with all information actors store. The following are fields that the table can contain:
+Actor files should be located in `scripts/data/actors`. To create an actor, you will need to [extend](Objects#creating-new-objects) the global `Actor` class, which will create a new version of the Actor that allows you to define the specific information it needs. A basic actor file looks something like this:
 
-`id`: The ID that other files use to refer to this actor.  
-`width`, `height`: Refers to the size of the character's default sprite. Used to determine the actor's center. The actor's position is at the bottom center of the rectangle defined by these values.  
+```lua
+local ActorName, super = Class(Actor)
+
+function ActorName:init()
+  super:init(self)
+
+  self.name = "Actor Name"
+  self.path = "party/example_actor"
+end
+
+return ActorName
+```
+
+Kristal uses this process of extending classes or objects for nearly everything. When extending a class used for data, you'll want to define its properties in the override of the class's `init()` function. The following is a list of values that should be defined for Actors:
+
+`width`, `height`: Refers to the size of the character's default sprite. Used to determine the actor's center and position of its hitbox and offset. The actor's position is at the bottom center of the rectangle defined by these values.  
 `hitbox`: A table containing 4 values, in the format of {x, y, width, height}. x and y are relative to the topleft of the `width` and `height` previously defined. The hitbox is used to check collision with other objects.  
 `path`: The base path, relative to `assets/sprites`, that all sprite definitions use.  
 `default`: The sprite path that the actor will start with when first created.  
 `animations`: A table of animation definitions, containing IDs associated to information about how to play that animation. An example of a very basic animation table:
 ```lua
-animations = {
+self.animations = {
   ["id"] = {"path", 0.1, true, next="id_2"}
 }
 ```
@@ -20,14 +34,14 @@ The index for each animation is its ID, and animations can be played by referrin
 * `next`: A string that refers to a different animation ID; when the animation ends, the animation with this ID will play.  
 * `temp`: If true, then when the animation ends, it will go back to the animation that was playing previously.  
 
-`offsets`: A table similar to `animations`, which defines how far offset a sprite is from the default sprite's position. Each index refers to an animation ID from `animations`, and the value is a table of 2 values, representing the x and y offset.  
+`offsets`: A table similar to `animations`, which defines how far offset a sprite is from the default sprite's position. Each index refers to a file path to a sprite, and the value is a table of 2 values, representing the x and y offset.  
 `text_sound`: The path to an audio file to be used for dialogue spoken by this actor, relative to `assets/sounds/voice`.  
 `portrait_path`: The path to a folder containing portrait images for dialogue spoken by this actor.  
 `portrait_offset`: A table of 2 numbers that, if specified, will offset the portrait's position by the specified values.  
 
 # ActorSprite
 
-`ActorSprite` is a class that extends Sprite. Objects that use actors use an ActorSprite for their `sprite` variable instead of a normal Sprite. ActorSprites are useful for these objects because they have extra variables and functions that are commonly useful for actors:
+`ActorSprite` is a class that extends Sprite. Objects that use actors use an ActorSprite for their `sprite` variable instead of a normal Sprite, and these ActorSprites will use Actors to store data for their animations. ActorSprites are useful for these objects because they have extra variables and functions that are commonly useful for actors:
 
 `actor`: The table of data corresponding to this actor.  
 `sprite`: The actor's Sprite instance that it changes the texture of.  
