@@ -8,8 +8,9 @@
 ## [**Mod Information**](Mod-Information)
 [File structure](Mod-Information#file-structure)  
 [mod.json and mod.lua](Mod-Information#modjson-and-modlua)  
+[Libraries](Mod-Information#libraries)  
 [Save data](Mod-Information#save-data)  
-[Game variables and functions](Mod-Information#game-variables-and-functions)  
+[Game and Kristal variables and functions](Mod-Information#game-and-kristal-variables-and-functions)  
 [Important tips](Mod-Information#important-tips)  
 
 ## [**Objects**](Objects)
