@@ -1,23 +1,10 @@
 *Relevant files: [item.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/scripts/item.lua), [spell.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/scripts/spell.lua), [inventory.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/inventory.lua)*
 
 # Types of Items
-There are multiple kinds of items available to make in Kristal. These types are `armors`, `weapons`, `items`, and `key`, and their files go in `scripts/data/items/[type]`, with `[type]` being one of the four mentioned. All items are created in the same fashion. They're created similarly to [party members](Party-Members), where you create an instance of the `Item` class, passing in a table of data, and return it. Since most items need functions overridden for them, you'll want to do the method involving saving the instance to a local variable to allow you to edit the item. A basic item file looks something like this:
+There are multiple kinds of items available to make in Kristal. These types are `armors`, `weapons`, `items`, and `key`, and their files go in `scripts/data/items/[type]`, with `[type]` being one of the four mentioned. All items are created by extending the global `Item` class.
 
-```lua
-local item = Item{
-  ...
-}
+When creating the item, the following values can be defined:
 
-function item:getBattleText(user, target)
-    return "* "..user.chara.name.." used Item Name!"
-end
-
-return item
-```
-
-When creating the item, the following fields can be defined:
-
-`id`: The ID of the item.  
 `name`: The name that displays in menus.  
 `type`: A string, being either `item`, `key`, `weapon`, or `armor`.  
 `icon`: The sprite path used for the item's icon, if it's an equippable item.  
@@ -35,7 +22,7 @@ When creating the item, the following fields can be defined:
 `can_equip`: A table of values, with indexes referring to party member IDs, and values being a boolean determining whether the party member can equip it. For armors, this defaults to true for every party member; for weapons, this defaults to false for every party member.  
 `reactions`: A table of values, with indexes referring to party member IDs, and values being either a string, or another table. When it's a string, the associated party member will display this dialogue when given the item. When it's a table, the table must follow the same format as this table, with indexes being party IDs; when the associated party member is given the item, each party member will display their dialogue from this table.  
 
-In order for items (particularly consumables) to perform actions, functions must be overridden so they have behavior that gets run at certain events. All functions that occur during battles for items have the arguments `user` and `target`. `user` is the PartyBattler that is using the item, and `target` will be either a PartyBattler, an EnemyBattler, or `nil`, depending on what the item's `target` is. (Note that PartyBattler is not the same as PartyMember; the [Enemies page](Enemies#overridable-functions) clarifies the difference between these.) The functions that are available for being overridden are:
+In order for items (particularly consumables) to perform actions, functions must be overridden so they have behavior that gets run at certain events. All functions that occur during battles for items have the arguments `user` and `target`. `user` is the PartyBattler that is using the item, and `target` will be either a PartyBattler, an EnemyBattler, or `nil`, depending on what the item's `target` is. (Note that PartyBattler is not the same as PartyMember; the [Battlers page](Battlers-and-Enemy-Creation#partybattlers-and-enemybattlers) clarifies the difference between these.) The functions that are available for being overridden are:
 
 `onBattleUse(user, target)`: Called when the item is consumed in battle.  
 `onBattleSelect(user, target)`: Called when the item is selected for use in battle.  
@@ -79,9 +66,8 @@ Inventory has the following functions available for usage:
 * If failed to add: `"* (You have too many [ITEM LOCATION] to take [ITEM NAME].)"`  
 
 # Defining a Spell
-Spells are created in the same way as Items, by creating a local `spell` instance of the `Spell` class, with a table of data passed into it, overriding functions, and returning the instance. The following are fields that `Spell` can take:
+Spells are created by extending the global `Spell` class, very similarly to items. The following are fields that `Spell` can take:
 
-`id`: The ID of the spell, used by party members.  
 `name`: The name that displays in menus.  
 `effect`: A brief description of the spell, used in battles.  
 `description`: The description used in the overworld menu.  
