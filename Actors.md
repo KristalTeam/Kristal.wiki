@@ -35,7 +35,9 @@ The index for each animation is its ID, and animations can be played by referrin
 * `temp`: If true, then when the animation ends, it will go back to the animation that was playing previously.  
 
 `offsets`: A table similar to `animations`, which defines how far offset a sprite is from the default sprite's position. Each index refers to a file path to a sprite, and the value is a table of 2 values, representing the x and y offset.  
-`text_sound`: The path to an audio file to be used for dialogue spoken by this actor, relative to `assets/sounds/voice`.  
+`color`: An optional table of 3 numbers, defining RGB to be used when the actor enters an outline area in the overworld.  
+`flip`: An optional string, being either `left` or `right`, that determines if the sprite should flip horizontally when the actor is facing a certain direction (eg. Virovirokun has `flip = "right"`, because its sprite faces left by default, and it should flip when looking the other direction).  
+`voice`: An optional string defining the path to an audio file to be used for dialogue spoken by this actor, relative to `assets/sounds/voice`.  
 `portrait_path`: The path to a folder containing portrait images for dialogue spoken by this actor.  
 `portrait_offset`: A table of 2 numbers that, if specified, will offset the portrait's position by the specified values.  
 
