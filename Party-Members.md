@@ -52,7 +52,7 @@ Functions that can be overridden for PartyMembers include:
 `drawPowerStat(index, x, y, menu)`: Called every frame for each stat in the party member's Power menu. `index` refers to the index of the stat, `x` and `y` refer to the position of the text, and `menu` is the current Menu instance.  
 
 # Using Functions
-Party members are used by `Game.party`, which is a table referring to a list of the current party members. Other objects can also have a variable that refers to their personal PartyMember instance, as a method of storing data about themself. [PartyBattlers](Battlers-and-Enemy-Creation#partybattlers-and-enemybattlers) have a `chara` variable that refers to their PartyMember instance. Overworld [characters](World-Objects#characters) don't currently have a way to access their PartyMember; this will be implemented in the future.
+Party members are used by `Game.party`, which is a table referring to a list of the current party members. You can get a specific party member by calling `Game:getPartyMember(id)`, where `id` is a string referring to a party member ID. Other objects can also have a variable that refers to their personal PartyMember instance, as a method of storing data about themself. [PartyBattlers](Battlers-and-Enemy-Creation#partybattlers-and-enemybattlers), for example, have a `chara` variable that refers to their PartyMember instance. Overworld [characters](World-Objects#characters) don't currently have a way to access their PartyMember; this will be implemented in the future.
 
 By referencing a PartyMember, you can access all of the information defined above. You can also call functions for the PartyMember:
 
