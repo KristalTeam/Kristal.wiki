@@ -93,7 +93,7 @@ Outside of the Utils library, Kristal also has several global variables that can
 `DT`: The time that has elapsed since the last game update. Usually approximately equal to the framerate.  
 `DTMULT`: `DT` multiplied by 30 (the default FPS of Deltarune). At 30fps, this value will be approximately equal to 1. When changing values over the course of time, the change should be multiplied by `DTMULT` so that it's consistent across different framerates.  
 `COLORS`: A table of default colors available. Each index contains a table of 4 values, referring to R, G, B, and alpha of a color. The available colors are `aqua`, `black`, `blue`, `dkgray`, `fuchsia`, `gray`, `green`, `lime`, `ltgray`, `maroon`, `navy`, `olive`, `orange`, `purple`, `red`, `silver`, `teal`, `white`, and `yellow`.  
-`LAYERS`: A table of constants that refer to the layer values of objects. The indexes relevant to battles, from bottom to top, are:
+`BATTLE_LAYERS`: A table of constants that refer to the layer values of objects. The indexes relevant to battles, from bottom to top, are:
 * `bottom`: -1000
 * `below_battlers`: -200
 * `battlers`: -100
