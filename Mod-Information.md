@@ -4,6 +4,7 @@ Files in Kristal mods need to follow a specific structure to be loaded properly.
 
 `assets`: All sprites and sounds go in this folder. This folder is subdivided into `fonts`, `music`, `sounds`, and `sprites`. _All_ textures go inside `assets/sprites`, regardless of how they're used (with the exception of `preview.png` and `icon.png`, which go in the mod base).  
 `scripts`: All code files go in this folder. This folder is subdivided into `battle`, `world`, `objects`, and `data`, which can have further subdivision. The rest of the wiki will detail where files go and how to use them.  
+`libraries`: All library mods go in this folder. Each library should be either a folder or a .zip. See [Libraries](Mod-Information#libraries) below for more detail.  
 
 Additionally, some files go in the mod base:
 
@@ -21,6 +22,7 @@ If neither `preview.png` or `preview.lua` are provided, the mod loader will disp
 
 `name`: The name that appears in the mod loader to represent your mod. Defaults to the name of the folder if unspecified.  
 `subtitle`: An optional short description of your mod that will display below the name.  
+`id`: An optional string defining the ID used for your mod. If undefined, the mod's ID will be its folder's name.  
 `encounter`: The name of the .lua file representing an encounter. If defined, the mod will immediately start in that encounter. See [Encounters](Encounters) for more detail.  
 `map`: The name of the .lua file representing the first room of your mod. If you want to start in `scripts/world/maps/alley.lua`, for example, this field would be `alley`. See [Overworld](Overworld) for more detail. Overrides `encounter` if defined.  
 `party`: An array of strings, containing a list of party members that your mod starts with. Each string refers to the ID of a party member (see [Party Members](Party-Members) for more detail.).  
@@ -30,6 +32,7 @@ If neither `preview.png` or `preview.lua` are provided, the mod loader will disp
 `transition`: A boolean value that determines whether your mod will start with the Kris and Susie falling into the dark world. False by default.  
 `hidden`: If true, the mod will not appear in the mod list.  
 `hardReset`: Forces LÖVE to restart upon reloading the mod.  
+`config`: A table used to change configurable values for libraries installed in a mod. Each index in this table should refer to the ID of a library, and the value of each index should be a table defining specific indexes for that library's config. See [Libraries](Mod-Information#libraries) below for more detail.
 
 `mod.lua` is an optional file that will be run when the mod is loaded. It can define functions inside the global `Mod` class, which can be called later during specific Kristal functions. A basic mod.lua file looks something like this:
 
@@ -44,7 +47,7 @@ The following functions are functions that can be defined:
 
 `init()`: Called before the mod loads.  
 `postInit()`: Called after the mod loads.  
-`save(data)`: Called when the game is saved. `data` is a table containing all [save data](Mod-Information#save-data) for the save.  
+`save(data)`: Called when the game is saved. `data` is a table containing all [save data](Mod-Information#save-data) for the save. Editing `data` allows you to change save data before it's saved to the save file.  
 `load(data, index)`: Called when the game loads a save. `data` is a table containing all save data for the save, and `index` is the index of the file chosen, if the mod has save files; if it doesn't, then `index` will always be 1.  
 `preUpdate(dt)`: Called every frame, before anything else updates. If this returns `true`, then nothing else will update.  
 `postUpdate(dt)`: Called every frame, after everything else updates.  
@@ -67,6 +70,14 @@ The following functions are functions that can be defined:
 `getActionButtons(battler, types)`: Called for each party member when the game retrieves the list of action buttons for the member for battle. `battler` is an instance of the PartyBattler, and `types` is a table of strings referring to the list of actions the battler would normally have. Returning a table of strings will cause the battler passed into the function to have the action buttons specified by the table (eg. returning `{"act", "defend"}` if `battler.chara.id` is `kris` will make it so Kris only has ACT and DEFEND buttons in battles). This is not necessary for basic action bars; see [Party Members](Party-Members) for more detail.  
 `onFootstep(chara, num)`: Called each time a [character](World-Objects#characters) takes a step. `chara` refers to the Character instance that is stepping, and `num` is a number that alternates between 1 and 2 each step.  
 `onTextSound(sound, node)`: Called during dialogue text for character node in the text string. `sound` is a string referring to the sound path for the [character](World-Objects#characters) that is currently talking, and `node` is the current node for the text (see [Text Object](Cutscenes#the-text-object) for more detail). If this function returns true, sound will not be played automatically, and must be played manually in the function; this can be used to override sound behavior for certain characters by returning true if `sound` is their sound path.  
+
+# Libraries
+
+Libraries are essentially small mods that other mods can use, to add objects or functions or any other types of custom stuff to the engine. Libraries can be added to mods by putting them in your mod's `libraries` folder. They are packaged the same way as normal mods, with `assets` and `scripts` folders being in the base folder of the library; the only difference is `mod.json` and `mod.lua` should be named `lib.json` and `lib.lua` for libraries.
+
+`lib.json` and `lib.lua` function differently from `mod.json` and `mod.lua` as well. `lib.lua` is mostly the same, with the only significant difference being that the `Mod` variable should be replaced with `Lib`.
+
+The changes to `lib.json` are much more significant, however. Most values defined in a mod's `mod.json` are irrelevant to libraries; the only values that should be defined in a `lib.json` are `id` and `config`. `id` is an optional string defining the ID of the library, defaulting to the library's folder's name if undefined. `config` is a table that defines values that mod users can configure for their own mod. Each index in this table defines the name of the value, and the value for each index defines the default value for the configuration if the mod using the library does not define it. Library config options can be later retrieved by using `Kristal.getLibConfig()` (see [Kristal functions](Mod-Information#game-and-kristal-variables-and-functions) below for more detail).
 
 # Save Data
 
@@ -92,11 +103,13 @@ Additionally, the `Game` table has the following functions available related to 
 * If `...` is a string, the player will spawn at a marker with the name specified. See [Overworld](Overworld) for more detail.  
 * If `...` is either a table with 2 numbers, or a series of 2 numbers, the player will spawn at the coordinates specified, in pixels from the topleft of the room.  
 
-`Game:loadQuick()`: Loads the most recent quicksave, or most recent save if there is no quicksave.
+`Game:loadQuick()`: Loads the most recent quicksave, or most recent save if there is no quicksave.  
+`Game:save(...)`: Creates a table of all current save data in the game (eg. current equipped armor on party members, current room, etc.), passes it into `Mod:save()` if it's defined, then returns the table. `...` functions the same as for `Game:saveQuick()`. Does *not* actually save the game data to a save file; see `Kristal.saveGame()` below for more detail.  
+`Game:load(data, index)`: Loads the game with data provided by the `data` argument. `data` is a table containing save data to load the game from (see [Save Data](Mod-Information#save-data) above for what can be defined), and `index` is an optional number that will define what save file is currently loaded.  
 
-# `Game` Variables and Functions
+# `Game` and `Kristal` Variables and Functions
 
-The `Game` class also has variables and functions available that are separate from saving the game.
+The `Game` class is the class that keeps track of all gameplay related functions, such as updating the current game state and giving the player control, and it has variables and functions available that are separate from saving the game.
 
 `stage`: An object that is responsible for being the highest parent object. This object is updated directly by the game, and is the parent of other important objects, such as `World` and `Battle`. See [Objects](Objects) for more detail.  
 `world`: The current instance of the `World` object. Will never be nil, even when an encounter is happening. See [World](Overworld#gameworld-functions) for more detail.  
@@ -111,7 +124,22 @@ The `Game` class also has variables and functions available that are separate fr
 `addPartyMember(chara, index)`: Adds a [party member](Party-Members) to the current party. `chara` is either a string referring to a party member ID or a [Character instance](World-Objects#characters), and `index` is an optional number determining where in the party order the party member should be placed.  
 `removePartyMember(chara)`: Removes the specified party member from the party. `chara` is either a string referring to a party member ID or a Character instance.  
 `movePartyMember(chara, index)`: Moves the specified party member to the specified party position. `chara` is either a string referring to a party member ID or a Character instance, and `index` is a number determining where in the party order the party member should be placed.  
-`getSoulPartyMember()`: Returns the party member with the highest `soul_priority` value. Used to determine which party member the Soul object should be associated with.
+`getSoulPartyMember()`: Returns the party member with the highest `soul_priority` value. Used to determine which party member the Soul object should be associated with.  
+
+`Kristal` is a global table that is used to keep track of data that is more external to gameplay, such as saving and loading data to and from files. This table also has multiple helpful variables and functions available:
+
+`Config`: A table containing the values for the player's game settings. Each index is a string referring to the internal name of a setting, and the value is the current value the player has set for it. Kristal's config file can be found at either `AppData/Roaming/LOVE/kristal` or `AppData/Roaming/kristal` if you want to see all config values possible, but the following is a list of values that may be helpful to check in mods:  
+* `debug`: Whether the player has debug mode enabled. Useful for implementing debug features.  
+* `autoRun`: Whether the player has auto-run enabled.  
+* `simplifyVFX`: Whether the player has Simplify VFX enabled. This is intended to be used by mods to conditionally simplify graphical effects if something may cause lag on lower-end devices.  
+
+`Version`: A table of values, with indexes defining the `major`, `minor`, and `patch` values of the current Kristal version.  
+
+`returnToMenu()`: Exits the mod and returns to the main menu of Kristal. Does not save the game.  
+`saveGame(id, data)`: Saves the game. `id` is an optional number defining which save file to save to (defaulting to whichever save file the player is playing on), and `data` is an optional table of save data to save to the file (defaulting to what `Game:save()` returns).  
+`loadGame(id)`: Loads the data saved to the specified file. `id` is a number referring to the save file index that should be loaded (defaulting to the currently loaded save file if undefined).  
+`getModOption(name)`: Returns the value for the specified `name` in mod.json if it is defined.  
+`getLibConfig(lib_id, name, merge)`: Returns the value defined in the configuration of the specified library for the specified `name`. If the mod's `mod.json` defines this value for the library in its `config`, it will return that value; otherwise, it will return the library's default value. For table values, if `merge` is false, the value defined in `mod.json` will completely override the table defined in `lib.json`; otherwise, it will merge the two tables together (prioritizing `mod.json` values if two values with the same index are defined).  
 
 # Important Tips
 
