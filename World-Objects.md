@@ -65,7 +65,7 @@ It is usually not necessary to directly instantiate a character within code; par
 
 The variables and functions used by characters are:
 
-`actor`: The table of data for the [actor](Actors) the character uses.  
+`actor`: The [Actor](Actors) instance the character uses.  
 `sprite`: The ActorSprite instance for the character.  
 `facing`: A string, being `right`, `down`, `left`, or `up`, referring to the facing direction of the character. Defaults to `down`.  
 `noclip`: Whether the character ignores collision.  
