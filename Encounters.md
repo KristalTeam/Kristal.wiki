@@ -59,7 +59,7 @@ Beyond functions that the Encounter class has for itself, there are also variabl
 `tension`: Refers to the current amount of TP.  
 `mask`: An Object that masks its children to the arena. See [Arena](Enemy-attacks#arena) for more detail.  
 `waves`: A table of the current wave instances, if an attack is happening.  
-`timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html#).  
+`timer`: An instance of a [Timer](Utilities-and-Debugging#timer) object.  
 `state`: A string referring to the current state of the battle. Should not be set directly; see [Battle States](Encounters#battle-states) below for more detail.  
 
 `registerXAction(party, name, description, tp)`: Adds an X-Action to a party member. `party` refers to the ID of a party member that receives the action, `name` is the name of the X-Action, `description` is the brief description used in battle, and `tp` is how much TP the act costs to use (defaults to 0).  
