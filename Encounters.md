@@ -3,7 +3,7 @@
 # Making an Encounter
 Encounters are what the game uses to create battles against enemies. They contain information about what enemies are present, what the environment is like (background, music, etc), and so on. Encounter files should go in `scripts/battle/encounters`.
 
-Encounter files do not require a lot to function. However, due to the fact that calling functions is required for setting up an encounter properly, it cannot be made just through instantiating a class; instead, each encounter *extends* the Encounter class. (If you're unsure how to extend classes, the [Objects](Objects#creating-new-objects) page explains it.) A basic encounter looks something like this:
+Encounter files can be made by extending the global `Encounter` class. A basic encounter looks something like this:
 
 ```lua
 local EncounterName, super = Class(Encounter)
