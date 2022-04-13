@@ -94,7 +94,7 @@ Map classes have a lot of variables and functions available; however, they are n
 `name`: The name of the room.  
 `width`, `height`: The width and height of the room, in tiles.  
 `markers`: A table containing all markers, with indexes being names of markers, and values being tables containing the data for the markers. Each marker contains the fields `x`, `y`, `width`, `height`, `center_x`, and `center_y`, . `x` and `y` refer to the coordinates of the marker, `width` and `height` refer to its width and height if the marker was a rectangle (and are both 0 otherwise), and `center_x` and `center_y` refer to the center of the marker if it was a rectangle (and refer to `x` and `y` otherwise).  
-`timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html).  
+`timer`: An instance of a [Timer](Utilities-and-Debugging#timer) object.  
 
 `setFlag(flag, value)`: Sets a save data flag for the current room to the specified value. See [Save Data](Mod-Information#save-data) for more detail.  
 `getFlag(flag, default)`: Gets a save data flag for the current room, returning `default` if the flag doesn't exist.  
@@ -118,7 +118,7 @@ Additionally, some functions can be extended for extra functionality:
 `camera_attached`: Whether the camera is currently panning to the party leader.  
 `player`: The current Player instance. See [Characters](World-Objects#characters) for more detail.  
 `soul`: The current Soul instance, if the player is in a battle area.  
-`timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html).  
+`timer`: An instance of a [Timer](Utilities-and-Debugging#timer) object.  
 `layers`: A table of constants that refers to the layers of objects in the overworld. The indexes, from bottom to top, are:
 * `tiles`: 0
 * `objects`: 1
