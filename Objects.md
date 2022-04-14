@@ -63,8 +63,8 @@ All functions for objects require that you pass the object into them. While this
 `localToScreenPos(x, y)`: Gets the screen position of a point specified, relative to the object.  
 `screenToLocalPos(x, y)`: Gets the position relative to the object of a point on the screen.  
 _A note for screen position functions: the screen position accounts for the window scale, such that any coordinates will be the same in-game position regardless of window size._  
-`setRelativePos(other, x, y)`: Sets the position of the object x units horizontally and y units vertically from another object.  
-`getRelativePos(other, x, y)`: Gets the position of the object x units horizontally and y units vertically from another object.  
+`setRelativePos(x, y, other)`: Sets the position of the object x units horizontally and y units vertically from another object.  
+`getRelativePos(x, y, other)`: Gets the position of the object x units horizontally and y units vertically from another object.  
 `getStage()`: Gets the highest parent of the object. In other words, if the object's parent has its own parent, return `parent:getStage()` instead.  
 `getDrawColor()`: Gets the color of the object, multiplied by its parent's color if `inherit_color` is true.  
 `collidesWith(other)`: Returns whether the object is colliding with `other`. `other` can be either a Collider or an Object with `collider` defined. See [Collision](Objects#collision) below for more detail.  
