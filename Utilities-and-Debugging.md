@@ -35,6 +35,7 @@ Kristal contains a Utils library with many functions that can be used to assist 
 `copy(table, deep)`: Returns a copy of a table. If `deep` is true, all tables within the table will be copies of themselves as well.  
 `dump(table)`: Returns a string detailing the contents of a table. Useful for debugging.  
 `split(string, sep, remove_empty)`: Splits `string` with `sep` as a separator, and returns a table of the new strings. If `remove_empty` is true, empty strings (`""`) won't be added to the table.  
+`join(tbl, sep, start, len)`: Joins a table of strings together into 1 string. `tbl` is the table of strings to combine, `sep` is an optional string that will be put between each string if defined, `start` is an optional number defining the index to start with, and `len` is an optional number defining how many values to combine before stopping.  
 `hook(target, name, func)`: Hooks a function, allowing you to add code to existing functions. `target` is the table that holds the function, `name` is the name of the function you're hooking, and `func` is the new function that you're replacing the old with, passing in the original function as the first argument. For example, if you want to hook Object.getRelativePos, you would do something like:
 ```lua
 Utils.hook(Object, "getRelativePos", function(orig, object, x, y, other)
@@ -66,11 +67,15 @@ end)
 `containsValue(tbl, value)`: Returns whether a numerically indexed table contains `val`.  
 `round(value, to)`: Returns the value rounded to the nearest integer, or, if `to` is provided, to the nearest multiple of `to`.  
 `clamp(value, min, max)`: Returns `value` if it is between `min` and `max`; otherwise, returns `min` if `value` is less than it, or `max` if `value` is greater than it.  
+`absClamp(value, min, max)`: Returns `value` if its absolute value is between `min` and `max`; otherwise, return `min` with the sign of `value` if the absolute value of `value` is less than it, or `max` with the sign of `value` if the absolute value of `value` is greater than it. `min` and `max` must be positive numbers.  
 `sign(value)`: Returns -1, 0, or 1, based on the polarity of the value.  
 `approach(value, target, amount)`: If `value` is less than `target`, returns `value + amount`, otherwise it returns `value - amount`. `amount` should always be a positive number. If `value ± amount` goes past `target`, it returns `target` instead. In simple terms, it moves `value` towards `target` by `amount`, not allowing it to exceed it.  
 `lerp(a, b, t, oob)`: Returns a value between `a` and `b`, by `100*t`%. For example, if `t` is 0.5, the function will return the value halfway between `a` and `b`. If `a` and `b` are both tables with the same number of values, return a new table with each value being lerped between `a` and `b`. If `oob` is not true, then `t` will be clamped between 0 and 1.  
+`lerpPoint(x1, y1, x2, y2, t, oob)`: Returns coordinates by lerping between the provided points.  
 `ease(a, b, t, mode)`: Returns a value between `a` and `b`, eased by `100*t`%. The easing methods available are specified [above](Utilities-and-Debugging#easing).  
 `clampMap(value, min_a, max_a, min_b, max_b, mode)`: Gets the ratio `value` is at between `min_a` and `max_a`, and returns a new value with the same ratio between `min_b` and `max_b`. For example, `Utils.clampMap(5, 0,10, 20,40)` would give 30, since 5 is 50% between 0 and 10, so it returns the value 50% between 20 and 40. `mode` is an optional argument referring to an easing method; if not specified, the function assumes linear.  
+`between(val, a, b)`: Returns whether `val` is between the numbers `a` and `b`.  
+`mergeColor(start_color, end_color, amount)`: Lerps between `start_color` and `end_color` by `amount`, where `start_color` and `end_color` are tables with 3 or 4 values defining RGB(A), and `amount` is a number between 0 and 1.  
 `random()`: Returns a random decimal between 0 and 1.  
 `random(val)`: Returns a random decimal between 0 and `val`.  
 `random(a, b)`: Returns a random decimal between `a` and `b`.  
@@ -83,8 +88,12 @@ end)
 `angle(x1, y1, x2, y2)`: Return the angle, in radians, between the points specified.  
 `angle(obj1, obj2)`: Returns the angle, in radians, between two objects.  
 `angleDiff(a, b)`: Returns the difference between 2 angles, accounting for wrap-around. Will be a value between `-pi` and `pi`.  
+`approachAngle(value, target, amount)`: Similar to `approach()`, but always approaches accounting for wrapping around, opting to go for the shortest distance.  
 `dist(x1, y1, x2, y2)`: Returns the distance between 2 points.  
-`startsWith(value, prefix)`: If `value` and `prefix` are strings, it returns whether `value` starts with the string `prefix`, followed by the substring of `value` with that prefix removed. If `value` and `prefix` are numerically indexed tables, it returns whether the first values of `value` are equal to the values in `prefix`, followed by a copy of `value` with the values in `prefix` removed.
+`startsWith(value, prefix)`: If `value` and `prefix` are strings, it returns whether `value` starts with the string `prefix`, followed by the substring of `value` with that prefix removed. If `value` and `prefix` are numerically indexed tables, it returns whether the first values of `value` are equal to the values in `prefix`, followed by a copy of `value` with the values in `prefix` removed.  
+`tableLength(tbl)`: Returns how many indexes are defined for a table, including non-numerical indexes.  
+`facingFromAngle(angle)`: Returns `right`, `down`, `left` or `up` depending on the direction angle faces. `angle` is an angle measure, in radians.  
+`isFacingAngle(facing, angle)`: Returns whether the specified facing direction matches the direction of the specified angle. `facing` is a string being either `right`, `down`, `left` or `up`, and `angle` is an angle measure, in radians.  
 
 # Global Variables
 Outside of the Utils library, Kristal also has several global variables that can be used to help with code. These variables always exist, and can be read from anywhere. These variables are:
