@@ -11,7 +11,7 @@ To find mods to play, get help with creating, or just talk about the engine, che
 Each page will go into depth about how to use everything necessary to make a Kristal mod. These pages are often divided into multiple sections; you can get links to specific sections by clicking on the wiki sidebar. At the top of each page will be links to the files relevant to the topic described (e.g. the Objects page has a link to the Class file for the Object code), in case the viewer wants to look at the code directly.
 
 ### General
-* [Playing Kristal](Playing-Kristal): Explains how to install Kristal mods, and what options do.
+* [Playing Kristal](Playing-Kristal): Explains how to install Kristal and its mods, and what options do.
 * [Mod Information](Mod-Information): Describes how Kristal mods are structured, and gives important information on how to make them.
 * [Objects](Objects): How to create and use objects.
 * [Asset Management](Asset-Management): Describes how to utilize assets within a mod, such as sprites and sound.
@@ -26,6 +26,7 @@ Each page will go into depth about how to use everything necessary to make a Kri
 * [Overworld](Overworld): Process for making overworld rooms and using them.
 * [World Objects](World-Objects): Describes how the overworld creates and uses objects.
 * [Cutscenes](Cutscenes): Writing cutscene code, and using formatting relevant to all text.
+* [Shops](Shops): Explains how to make shops and shopkeepers.  
 
 ### Battle
 * [Encounters](Encounters): How to set up and initiate encounters with enemies.
