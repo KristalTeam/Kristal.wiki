@@ -19,7 +19,7 @@ Additionally, there are several extensions to Event that exist for conveniently 
 
 `Transition(x, y, w, h, data)` (`transition`): Creates a transition to another room. The shape needs to be a rectangle, and should define the following custom properties:
 * `x`, `y` OR `marker`: The position the player should spawn at in the new room. If `x` and `y` are defined as numbers, it refers to the coordinates in pixels from the topleft of the room; if `marker` is defined as a string, it refers to the position defined by a marker with that name.  
-* `map`: The name of the map to load.  
+* `map` OR `shop`: The ID of the map or shop to load.  
 * `facing`: An optional property specifying the direction the party should face upon spawning in the new room. If undefined, the party will automatically face the direction they were looking when they entered the transition.  
 
 `Readable(text, x, y, w, h)` (`readable`): Creates a region that can be interacted with to start a text cutscene. When created through code, `text` should be a table of strings for dialogue. The shape needs to be a rectangle, and should define the following custom properties:
