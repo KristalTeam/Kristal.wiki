@@ -63,6 +63,12 @@
 [The Text object](Cutscenes#the-text-object)  
 [In-text modifiers](Cutscenes#in-text-modifiers)  
 
+## [**Shops**](Shops)  
+[Creating a shop](Shops#creating-a-shop)  
+[Overridable functions](Shops#overridable-functions)  
+[Shop states](Shops#shop-states)  
+[Shopkeepers](Shops#shopkeepers)  
+
 ## [**Encounters**](Encounters)
 [Making an encounter](Encounters#making-an-encounter)  
 [Game.battle functions](Encounters#gamebattle-functions)  
