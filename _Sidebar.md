@@ -2,6 +2,7 @@
 [Index](Home#index)  
 
 ## [**Playing Kristal**](Playing-Kristal)
+[Downloading Kristal](Playing-Kristal#downloading-kristal)  
 [Installing and playing mods](Playing-Kristal#installing-and-playing-mods)  
 [Game options](Playing-Kristal#game-options)  
 
