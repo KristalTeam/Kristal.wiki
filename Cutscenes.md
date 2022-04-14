@@ -200,4 +200,4 @@ The following is a list of all modifiers available when defining [text](Cutscene
 `spacing`: Determines the spacing between letters for the text. The argument is the number of pixels between characters.  
 `face`: Changes the current portrait sprite. Takes multiple arguments: the first argument is a string referring to the path to the new sprite, relative to the current folder being used, and the second and third arguments are optional numbers defining the pixel offset of the new sprite.  
 `facec`: Same as `face`, but the sprite path argument is relative to `assets/sprites/face` instead of the current portrait folder.  
-`emote`: Sets the sprite of the [actor](Actors) for the dialogue. The argument is either an animation ID or sprite path to set the actor's sprite to. Currently only available in [shop](Shops) dialogue.  
+`emote`: Calls `onEmote()` for the current [shop](Shops). The argument is the string to pass into the function. Currently only available in shop dialogue.  
