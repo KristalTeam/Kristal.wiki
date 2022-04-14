@@ -3,7 +3,7 @@
 # Types of Items
 There are multiple kinds of items available to make in Kristal. These types are `armors`, `weapons`, `items`, and `key`, and their files go in `scripts/data/items/[type]`, with `[type]` being one of the four mentioned. All items are created by extending the global `Item` class.
 
-When creating the item, the following values can be defined:
+The following variables can be defined when creating the item:
 
 `name`: The name that displays in menus.  
 `type`: A string, being either `item`, `key`, `weapon`, or `armor`.  
@@ -11,7 +11,8 @@ When creating the item, the following values can be defined:
 `effect`: A brief description of the item, used in battles.  
 `shop`: A brief description of the item, used in shops.  
 `description`: The description used in the overworld menu.  
-`price`: The price the item sells at in shops.  
+`buy_price`: The price the item can be bought for in shops.  
+`sell_price`: The price the item can be sold for in shops. If `sell_price` is 0, the object cannot be sold.  
 `target`: If the item is consumable, describes who the item affects, being either `party`, `enemy`, `noselect`, or `none`/`nil`.  
 `usable_in`: If the item is consumable, describes where the item can be used, being either `world`, `battle`, `all`, or `none`/`nil`.  
 `result_item`: If defined, then the item will transform into the item with this ID when consumed.  
@@ -22,15 +23,20 @@ When creating the item, the following values can be defined:
 `can_equip`: A table of values, with indexes referring to party member IDs, and values being a boolean determining whether the party member can equip it. For armors, this defaults to true for every party member; for weapons, this defaults to false for every party member.  
 `reactions`: A table of values, with indexes referring to party member IDs, and values being either a string, or another table. When it's a string, the associated party member will display this dialogue when given the item. When it's a table, the table must follow the same format as this table, with indexes being party IDs; when the associated party member is given the item, each party member will display their dialogue from this table.  
 
-In order for items (particularly consumables) to perform actions, functions must be overridden so they have behavior that gets run at certain events. All functions that occur during battles for items have the arguments `user` and `target`. `user` is the PartyBattler that is using the item, and `target` will be either a PartyBattler, an EnemyBattler, or `nil`, depending on what the item's `target` is. (Note that PartyBattler is not the same as PartyMember; the [Battlers page](Battlers-and-Enemy-Creation#partybattlers-and-enemybattlers) clarifies the difference between these.) The functions that are available for being overridden are:
+In order for items (particularly consumables) to perform actions, functions must be overridden so they have behavior that gets run at certain events. All functions that occur during battles for items have the arguments `user` and `target`. `user` is the PartyBattler that is using the item, and `target` will be either a PartyBattler, an EnemyBattler, or `nil`, depending on what the item's `target` is. (Note that PartyBattler is not the same as PartyMember; the [Battlers page](Battlers-and-Enemy-Creation#partybattlers-and-enemybattlers) clarifies the difference between these.) The functions that are available for being called and overridden are:
 
+`getName()`, `getDescription()`, `getBattleDescription()`, `getBuyPrice()`, `getSellPrice()`, `getStatBonuses()`, `getBonusName()`, `getBonusIcon()`, `getReactions()`: Called to retrieve values. By default, returns their respective values.  
+`getShopDescription()`: Called to retrieve the item's shop description. By default, it returns a string combining the type of item it is, and its `shop` variable.  
 `onBattleUse(user, target)`: Called when the item is consumed in battle.  
 `onBattleSelect(user, target)`: Called when the item is selected for use in battle.  
 `onBattleDeselect(user, target)`: Called when the item selection is undone in battle.  
 `getBattleText(user, target)`: Returns a string used when the item is consumed in battle.  
 `onEquip(character)`: Called when the item is equipped to a party member. `character` refers to a PartyMember instance, since this function is called in the overworld.  
 `onWorldUse(character)`: Called when the item is consumed in the overworld.  
-`applyGoldBonus(gold)`: Returns how much gold the party will earn from a battle, taking in the current amount they'll receive as an argument. Useful if items affect how much gold the party should receive.    
+`applyGoldBonus(gold)`: Returns how much gold the party will earn from a battle, taking in the current amount they'll receive as an argument. Useful if items affect how much gold the party should receive.  
+`canEquip(chara, slot_type, slot_index)`: Whether the specified party member is able to equip the item. `chara` is the [PartyMember](Party-Members) instance that is attempting to equip the item, `slot_type` is a string referring to the type of item it is, and `slot_index` is a number referring to the slot the item is being applied to. This function is sometimes called without `slot_type` or `slot_index` being passed in. By default, if the item is an armor, it will return true for all party members that do not specify otherwise; if the item is a weapon, it will return false for all party members unless specified otherwise.  
+`getReaction(user, reactor)`: Returns the reaction a party member will have to another party member using an item. `user` is the ID of the party member using the item, and `reactor` is the ID of the party member that is reacting. By default, returns a string based on `getReactions()`.  
+`getTypeName()`: Returns a string describing the type of the item. By default, it returns `Item`, `Key Item`, `Weapon`, or `Armor` if its type is one of those four, or `Unknown` otherwise.  
 
 Additionally, there exists an extension of `Item` called `HealItem`. This functions the same as `Item`, but has an extra variable called `heal_amount` that heals the target of the item by that amount of health. Useful as shorthand for making healing consumables.
 
