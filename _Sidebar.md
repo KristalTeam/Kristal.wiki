@@ -61,7 +61,7 @@
 [Making a cutscene](Cutscenes#making-a-cutscene)  
 [Starting cutscenes](Cutscenes#starting-cutscenes)  
 [The Text object](Cutscenes#the-text-object)  
-[In-text commands](Cutscenes#in-text-commands)  
+[In-text modifiers](Cutscenes#in-text-modifiers)  
 
 ## [**Encounters**](Encounters)
 [Making an encounter](Encounters#making-an-encounter)  
