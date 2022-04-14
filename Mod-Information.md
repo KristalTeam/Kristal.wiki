@@ -46,9 +46,9 @@ end
 The following functions are functions that can be defined:
 
 `init()`: Called before the mod loads.  
-`postInit()`: Called after the mod loads.  
+`postInit(new_file)`: Called after the mod loads. `new_file` is a boolean that will be true if a new file has been loaded.  
 `save(data)`: Called when the game is saved. `data` is a table containing all [save data](Mod-Information#save-data) for the save. Editing `data` allows you to change save data before it's saved to the save file.  
-`load(data, index)`: Called when the game loads a save. `data` is a table containing all save data for the save, and `index` is the index of the file chosen, if the mod has save files; if it doesn't, then `index` will always be 1.  
+`load(data, new_file, index)`: Called when the game loads a save. `data` is a table containing all save data for the save, `new_file` is a boolean that will be true if a new file has been loaded, and `index` is the index of the file chosen, if the mod has save files; if it doesn't, then `index` will always be 1.  
 `preUpdate(dt)`: Called every frame, before anything else updates. If this returns `true`, then nothing else will update.  
 `postUpdate(dt)`: Called every frame, after everything else updates.  
 `preDraw()`: Called every frame, before anything else draws. If this returns `true`, then nothing else will draw.  
