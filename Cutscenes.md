@@ -72,11 +72,12 @@ The argument after the previously used arguments refers to the time it will take
 `setSpeaker(actor)`: Sets the specified actor to be the current speaker, used for textboxes. `actor` can refer to either an actor ID, a Character instance, or an actor's data.  
 `text(text, portrait, actor, options)`: Creates a textbox. Optionally, `portrait` refers to the sprite used for the textbox, `actor` refers to the actor that is speaking, and `options` is a table of extra information the textbox uses. `options` can contain the following fields:
 * `top`: If true, makes the textbox spawn at the top of the screen.  
-* `reactions`: A table of tables, each containing data to spawn a smaller dialogue within the current one. Each table defines the actor and face sprite used, the x and y positions of the face, and the dialogue, in that order. x and y can be strings as well, referring to existing positions; x can be `left`, `leftmid`, `mid`, `middle`, `rightmid`, or `right`, and y can be `top`, `mid`, `middle`, `bottommid`, and `bottom`. Must be used in combination with a `react` text command (see [In-text Commands](Cutscenes#in-text-commands) below for more detail.)  
+* `reactions`: A table of tables, each containing data to spawn a smaller dialogue within the current one. Each table defines the actor and face sprite used, the x and y positions of the face, and the dialogue, in that order. x and y can be strings as well, referring to existing positions; x can be `left`, `leftmid`, `mid`, `middle`, `rightmid`, or `right`, and y can be `top`, `mid`, `middle`, `bottommid`, and `bottom`. Must be used in combination with a `react` text command (see [In-text Modifiers](Cutscenes#in-text-modifiers) below for more detail).  
 * `wait`: If false, the cutscene will return a function that waits until the textbox is continued, and the Textbox instance used.  
 * `x`, `y`: If there's a portrait, `x` and `y` will offset the portrait's coordinates.  
 * `advance`: If false, the player will be unable to advance the textbox themself.  
 * `auto`: If true, the textbox will automatically advance when it finishes.  
+* `functions`: A table defining functions that can be called with the `func` text command (see [In-text Modifiers](Cutscenes#in-text-modifiers) below for more detail). Each index defines the ID of a function, and the value for each index is a function that will receive arguments specified by the modifier.  
 
 If `options.wait` is either not defined or true, then the cutscene will automatically pause until the text is continued.  
 `choicer(choices, options)`: Creates a textbox with choices. `choices` is a table of strings, referring to each option available, and `options` is a table of extra information, able to define `top` and `wait` similar to `text()`. Returns a function that waits until a choice is made, and the numerical index of the choice that was chosen.  
@@ -200,4 +201,5 @@ The following is a list of all modifiers available when defining [text](Cutscene
 `spacing`: Determines the spacing between letters for the text. The argument is the number of pixels between characters.  
 `face`: Changes the current portrait sprite. Takes multiple arguments: the first argument is a string referring to the path to the new sprite, relative to the current folder being used, and the second and third arguments are optional numbers defining the pixel offset of the new sprite.  
 `facec`: Same as `face`, but the sprite path argument is relative to `assets/sprites/face` instead of the current portrait folder.  
+`func`: Calls a function. The first argument is the index of which function to call when `functions` is defined for the text, and all arguments after that are strings that will be passed into the function.  
 `emote`: Calls `onEmote()` for the current [shop](Shops). The argument is the string to pass into the function. Currently only available in shop dialogue.  
