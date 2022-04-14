@@ -49,9 +49,10 @@ The following variables and functions can be used to set up a shop. Shops need a
 `talk_replacements`: A table of topics that will replace other topics after they have been chosen. Should not be changed directly, see `registerTalkAfter()` below.  
 `sell_options`: A table of values defining what storages you can select from the `SELL` submenu. Each value should be a table with 2 values; the first value in each of these tables is what text should be displayed, and the second value is which storage should be used for selling.  
 `background`: A [Sprite](Asset-Management) defining the background sprite to be used.  
+`shop_music`: A string referring to the file path of the song to use for the shop, relative to `assets/music`.  
+`music`: The [Music](Asset-Management#sounds-and-music) instance used for the shop.  
 `state`: The current state of the shop. Should not be changed directly, see `setState()` below.  
 `state_reason`: The current reason for the current state of the shop. Should not be changed directly, see `setState()` below.  
-`music`: The [Music](Asset-Management#sounds-and-music) instance used for the shop.  
 `timer`: An instance of a [Timer](Utilities-and-Debugging#timer) object.  
 `shopkeeper`: The Shopkeeper instance used for the shop. See [Shopkeepers](Shops#shopkeepers) below for how to set one up.  
 
