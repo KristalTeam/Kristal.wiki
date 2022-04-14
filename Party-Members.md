@@ -1,4 +1,4 @@
-*Relevant files: [partymember.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/scripts/partymember.lua)*
+*Relevant files: [partymember.lua](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/common/data/partymember.lua)*
 
 ### _Before reading this page, it is recommended to read [Actors](Actors) first._
 
