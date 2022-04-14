@@ -2,11 +2,11 @@
 
 There are two methods of downloading and using Kristal: downloading a release from the [Releases page](https://github.com/KristalTeam/Kristal/releases), or downloading the code directly. This section will describe both methods. Since Kristal is still in development, it is strongly recommended to use the second method of downloading Kristal, as that will give the most up-to-date version, and can be repeated whenever updates are made.
 
-### Releases
+## Releases
 
 This method is the simplest method of installing Kristal. Go to the Releases page (linked above, or on the side of the main Github page), and follow the instructions listed for the release. While this is much simpler, it is not updated as frequently and does not contain example mods, and thus it is not recommended for developing mods.
 
-### Source code
+## Source code
 
 There are two ways to download the code for Kristal directly, but both methods require installing [Löve2D](https://love2d.org). Follow the provided link and install the program so you have `love.exe` and `lovec.exe`.
 
