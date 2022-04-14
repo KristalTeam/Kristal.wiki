@@ -12,6 +12,7 @@ The following is a list of values that can be defined for PartyMember. Some valu
 `title`: Used by the overworld menu to describe the party member. Saved to the save file.  
 `soul_priority`: A number indicating which character the soul will originate from when it animates. The party member with the highest number will be the character the soul originates from.  
 `has_act`, `has_spells`: Booleans that represent whether the party member can act or use spells.  
+`has_xact`: Whether the party member will have an X-Action in their spells menu.  
 `xact_name`: The name of the default X-Action displayed in battles for the party member.  
 `stats`: A table representing the base stats for the party member. Contains the fields `health`, `attack`, `defense`, and `magic`. Saved to the save file.  
 `health`: The current health of the party member. Saved to the save file.  
