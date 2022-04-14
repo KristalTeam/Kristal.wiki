@@ -35,11 +35,19 @@ The index for each animation is its ID, and animations can be played by referrin
 * `temp`: If true, then when the animation ends, it will go back to the animation that was playing previously.  
 
 `offsets`: A table similar to `animations`, which defines how far offset a sprite is from the default sprite's position. Each index refers to a file path to a sprite, and the value is a table of 2 values, representing the x and y offset.  
+`talk_sprites`: A table of simple animation definitions, with each index representing a sprite path and each value being a number representing the speed the sprite will animate. IDs defined in this table can be used by `setSprite()` for an ActorSprite.  
 `color`: An optional table of 3 numbers, defining RGB to be used when the actor enters an outline area in the overworld.  
 `flip`: An optional string, being either `left` or `right`, that determines if the sprite should flip horizontally when the actor is facing a certain direction (eg. Virovirokun has `flip = "right"`, because its sprite faces left by default, and it should flip when looking the other direction).  
 `voice`: An optional string defining the path to an audio file to be used for dialogue spoken by this actor, relative to `assets/sounds/voice`.  
 `portrait_path`: The path to a folder containing portrait images for dialogue spoken by this actor.  
 `portrait_offset`: A table of 2 numbers that, if specified, will offset the portrait's position by the specified values.  
+
+Additionally, a few functions can be overridden for Actors. These functions get called by various things, and can be used to run code at certain points. These functions are:
+
+`onWorldUpdate(chara, dt)`: Called every frame during overworld gameplay. `chara` is the [Character](World-Objects#characters) instance that is using the actor, and `dt` is how much time has passed since the last update call.  
+`onWorldDraw(chara)`: Called every frame during overworld drawing. `chara` is the Character instance that is using the actor.  
+`onTalkStart(text, sprite)`: Called at the beginning of dialogue text in [shops](Shops). `text` is the string of text that is being said, and `sprite` is the ActorSprite instance. Can be used to set the sprite's talking animation.  
+`onTalkEnd(text, sprite)`: Called when dialogue text finishes in shops. `text` is the string of text that is being said, and `sprite` is the ActorSprite instance. Can be used to set the sprite's animation back to its normal animation when the actor is done talking.  
 
 When creating something that needs an Actor, you will need to provide an ID. By default, the ID for all scripts defined in `scripts/data` will be the filepath relative to their respective folder, eg. an actor at `scripts/data/actors/example_actor/dark.lua` will have an ID of `example_actor/dark`. However, it is possible to define a custom ID, by passing in a string as the second argument when calling `Class()`. For example, the following code:
 
@@ -47,7 +55,7 @@ When creating something that needs an Actor, you will need to provide an ID. By 
 local ActorName, super = Class(Actor, "kris")
 ```
 
-... will create an actor with the ID `kris`. This allows you to override previously defined scripts, by defining a new actor with the same ID as a previous one.  
+will create an actor with the ID `kris`. This allows you to override previously defined scripts, by defining a new actor with the same ID as a previous one.  
 
 # ActorSprite
 
