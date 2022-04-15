@@ -26,11 +26,11 @@ Additionally, there are several extensions to Event that exist for conveniently 
 `Readable(text, x, y, w, h)` (`readable`): Creates a region that can be interacted with to start a text cutscene. When created through code, `text` should be a table of strings for dialogue. The shape needs to be a rectangle, and should define the following custom properties:
 * `text` OR `text1`, `text2`, etc: Strings for dialogue. If a series is defined with `text1`, `text2`, etc, then the cutscene will have multiple textboxes, one for each string.  
 
-`Script(script, x, y, w, h)` (`script`): Creates a region that starts a world cutscene, passing in the script object itself and the player that triggered it as arguments (see [Cutscenes](Cutscenes) for more detail). When created through code, `script` should refer to the file path to a cutscene. The shape needs to be a rectangle, and should define the following custom properties:
-* `script`: The file path to the cutscene, relative to `scripts/world/cutscenes`. The file must return a function, as opposed to a table of functions.  
+`Script(scene, x, y, w, h)` (`script`): Creates a region that starts a world cutscene, passing in the script object itself and the player that triggered it as arguments (see [Cutscenes](Cutscenes) for more detail). When created through code, `scene` should refer to the file path to a cutscene. The shape needs to be a rectangle, and should define the following custom properties:
+* `scene`: The file path to the cutscene, relative to `scripts/world/cutscenes`. The file must return a function, as opposed to a table of functions.  
 
-`InteractScript(script, x, y, w, h)` (`interactscript`): Creates an event that can be interacted with to start a world cutscene, passing in the script object itself, the player that triggered it, and the facing direction of the player as arguments. When created through code, `script` should refer to the file path to a cutscene. The shape needs to be a rectangle, and should define the following custom properties:
-* `script`: The file path to the cutscene, relative to `scripts/world/cutscenes`. The file must return a function, as opposed to a table of functions.  
+`InteractScript(scene, x, y, w, h)` (`interactscript`): Creates an event that can be interacted with to start a world cutscene, passing in the script object itself, the player that triggered it, and the facing direction of the player as arguments. When created through code, `scene` should refer to the file path to a cutscene. The shape needs to be a rectangle, and should define the following custom properties:
+* `scene`: The file path to the cutscene, relative to `scripts/world/cutscenes`. The file must return a function, as opposed to a table of functions.  
 
 `NPC(actor, x, y, data)` (`npc`): Creates an NPC. When created through code, `actor` should refer to the ID of the actor to use. The shape should be either a point or a rectangle, and should define the following custom properties:
 * `actor`: The ID of the actor to use.  
