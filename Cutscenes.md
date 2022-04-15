@@ -82,6 +82,8 @@ The argument after the previously used arguments refers to the time it will take
 If `options.wait` is either not defined or true, then the cutscene will automatically pause until the text is continued.  
 `choicer(choices, options)`: Creates a textbox with choices. `choices` is a table of strings, referring to each option available, and `options` is a table of extra information, able to define `top` and `wait` similar to `text()`. Returns a function that waits until a choice is made, and the numerical index of the choice that was chosen.  
 `encounter(encounter, transition, enemy)`: Starts an [encounter](Encounters), and automatically pauses the cutscene until the encounter is finished. `encounter` can be either the ID of an encounter or an existing Encounter instance, `transition` is an optional boolean determining whether the game should transition into the encounter or start it immediately (defaulting to true), and `enemy` is an optional [ChaserEnemy instance](World-Objects#events) that will be moved to its starting position in the specified encounter.  
+`transition(...)`: Calls [`World:transition()`](Overworld#gameworld-functions) with the provided arguments. Returns a function that waits for the transition to finish.  
+`transitionImmediate(...)`: Calls `World:transitionImmediate()` with the provided arguments.  
 
 ### Battle
 
