@@ -23,8 +23,9 @@ If neither `preview.png` or `preview.lua` are provided, the mod loader will disp
 `name`: The name that appears in the mod loader to represent your mod. Defaults to the name of the folder if unspecified.  
 `subtitle`: An optional short description of your mod that will display below the name.  
 `id`: An optional string defining the ID used for your mod. If undefined, the mod's ID will be its folder's name.  
-`encounter`: The name of the .lua file representing an encounter. If defined, the mod will immediately start in that encounter. See [Encounters](Encounters) for more detail.  
-`map`: The name of the .lua file representing the first room of your mod. If you want to start in `scripts/world/maps/alley.lua`, for example, this field would be `alley`. See [Overworld](Overworld) for more detail. Overrides `encounter` if defined.  
+`encounter`: A string referring to the ID of an encounter. If defined, the mod will immediately start in that encounter when creating a new file. See [Encounters](Encounters) for more detail.  
+`map`: A string referring to the ID of a map to load upon starting a new file. See [Overworld](Overworld) for more detail. Overrides `encounter` if defined.  
+`shop`: A string referring to the ID of a shop to load upon starting a new file. See [Shops](Shops) for more detail. If defined, it will override `map`, and instead use the `map` string as the room to place the player when they exit the shop.  
 `party`: An array of strings, containing a list of party members that your mod starts with. Each string refers to the ID of a party member (see [Party Members](Party-Members) for more detail.).  
 `maxFollowers`: The max allowed followers in the party for the mod.  
 `inventory`: A dictionary defining arrays labeled `item`, `key`, `armor`, or `weapon`, with each array listing item IDs that the party should start with by default. See [Items](Items-and-Spells#types-of-items) for more detail.  
