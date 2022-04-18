@@ -33,7 +33,7 @@ Cutscenes have several variables and functions available to them, as well as spe
 
 `finished_callback`: A function that, if defined, will be called when the cutscene ends.  
 
-`wait(seconds)`: If `seconds` is a number, pause the cutscene for the specified amount of seconds. If `seconds` is a function, then it will wait until the function ends, if the function supports this. Some cutscene functions will return functions to define how long they last; passing these functions into `wait()` will pause the cutscene until the function is done. If such a function returns a wait function and additional values, then `wait()` will return the additional values when it completes. For example, the overworld cutscene `choicer()` function returns a function that waits for the choice, and the value that was chosen; thus, `choice = cutscene:wait(cutscene:choicer(...))` will retrieve the value chosen once a choice is made.  
+`wait(seconds)`: If `seconds` is a number, pause the cutscene for the specified amount of seconds. If `seconds` is a function, then the cutscene will wait until the function returns true. Some cutscene functions will return functions to define how long they last; passing these functions into `wait()` will pause the cutscene until the cutscene function is done. For example, calling `cutscene:wait(cutscene:shakeCamera(2))` will shake the camera and wait until the camera is done shaking to resume the cutscene. Additionally, some functions return both a wait function and other values; for these, you'll need to save the returned values to variables, and pass in the wait variable to `cutscene:wait()`.  
 `pause()`: Pauses the cutscene indefinitely.  
 `resume()`: Resumes the cutscene if it was paused.  
 `after(func, replace)`: Defines a callback to be called when the cutscene ends, adding onto previously defined callbacks. If `replace` is true, however, it will remove all previously defined callbacks.  
@@ -46,10 +46,13 @@ Cutscenes have several variables and functions available to them, as well as spe
 `choice`: Refers to the number of the last choice made in a Choicebox.  
 `camera_target`: A table of 2 values, referring to the position the camera should be panning to. Should not be set directly, see `panTo()` below.  
 
-`getCharacter(id, index)`: Gets a Character with the specified ID. If `index` is defined, then it will return the `index`th number of that type of character (eg. if you have 3 Ralseis in your party and you call `cutscene:getCharacter("ralsei", 2)`, it will return the second Ralsei).  
-`getMarker(name)`: Gets a marker with the specified name. See [Overworld](Overworld#markers) for more details.  
+`getCharacter(id, index)`: Returns a [Character](World-Objects#characters) that has an actor with the specified ID. If `index` is defined, then it will return the `index`th number of that type of character (eg. if you have 3 Ralseis in your party and you call `cutscene:getCharacter("ralsei", 2)`, it will return the second Ralsei).  
+`getMarker(name)`: Returns the position of the marker with the specified name. See [Overworld](Overworld#markers) for more details.  
 `detachFollowers()`: Makes followers stop following the party leader.  
-`attachFollowers(return_speed, facing)`: Makes followers start following the party leader, approaching their positions at `return_speed`, and facing in the direction specified by `facing` afterwards, if defined. Returns a function to wait until the followers reach their intended positions.  
+`attachFollowers(return_speed)`: Makes followers start following the party leader. `return_speed` is a number defining how fast the followers should walk to their intended position. Returns a function to wait until the followers reach their intended positions.  
+`attachFollowersImmediate()`: Immediately makes all followers start following the party leader and move to their intended position.  
+`alignFollowers(facing, x, y, dist)`: Makes the followers' intended positions be behind the party leader, in a line. `facing` is what direction the line should consider the party leader to be facing (eg. `right` will make the followers line up to the left of the party leader), `x` and `y` will offset the line by the specified values, and `dist` is how far behind the line should be behind the party leader.  
+`interpolateFollowers()`: Adds the followers' current position to their movement history. If followers are moved by a cutscene, remember to call this at the end, otherwise they will warp back to their old position when the party leader walks.  
 `resetSprites()`: Resets the sprites of all party members.  
 `resetSprite(chara)`: Resets the sprite of the specified character, where `chara` is either a string referring to a party member ID, or a Character instance.  
 `look(chara, dir)`: Makes the character face in the direction specified.  
@@ -57,11 +60,11 @@ Cutscenes have several variables and functions available to them, as well as spe
 `setSprite(chara, sprite, speed)`: Sets the character's sprite to the specified path. If `speed` is defined, play the sprite's animation (automatically looping).  
 `setAnimation(chara, anim)`: Sets the character's sprite to the specified animation (see `setAnimation()` for [sprites](Asset-Management#sprites-and-the-sprite-object) for detail about the animation argument). Returns a function that waits until the animation is finished, if it doesn't loop.  
 `spin(chara, speed)`: Spins the character.  
-`slideTo(chara, x, y, speed)`: Moves the character to the specified coordinates without changing facing direction. Returns a function that waits until the character reaches their intended position.  
+`slideTo(chara, x, y, speed)`: Moves the character to the specified coordinates without changing facing direction. `speed` is an optional number defining how fast the character will move. Returns a function that waits until the character reaches their intended position.  
 `shakeCharacter(chara, x, y)`: Shakes the character. Returns a function that waits until the character stops shaking.  
 `shakeCamera(x, y)`: Shakes the camera. Returns a function that waits until the camera stops shaking.  
 `detachCamera()`: Makes the camera stop following the party leader.  
-`attachCamera(time)`: Makes the camera reattach to the party leader, panning to them. Returns a function that waits until the camera finishes panning.  
+`attachCamera(time)`: Makes the camera reattach to the party leader, panning to them. `time` is the number of seconds it will take for the camera to pan. Returns a function that waits until the camera finishes panning.  
 `attackCameraImmediate()`: Immediately attaches the camera to follow the party leader.  
 `panTo(...)`: Pans the camera. The function takes multiple possible kinds of arguments:
 * If the first two arguments are numbers, it will pan to the specified coordinates.  
@@ -70,20 +73,30 @@ Cutscenes have several variables and functions available to them, as well as spe
 
 The argument after the previously used arguments refers to the time it will take for the camera to pan to its target, and the argument after that will be a function that gets called when the camera reaches its destination. Returns a function that will wait until the camera reaches its destination.  
 `setSpeaker(actor)`: Sets the specified actor to be the current speaker, used for textboxes. `actor` can refer to either an actor ID, a Character instance, or an actor's data.  
-`text(text, portrait, actor, options)`: Creates a textbox. Optionally, `portrait` refers to the sprite used for the textbox, `actor` refers to the actor that is speaking, and `options` is a table of extra information the textbox uses. `options` can contain the following fields:
+`text(text, portrait, actor, options)`: Creates a textbox, and automatically pauses the cutscene until the textbox has been advanced. `portrait` is an optional string referring to the face sprite used for the textbox, relative to either the current speaker's portrait path (if it has one defined in its actor) or `assets/sprites/face`, `actor` defines the actor that is speaking (overriding `setSpeaker()` if defined), and `options` is a table of extra information the textbox uses. `options` can contain the following fields:
 * `top`: If true, makes the textbox spawn at the top of the screen.  
-* `reactions`: A table of tables, each containing data to spawn a smaller dialogue within the current one. Each table defines the actor and face sprite used, the x and y positions of the face, and the dialogue, in that order. x and y can be strings as well, referring to existing positions; x can be `left`, `leftmid`, `mid`, `middle`, `rightmid`, or `right`, and y can be `top`, `mid`, `middle`, `bottommid`, and `bottom`. Must be used in combination with a `react` text command (see [In-text Modifiers](Cutscenes#in-text-modifiers) below for more detail).  
-* `wait`: If false, the cutscene will return a function that waits until the textbox is continued, and the Textbox instance used.  
 * `x`, `y`: If there's a portrait, `x` and `y` will offset the portrait's coordinates.  
+* `wait`: If false, the cutscene will not automatically wait, and instead return both a function that waits until the textbox is advanced, and the Textbox instance used.  
 * `advance`: If false, the player will be unable to advance the textbox themself.  
 * `auto`: If true, the textbox will automatically advance when it finishes.  
+* `skip`: If false, the player will be unable to skip the textbox.  
+* `reactions`: A table of tables, each containing data to spawn a smaller dialogue within the current one. Each table defines the actor and face sprite used, the x and y positions of the face, and the dialogue, in that order. x and y can be strings as well, referring to existing positions; x can be `left`, `leftmid`, `mid`, `middle`, `rightmid`, or `right`, and y can be `top`, `mid`, `middle`, `bottommid`, and `bottom`. Must be used in combination with a `react` text command (see [In-text Modifiers](Cutscenes#in-text-modifiers) below for more detail).  
 * `functions`: A table defining functions that can be called with the `func` text command (see [In-text Modifiers](Cutscenes#in-text-modifiers) below for more detail). Each index defines the ID of a function, and the value for each index is a function that will receive arguments specified by the modifier.  
 
-If `options.wait` is either not defined or true, then the cutscene will automatically pause until the text is continued.  
-`choicer(choices, options)`: Creates a textbox with choices. `choices` is a table of strings, referring to each option available, and `options` is a table of extra information, able to define `top` and `wait` similar to `text()`. Returns a function that waits until a choice is made, and the numerical index of the choice that was chosen.  
+`choicer(choices, options)`: Creates a textbox with choices, and automatically waits until the player chooses. `choices` is a table of strings, referring to each option available, and `options` is a table of extra information, similar to `text()`. Returns the numerical index of the choice that was chosen.  
+`closeText()`: Closes the current textbox if one exists.  
 `startEncounter(encounter, transition, enemy)`: Starts an [encounter](Encounters), and automatically pauses the cutscene until the encounter is finished. `encounter` can be either the ID of an encounter or an existing Encounter instance, `transition` is an optional boolean determining whether the game should transition into the encounter or start it immediately (defaulting to true), and `enemy` is an optional [ChaserEnemy instance](World-Objects#events) that will be moved to its starting position in the specified encounter.  
 `transition(...)`: Calls [`World:transition()`](Overworld#gameworld-functions) with the provided arguments. Returns a function that waits for the transition to finish.  
 `transitionImmediate(...)`: Calls `World:transitionImmediate()` with the provided arguments.  
+`fadeOut(speed, options)`: Makes the screen fade out to black. `speed` is the time it will take to fade, and `options` is a table of extra information for the fade. `options` can define the following fields:  
+* `color`: A table of RGB of the color to fade to. Defaults to black.  
+* `alpha`: The alpha to fade to. Defaults to 1 (full opacity).  
+* `music`: If defined, the current music will fade out. If defined as true, it will make the music fade out at the same speed as the screen; if defined as a number, it will make the music fade out over the time specified by the number.  
+* `global`: Whether the function should use the global `Game.fader` object or the map's `Game.world.fader` object. Defaults to true, using `Game.fader`.  
+
+`fadeIn(speed, options)`: Makes the screen fade back in if it was faded out previously. Takes the same arguments as `fadeOut()`.  
+`shopShop()`: Shows a miniature shop UI saying how much money and space you have.  
+`hideShop()`: Hides the shop UI if it was shown previously.  
 
 ### Battle
 
@@ -98,19 +111,44 @@ If `options.wait` is either not defined or true, then the cutscene will automati
 `shakeCharacter(chara, x, y)`: Shakes the battler. Returns a function that waits until the character stops shaking.  
 `shakeCamera(shake)`: Shakes the camera. Returns a function that waits until the camera stops shaking.  
 `setSpeaker(actor)`: Sets the specified actor to be the current speaker, used for textboxes (not for enemy dialogue).  
-`text(text, portrait, actor, options)`: Creates a textbox. Optionally, `portrait` refers to the sprite used for the textbox, `actor` refers to the actor that is speaking, and `options` is a table of extra information the textbox uses. `options` can contain the following fields:
-* `faces`: A table of tables, each containing data to spawn a smaller dialogue within the current one.  
-* `wait`: If false, the cutscene will pause indefinitely when the textbox spawns.  
+`text(text, portrait, actor, options)`: Creates a textbox, and automatically pauses the cutscene until the text is advanced. Optionally, `portrait` refers to the sprite used for the textbox, `actor` refers to the actor that is speaking, and `options` is a table of extra information the textbox uses. `options` can contain the following fields:
+* `wait`: If false, the cutscene will not automatically wait, and instead return both a function that waits until the textbox is advanced, and the Textbox instance used.  
+* `advance`: If false, the player will be unable to advance the textbox themself.  
+* `auto`: If true, the textbox will automatically advance when it finishes.  
+* `skip`: If false, the player will be unable to skip the textbox.  
+* `font`: The font for the text to use.  
+* `reactions`: A table of tables, each containing data to spawn a smaller dialogue within the current one. Each table defines the actor and face sprite used, the x and y positions of the face, and the dialogue, in that order. x and y can be strings as well, referring to existing positions; x can be `left`, `leftmid`, `mid`, `middle`, `rightmid`, or `right`, and y can be `top`, `mid`, `middle`, `bottommid`, and `bottom`. Must be used in combination with a `react` text command (see [In-text Modifiers](Cutscenes#in-text-modifiers) below for more detail).  
+* `functions`: A table defining functions that can be called with the `func` text command (see [In-text Modifiers](Cutscenes#in-text-modifiers) below for more detail). Each index defines the ID of a function, and the value for each index is a function that will receive arguments specified by the modifier.  
 
-If `options.wait` is either not defined or true, then return a function that waits until the textbox is continued.  
+`choicer(choices, options)`: Creates a textbox with choices, and automatically waits until the player chooses. `choices` is a table of strings, referring to each option available, and `options` is a table of extra information, similar to `text()`. Returns the numerical index of the choice that was chosen.  
+`enemyText(enemies, text, options)`: Creates enemy dialogue, and automatically waits until the dialogue is advanced. `enemies` is either a string referring to the ID of the EnemyBattlers to use, or an EnemyBattler instance or a table of instances referring to the enemies that should say the dialogue; `text` is a string defining what should be said, and `options` is a table of extra information the dialogue uses. `options` can define the following fields:
+* `x`, `y`: The position of the textbox, relative to the enemy's position.  
+* `right`: A boolean determining whether the textbox should appear to the right of the enemy, and have its point facing to the left. `x` and `y` will override the position, but not the point change.  
+* `wait`: If false, the cutscene will not automatically wait, and instead return both a function that waits until the textbox is advanced, and the Textbox instance used.  
+* `advance`: If false, the player will be unable to advance the textbox themself.  
+* `auto`: If true, the textbox will automatically advance when it finishes.  
+
+`fadeOut(speed, options)`: Makes the screen fade out to black. `speed` is the time it will take to fade, and `options` is a table of extra information for the fade. `options` can define the following fields:  
+* `color`: A table of RGB of the color to fade to. Defaults to black.  
+* `alpha`: The alpha to fade to. Defaults to 1 (full opacity).  
+* `music`: If defined, the current music will fade out. If defined as true, it will make the music fade out at the same speed as the screen; if defined as a number, it will make the music fade out over the time specified by the number.  
+
+`fadeIn(speed, options)`: Makes the screen fade back in if it was faded out previously. Takes the same arguments as `fadeOut()`.  
 
 # Starting Cutscenes
 
-Cutscenes are started by calling specific functions from either `Game.world` or `Game.battle`, depending on the type of cutscene. The functions that start cutscenes are:
+Cutscenes are started by calling specific functions from either `Game.world` or `Game.battle`, depending on the type of cutscene. The majority of the functions that start cutscenes will take the arguments `group`, `id`, and any number of arbitrary arguments after that (referred to as `...`). These arguments can be used in 3 different ways:
+* If `group` refers to the file path of a file returning a single function, it will start that cutscene, and `id` will be considered part of `...`.  
+* If `group` refers to the file path of a file returning a table of multiple functions, and `id` refers to the ID of one of those functions, it will start the cutscene with that ID.  
+* If `group` is a string containing the file path of a file and the ID of a function within that file, separated by a period (eg. `cutscene_file.cutscene_id`), it will start the cutscene with that ID, and `id` will be considered part of `...`.  
 
-`World:startCutscene(group, id, ...)`: Starts a cutscene. `group` refers to the file path for the cutscene file, relative to `scripts/world/cutscenes`. If that file has multiple functions within it, then `id` refers to the specific cutscene ID; otherwise, `id` is treated as part of `...`. `...` will be passed into the cutscene function as arguments.  
-`World:showText(text, after)`: Starts a cutscene that spawns textboxes. `text` is either a string, or a table of strings, of the dialogue to show. `after` is a function that, if defined, will be run after the cutscene.  
-`Battle:startCutscene(group, id, ...)`: Starts a cutscene relative to `scripts/battle/cutscenes`, same as `World:startCutscene()`.  
+When starting a cutscene function, `...` will be passed into the function as extra arguments.
+
+The following is a list of functions that will start cutscenes:
+
+`World:startCutscene(group, id, ...)`: Starts a cutscene relative to `scripts/world/cutscenes`.
+`World:showText(text, after)`: Starts a cutscene that spawns textboxes. `text` is either a string, or a table of strings, of the dialogue to show, and `after` is an optional function that will be run after the cutscene if defined.  
+`Battle:startCutscene(group, id, ...)`: Starts a cutscene relative to `scripts/battle/cutscenes`.  
 `Battle:startActCutscene(group, id, dont_finish)`: Starts a cutscene that will set the state to the next action when finished, passing in the current action user and target into the cutscene function. By default, `dont_finish` is false, which will cause the current action to finish properly when the cutscene ends as well.  
 
 When starting a Battle cutscene, it will automatically call `Battle:setState("CUTSCENE")` upon starting, and when the cutscene ends it will set the state to the correct next state or what the state was before, via `cutscene:after()`. This causes the battle to temporarily pause the current state until the cutscene is finished. If you need to set the battle to a specific state once the cutscene is done, you'll need to call `cutscene:after()` with a function that sets the battle state, and with `replace` being true as to override the automatic state setting.
