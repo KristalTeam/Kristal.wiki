@@ -3,21 +3,24 @@
 # Using Objects
 Objects are the basic form of entity in Kristal. Everything in Kristal is an object: UI elements, characters, the overworld, bullets, _everything_. As such, understanding the basics of how they work is important to being able to use Kristal.
 
-The essential properties of an object are its position, width and height, and parent. When an object is parented to another object, its position becomes relative to that object. All objects must be parented to something, otherwise the game will not recognize them (see [Creating New Objects](Objects#creating-new-objects) below for more details). The highest object is called the stage, and it is what most essential objects are parented to.
+The essential properties of an object are its position, width and height, and parent. When an object is parented to another object, its position becomes relative to that object. All objects must be parented to something, otherwise the game will not recognize them (see [Creating New Objects](Objects#creating-new-objects) below for more detail). The highest object is `Stage`, and it is what most essential objects are parented to, such as the `World` and `Battle` objects.
+
+The following is a list of all variables and functions that objects can use. Every object will have all of these variables and functions, though some may override functions to change their behavior.
 
 ## Variables
-`x`, `y`: Position of the object, relative to its parent.  
-`width`, `height`: Size of the object.  
-`color`: Table of 3 numbers between 0 and 1, representing the RGB of the object's color (by default, it's {1, 1, 1}, which is white).  
-`alpha`: Number between 0 and 1, representing the transparency of the object.  
-`scale_x`, `scale_y`: Visual scale of the object. Does not affect width or height.  
-`rotation`: Visual rotation of the object, in radians.  
-`flip_x`, `flip_y`: Boolean variables that flip the visuals of the object horizontally and vertically. Always flips it around its center.  
-`inherit_color`: Whether the object multiplies its own color by that of its parent.  
+`x`, `y`: Numbers defining the position of the object, in pixels. Positive numbers will go right and down, and negative numbers will go left and up. An object's position will always be relative to its parent.  
+`width`, `height`: The size of the object, in pixels.  
+`color`: A table of 3 numbers between 0 and 1, defining the RGB of the object's color. By default, it's {1,1,1}, which is white.  
+`alpha`: A number between 0 and 1, representing the transparency of the object. Defaults to 1.  
+`scale_x`, `scale_y`: Numbers defining the scale of the object, multiplying. Does not affect the object's `width` or `height` variables.  
+`rotation`: Number defining the rotation of the object, in radians.  
+`flip_x`, `flip_y`: Boolean variables that flip the object horizontally and vertically. Always flips it around its center.  
+`inherit_color`: Whether the object multiplies its own color and alpha by that of its parent.  
 `origin_x`, `origin_y`: Numbers between 0 and 1 usually, representing where the topleft of the object is relative to its width and height. `0, 0` means its topleft is at the object's position, `1, 1` means its bottomright is at its position (meaning its topleft is `width` pixels to the left of and `height` pixels above its position), and `0.5, 0.5` means the object is centered at its position. By default, all origin values are 0. Origin values can be less than 0 or greater than 1, which puts the origin outside of the object's size.  
-`scale_origin_x`, `scale_origin_y`, `rotation_origin_x`, `rotation_origin_y`: Same rules as `origin_x` and `origin_y`, affecting where scaling and rotation originates from.  
+`origin_exact`: A boolean determining whether the object's origin values should be measured in pixels instead of a proportion. False by default.  
+`scale_origin_x`, `scale_origin_y`, `scale_origin_exact`, `rotation_origin_x`, `rotation_origin_y`, `rotation_origin_exact`: Same rules as `origin_x`, `origin_y`, and `origin_exact`, affecting where scaling and rotation originates from.  
 `parallax_x`, `parallax_y`: Numbers between 0 and 1 usually, representing how much the object will be moved when the camera moves. 0 means the object is unaffected by camera movement, and will stay in the same position on-screen regardless of it, and 1 means it will move along with the camera. By default, it is 1.  
-`cutout_left`, `cutout_top`, `cutout_right`, `cutout_bottom`: Determines a visual cut from the object if specified, in number of pixels. For example, if `cutout_top` is 5, then the object will have the top 5px of its sprite cut off.  
+`cutout_left`, `cutout_top`, `cutout_right`, `cutout_bottom`: Determines a visual cut from the object if specified, in number of pixels. For example, if `cutout_top` is 5, then the object will have the top 5px of its rendering cut off.  
 `physics`: A table of values that will be automatically used to move the object when it updates. All values are 0 by default. The values that can be defined in it are:  
 * `speed_x`, `speed_y`: How many pixels the object will move horizontally and vertically per frame at 30fps.  
 * `speed`: How many pixels the object will move in `direction` per frame at 30fps.  
@@ -26,7 +29,7 @@ The essential properties of an object are its position, width and height, and pa
 * `match_rotation`: If set to true, then `direction` will be updated to match the object's `rotation`.  
 * `friction`: The amount the object's `speed_x`, `speed_y`, and `speed` will be reduced by per frame at 30fps.  
 * `gravity`: The amount the object's will accelerate towards `gravity_direction` per frame at 30fps. If `speed` is defined, then `gravity` will affect it; otherwise, `gravity` affects `speed_x` and `speed_y`.  
-* `gravity_direction`: The direction the object will accelerate towards, in radians. If `speed` is defined, then `direction` will approach `gravity_direction` (or be set directly if it isn't yet defined); otherwise, `speed_x` and `speed_y` will accelerate towards the angle defined.  
+* `gravity_direction`: The direction the object will accelerate towards, in radians, if `gravity` is not 0. If `speed` is defined, then `direction` will approach `gravity_direction` (or be set directly if it isn't yet defined); otherwise, `speed_x` and `speed_y` will accelerate towards the angle defined. Defaults to `math.pi / 2`, which is directly downwards.  
 
 `graphics`: A table of values that will be automatically used to alter the object's visual properties when it updates. The values that can be defined in it are:  
 * `fade`: How much the object's alpha will approach `fade_to` per frame at 30fps. By default, it is 0, and thus `fade_to` will not be approached.  
@@ -42,22 +45,28 @@ The essential properties of an object are its position, width and height, and pa
 `collidable`: Determines whether other objects can collide with this object. See [Collision](Objects#collision) below for more detail.  
 `active`: Whether the object updates.  
 `visible`: Whether the object renders.  
+`draw_fx`: A table of visual effects to apply when rendering. See [DrawFX](Objects#drawfx) below for more detail.  
 `parent`: The parent of the object. Should not be changed directly, see `addChild()` and `removeChild()` below in [Functions](Objects#Functions).  
 `children`: A table of objects, if the object itself is a parent. Should not be changed directly, see `addChild()` and `removeChild()` below in [Functions](Objects#Functions).
 
 ## Functions
-All functions for objects require that you pass the object into them. While this could be done by doing `Object.move(self, x, y, speed)`, Lua has simpler syntax for this, in the form of `Object:move(x, y, speed)`. Unless specified otherwise, _**all**_ functions for any objects on this wiki should be called in this way.
+All functions for objects require that you pass the object into them. While this could be done by doing `obj.move(obj, x, y, speed)`, Lua has simpler syntax for this, in the form of `obj:move(x, y, speed)`. Unless specified otherwise, _**all**_ functions for any objects on this wiki should be called in this way.
 
 `move(x, y, speed)`: Moves the object x pixels horizontally and y pixels vertically, multiplied by `speed` if speed is provided.  
-`setPosition(x, y)`, `setSize(width, height)`, `setScale(x, y)`, `setColor(r, g, b, a)`, `setOrigin(x, y)`, `setScaleOrigin(x, y)`, `setRotationOrigin(x, y)`, `setParallax(x, y)`, `setCutout(left, top, right, bottom)`, `setSpeed(x, y)`: Functions used to set multiple values at once.  
-`getPosition()`, `getSize()`, `getScale()`, `getColor()`, `getOrigin()`, `getScaleOrigin()`, `getRotationOrigin()`, `getParallax()`, `getCutout()`, `getSpeed()`: Functions used to get multiple values at once. Always returns each value individually, as opposed to a table of values (eg getColor() returns `r, g, b, a` as opposed to `{r,g,b}, a`).  
-`shiftOrigin(x, y)`: Moves the origin of the object while not moving the object itself.  
+`setPosition(x, y)`, `setSize(width, height)`, `setScale(x, y)`, `setColor(r, g, b, a)`, `setParallax(x, y)`, `setCutout(left, top, right, bottom)`: Functions used to set multiple values at once.  
+`setOrigin(x, y)`, `setScaleOrigin(x, y)`, `setRotationOrigin(x, y)`: Sets the origin values to the specified `x` and `y` values, and sets the associated `origin_exact` variable to false.  
+`setOriginExact(x, y)`, `setScaleOriginExact(x, y)`, `setRotationOriginExact(x, y)`: Sets the origin values to the specified `x` and `y` values, and sets the associated `origin_exact` variable to true.  
+`setSpeed(x, y)`: If `x` and `y` are defined, set the object's `physics.speed_x` and `physics.speed_y` values to `x` and `y` respectively; if only `x` is defined, set the object's `physics.speed` to `x`; and if no variables are defined, set all of the object's physics speed variables to 0.  
+`setHitbox(x, y, width, height)`: Sets the object's `collider` to a new Hitbox with the provided values. See [Collision](Objects#collision) below for more detail.  
 `setLayer(layer)`: Sets the layer of the object. Must be used instead of changing `layer` directly.  
-`getLayer()`: Gets the layer of the object.  
+`getPosition()`, `getSize()`, `getScale()`, `getColor()`, `getParallax()`, `getCutout()`, `getLayer()`: Functions used to get multiple values at once. Always returns each value individually, as opposed to a table of values (eg getColor() returns `r, g, b, a` as opposed to `{r,g,b}, a`).  
+`getOrigin()`, `getScaleOrigin()`, `getRotationOrigin()`: If the associated `origin_exact` is false, return the values as is; otherwise, returns values calculated from the exact origin values to get the relative proportional values.  
+`getOriginExact()`, `getScaleOriginExact()`, `getRotationOriginExact()`: If the associated `origin_exact` is true, return the values as is; otherwise, returns values calculates from the proportional origin values to get the relative pixel values.  
+`getSpeed()`: Returns `physics.speed` if it is defined, then `physics.speed_x` and `physics.speed_y` if those are defined and `physics.speed` isn't, then 0 otherwise.  
+`getHitbox()`: Returns the coordinates and dimensions of the object's Hitbox if it exists.  
+`shiftOrigin(x, y)`: Moves the origin of the object while not moving the object itself.  
 `fadeTo(target, speed, callback)`: Sets `fade_to`, `fade`, and `fade_callback` respectively for the object's `graphics` table.  
 `fadeOutAndRemove(speed)`: Sets `fade_to` to 0 and `fade` to the specified speed for the object's `graphics` table. When the object's alpha reaches 0, the object is removed.  
-`setHitbox(x, y, width, height)`: Sets the object's `collider` to a new Hitbox with the provided values. See [Collision](Objects#collision) below for more detail.  
-`getHitbox()`: Returns the coordinates and dimensions of the object's Hitbox if it exists.  
 `setScreenPos(x, y)`: Sets the object's position relative to the topleft of the screen.  
 `getScreenPos()`: Gets the object's position relative to the topleft of the screen.  
 `localToScreenPos(x, y)`: Gets the screen position of a point specified, relative to the object.  
@@ -72,10 +81,12 @@ _A note for screen position functions: the screen position accounts for the wind
 `getFX(id)`: Returns the specified visual effect from the object if it has it. `id` can either be a string, referring to an effect ID, or it can be an effect class (eg. `ColorMaskFX`), returning a visual effect that extends the specified class. See [Effects](Objects#effects) below for more detail.  
 `removeFX(id)`: Removes the specified visual effect from the object if it has it. `id` can either be a string, referring to an effect ID, or an effect instance. See [Effects](Objects#effects) below for more detail.  
 `remove()`: Removes the object.  
-`explode()`  
+`explode(x, y, dont_remove)`: `x` and `y` are positions relative to the object, and `dont_remove` is a boolean determining whether the object should be removed, defaulting to false.  
 `addChild(child)`: Makes the object the parent of the specified child.  
 `removeChild(child)`: Removes a child from an object.  
-`setParent(parent)`: Makes the object the child of the specified parent, and, if it had a parent previously, removes itself from that parent.
+`setParent(parent)`: Makes the object the child of the specified parent, and, if it had a parent previously, removes itself from that parent.  
+`isFullyActive()`: Returns whether the object and all of its parents are `active`.  
+`isFullyVisible()`: Returns whether the object and all of its parents are `visible`.  
 
 # Creating New Objects
 Kristal uses a class-based coding structure implementation in Lua, similar to languages like C#. To create a new instance of an existing class, you call that class's name like a function, passing in values matching what that class's Init function requires. For example, creating a new instance of an Object would be done with `Object(x, y, width, height)`. However, creating instances of just an Object is generally not helpful; instead, you'll generally want to make classes that _extend_ Object.
@@ -126,8 +137,10 @@ return MyObject
 ```
 
 Other overridable functions are:  
-`onAdd(parent)`: Called when the object is added as a child to a parent.  
-`onRemove(parent)`: Called when the object is no longer a child of a parent (either as a result of the object being removed via `remove()`, or as a result of its parent being changed via a new `addChild(object)` or `removeChild(object)`).
+`onAdd(parent)`: Called when the object is added as a child to a parent. `parent` is the Object instance that the object is being parented to.  
+`onRemove(parent)`: Called when the object is no longer a child of a parent (either as a result of the object being removed via `remove()`, or as a result of its parent being changed via a new `addChild(object)` or `removeChild(object)`). `parent` is the Object instance that the object is being removed from.  
+`onAddToStage(stage)`: Called when the object or any of its parents are added to a stage. `stage` is the Stage object that the object or its parents are parented to.  
+`onRemoveFromStage(stage)`: Called when the object or any of its parents stop being parented to a stage. `stage` is the Stage object that the object or its parents are being removed from.  
 
 # Extra Notes
 Sometimes, extending classes will not work with the normal method of passing in the class itself. Circumstances like global variables not being created for a class, or indeterminate loading order of class files, can cause this. To extend a class from these circumstances, you'll want to pass the file path, relative to the current base folder for the class file, of the class you want to extend. For example, if you want an Object file to extend an object located at `scripts/objects/ZObject.lua`, you would call `Class("ZObject")`, since you can't guarantee that ZObject would load first.
