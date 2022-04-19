@@ -1,4 +1,4 @@
-*Relevant files: [actorsprite.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/actorsprite.lua)*
+*Relevant files: [actor.lua](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/common/data/actor.lua), [actorsprite.lua](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/common/actorsprite.lua)*
 
 # Making an Actor
 An Actor is a class used to define complex animation data for sprites. Party members, NPCs, and enemies all require actors to be defined for their sprites.
