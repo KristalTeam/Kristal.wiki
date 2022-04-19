@@ -38,6 +38,7 @@ Cutscenes have several variables and functions available to them, as well as spe
 `resume()`: Resumes the cutscene if it was paused.  
 `after(func, replace)`: Defines a callback to be called when the cutscene ends, adding onto previously defined callbacks. If `replace` is true, however, it will remove all previously defined callbacks.  
 `endCutscene()`: Ends the cutscene.  
+`gotoCutscene(group, id, ...)`: Ends the current cutscene and starts a new one. See [Starting Cutscenes[(Cutscenes#starting-cutscenes) below for how to provide the arguments.  
 
 ### Overworld
 
