@@ -20,7 +20,7 @@ The following is a list of all variables and functions that objects can use. Eve
 `origin_exact`: A boolean determining whether the object's origin values should be measured in pixels instead of a proportion. False by default.  
 `scale_origin_x`, `scale_origin_y`, `scale_origin_exact`, `rotation_origin_x`, `rotation_origin_y`, `rotation_origin_exact`: Same rules as `origin_x`, `origin_y`, and `origin_exact`, affecting where scaling and rotation originates from.  
 `parallax_x`, `parallax_y`: Numbers between 0 and 1 usually, representing how much the object will be moved when the camera moves. 0 means the object is unaffected by camera movement, and will stay in the same position on-screen regardless of it, and 1 means it will move along with the camera. By default, it is 1.  
-`cutout_left`, `cutout_top`, `cutout_right`, `cutout_bottom`: Determines a visual cut from the object if specified, in number of pixels. For example, if `cutout_top` is 5, then the object will have the top 5px of its rendering cut off.  
+`cutout_left`, `cutout_top`, `cutout_right`, `cutout_bottom`: Determines a visual cut from the object if specified, in number of pixels. For example, if `cutout_top` is 5, then the object will have the top 5px of its rendering cut off. Note that these variables will not work properly if the object is rotated.  
 `physics`: A table of values that will be automatically used to move the object when it updates. All values are 0 by default. The values that can be defined in it are:  
 * `speed_x`, `speed_y`: How many pixels the object will move horizontally and vertically per frame at 30fps.  
 * `speed`: How many pixels the object will move in `direction` per frame at 30fps.  
