@@ -1,7 +1,7 @@
 *Relevant files: [item.lua](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/common/data/item.lua), [spell.lua](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/common/data/spell.lua), [inventory.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/inventory.lua)*
 
 # Types of Items
-There are multiple kinds of items available to make in Kristal. These types are `armor`, `weapon`, `item`, and `key`, and their files go in `scripts/data/items/[type]`, with `[type]` being one of the four mentioned. All items are created by extending the global `Item` class.
+There are multiple kinds of items available to make in Kristal. These types are `armor`, `weapon`, `item`, and `key`, and their files go in `scripts/data/items`. All items are created by extending the global `Item` class.
 
 The following variables can be defined when creating the item:
 
