@@ -26,7 +26,7 @@ The following variables can be defined when creating the item:
 
 In order for items (particularly consumables) to perform actions, functions must be overridden so they have behavior that gets run at certain events. All functions that occur during battles for items have the arguments `user` and `target`. `user` is the PartyBattler that is using the item, and `target` will be either a PartyBattler, an EnemyBattler, or `nil`, depending on what the item's `target` is. (Note that PartyBattler is not the same as PartyMember; the [Battlers page](Battlers-and-Enemy-Creation#partybattlers-and-enemybattlers) clarifies the difference between these.) The functions that are available for being called and overridden are:
 
-`getName()`, `getDescription()`, `getBattleDescription()`, `getBuyPrice()`, `getSellPrice()`, `getStatBonuses()`, `getBonusName()`, `getBonusIcon()`, `getReactions()`, `isSellable(): Called to retrieve values. By default, returns their respective values.  
+`getName()`, `getDescription()`, `getBattleDescription()`, `getBuyPrice()`, `getSellPrice()`, `getStatBonuses()`, `getBonusName()`, `getBonusIcon()`, `getReactions()`, `isSellable()`: Called to retrieve values. By default, returns their respective values.  
 `getShopDescription()`: Called to retrieve the item's shop description. By default, it returns a string combining the type of item it is, and its `shop` variable.  
 `hasResultItem()`: Returns whether the item has `result_item` defined.  
 `createResultItem()`: Returns a new Item instance based on `result_item`.  
