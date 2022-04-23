@@ -13,7 +13,9 @@ Once this is done, you'll need to either create a new tileset or use an existing
 
 ![](https://raw.githubusercontent.com/SylviBlossom/kristal/main/docs/overworld/tiled_tileset_settings.png)
 
-After clicking Save As, it will prompt you to save your tileset. Tilesets should be saved to `scripts/world/tilesets`. When making future rooms, instead of making a new tileset, you can use tilesets you've already made by going to Map -> Add External Tileset. You can have multiple tilesets for one room by repeating the above process for making or adding a tileset. 
+After clicking Save As, it will prompt you to save your tileset. Tilesets should be saved to `scripts/world/tilesets`. Additionally, make sure to export the tileset too, through File -> Export, and export a .lua file with the same name as the tileset file in `scripts/world/tilesets` as well.
+
+When making future rooms, instead of making a new tileset for each room, you can use tilesets you've already made by going to Map -> Add External Tileset. You can also have multiple tilesets for one room by repeating the above process for making or adding a tileset. 
 
 ## Step 2: Room Layout
 Using the tileset(s) made before, construct the room however you like. The Stamp Brush tool (B) is the recommended tool to use for painting tiles.
