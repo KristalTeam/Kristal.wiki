@@ -124,7 +124,7 @@ WorldBullets have many variables and functions that should be used to define inf
 `remove_offscreen`: Whether the bullet will remove itself when it goes offscreen (defaults to true).  
 `battle_fade`: Whether the bullet's opacity fades out when the battle area is exited (defaults to true).  
 `world`: Refers to the current World instance. Is defined when it's added to a parent, if the parent is a World instance.  
-`setSprite(texture, speed, loop, on_finished)`: Sets the sprite of the bullet, automatically setting its origin to 0.5, 0.5 and its scale to 2, as these are the settings for most Deltarune bullets. `speed`, `loop`, and `on_finished` will be passed into the [sprite's](Asset-Management#sprites-and-the-sprite-object) `play()` function.  
+`setSprite(texture, speed, loop, on_finished)`: Sets the sprite of the bullet, and sets the bullet's `width` and `height` to the image's dimensions. `speed`, `loop`, and `on_finished` will be passed into the [sprite's](Asset-Management#sprites-and-the-sprite-object) `play()` function.  
 `isBullet(id)`: Returns whether the bullet either is the bullet with the specified ID, or extends it.
 
 Additionally, if you make an extension of WorldBullet in `scripts/world/bullets`, there exists a few functions that can be overridden to define extra functionality if desired:
