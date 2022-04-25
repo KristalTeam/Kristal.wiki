@@ -23,6 +23,7 @@
 
 ## [**Asset Management**](Asset-Management)
 [Sprites and the Sprite object](Asset-Management#sprites-and-the-sprite-object)  
+[Custom fonts](Asset-Management#custom-fonts)  
 [Sounds and music](Asset-Management#sounds-and-music)  
 
 ## [**Utilities and Debugging**](Utilities-and-Debugging)
