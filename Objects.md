@@ -40,7 +40,8 @@ The following is a list of all variables and functions that objects can use. Eve
 * `remove_shrunk`: If set to true, the object will be removed if its scale becomes 0 or negative.  
 * `spin`: How much the object's `rotation` will change per frame at 30fps.  
 
-`layer`: Number representing the order the object will be rendered and updated in. The higher this number is, the later it will render and update (appearing in front of and updating after objects with lower layer values). Should only be changed directly before it's added to a parent; for changing layer after being added to a parent, see `setLayer()` below in [Functions](Objects#Functions). A list of common layer values for objects can be found in the [global variables list](Utilities-and-Debugging#global-variables).  
+`timescale`: A number that the object's updating will be multiplied by.  
+`layer`: A number representing the order the object will be rendered and updated in. The higher this number is, the later it will render and update (appearing in front of and updating after objects with lower layer values). Should only be changed directly before it's added to a parent; for changing layer after being added to a parent, see `setLayer()` below in [Functions](Objects#Functions). A list of common layer values for objects can be found in the [global variables list](Utilities-and-Debugging#global-variables).  
 `collider`: Specifies how other objects collide with this object. See [Collision](Objects#collision) below for more detail.  
 `collidable`: Determines whether other objects can collide with this object. See [Collision](Objects#collision) below for more detail.  
 `active`: Whether the object updates.  
@@ -67,6 +68,8 @@ All functions for objects require that you pass the object into them. While this
 `shiftOrigin(x, y)`: Moves the origin of the object while not moving the object itself.  
 `fadeTo(target, speed, callback)`: Sets `fade_to`, `fade`, and `fade_callback` respectively for the object's `graphics` table.  
 `fadeOutAndRemove(speed)`: Sets `fade_to` to 0 and `fade` to the specified speed for the object's `graphics` table. When the object's alpha reaches 0, the object is removed.  
+`slideTo(x, y, time, ease, after)`, `slideTo(marker, time, ease, after)`: Moves the object to the specified position over a period of time. `x` and `y` are coordinates to move to, or `marker` is a [marker name](https://github.com/KristalTeam/Kristal/wiki/Overworld#markers) to move to the position of; `time` is the amount of time, in seconds, it will take to move to the destination, `ease` is an optional string defining the [ease type](https://hump.readthedocs.io/en/latest/timer.html#tweening-methods) to use for the movement, and `after` is an optional function that will be called once the object reaches its destination.  
+`slideToSpeed(x, y, speed, after)`, `slideToSpeed(marker, speed, after)`: Moves the object to the specified position by the specified speed. `x` and `y` are coordinates to move to, or `marker` is a [marker name](https://github.com/KristalTeam/Kristal/wiki/Overworld#markers) to move to the position of; `speed` is a number referring to how fast the object will approach its destination in pixels per frame at 30fps, and `after` is an optional function that will be called once the object reaches its destination.  
 `setScreenPos(x, y)`: Sets the object's position relative to the topleft of the screen.  
 `getScreenPos()`: Gets the object's position relative to the topleft of the screen.  
 `localToScreenPos(x, y)`: Gets the screen position of a point specified, relative to the object.  
@@ -112,14 +115,14 @@ function MyObject:init(x, y, width, height)
 end
 
 -- Called every frame by this object's parent
-function MyObject:update(dt)
+function MyObject:update()
   -- Update code goes here, like moving the object
 
   -- We're overriding Object:update, so again, we can call the original using 'super'
   -- This calls update on all this object's children, so place it where you want!
-  super:update(self, dt)
-  -- By default, update() also handles moving the object by its speed_x and speed_y,
-  -- and making its alpha approach its target_fade (calling fade_callback when reached)
+  super:update(self)
+  -- By default, update() also handles changing the object based on its 'physics'
+  -- and 'graphics' tables
 end
 
 -- Called every frame too, during rendering
@@ -166,7 +169,9 @@ However, it is worth noting that children of an object cannot render above objec
 Common objects to be parents are:
 * `Game.world` for objects in the overworld. Its position will be relative to the topleft of the room the player is in.  
 * `Game.battle` for objects in battle. Its position will be relative to the topleft of the screen.  
-* `Game.stage` for miscellaneous objects outside of either battles or overworld. It is always present, and it's what `Game.world` and `Game.battle` are parented to. Its position will be relative to the topleft of the screen.
+* `Game.shop` for objects in shops. Its position will be relative to the topleft of the screen.  
+* `Game.stage` for miscellaneous objects that should be parented higher than in those (eg. when making an object that should persist from the overworld into a battle). It is always present, and it's what the previous objects are parented to. Its position will be relative to the topleft of the screen.  
+* `Kristal.stage` for objects that should persist into the main menu. Use carefully.  
 
 # Collision
 Objects can use Colliders to check whether they collide with each other. Colliders themselves are not objects, however, and thus, don't need to be added as a child to other objects. To set an object's collider, you only need the following code:
@@ -219,6 +224,6 @@ The following variables should be defined in the `init` function of the DrawFX:
 
 Additionally, the following functions can be overridden:
 
-`update(dt)`: Called every frame.  
+`update()`: Called every frame.  
 `draw(texture, object)`: Responsible for drawing the object with the effect desired. `texture` is a [Canvas](https://love2d.org/wiki/Canvas) of the object at its current draw state, and `object` is the instance of the object being drawn. This function must call `love.graphics.drawCanvas(texture)`, otherwise the object will not be drawn.  
 `isActive()`: Returns whether the DrawFX should be rendered. Returns `active` by default.  
