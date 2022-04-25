@@ -48,6 +48,7 @@ Cutscenes have several variables and functions available to them, as well as spe
 `camera_target`: A table of 2 values, referring to the position the camera should be panning to. Should not be set directly, see `panTo()` below.  
 
 `getCharacter(id, index)`: Returns a [Character](World-Objects#characters) that has an actor with the specified ID. `id` is a string referring to an actor ID that the character uses, and `index` is an optional number that will specify which instance of the character to return (eg. if there are 3 Ralseis in the room and you call `cutscene:getCharacter("ralsei", 2)`, it will return the second Ralsei).  
+`getEvent(id)`, `getEvents(id)`: See [`Map:getEvent()` and `Map:getEvents()`](Overworld#the-map-class).  
 `getMarker(name)`: Returns the position of the marker with the specified name. See [Overworld](Overworld#markers) for more details.  
 `detachFollowers()`: Makes followers stop following the party leader.  
 `attachFollowers(return_speed)`: Makes followers start following the party leader. `return_speed` is a number defining how fast the followers should walk to their intended position. Returns a function to wait until the followers reach their intended positions.  
@@ -55,18 +56,21 @@ Cutscenes have several variables and functions available to them, as well as spe
 `alignFollowers(facing, x, y, dist)`: Makes the followers' intended positions be behind the party leader, in a line. `facing` is what direction the line should consider the party leader to be facing (eg. `right` will make the followers line up to the left of the party leader), `x` and `y` will offset the line by the specified values, and `dist` is how far behind the line should be behind the party leader.  
 `interpolateFollowers()`: Adds the followers' current position to their movement history. If followers are moved by a cutscene, remember to call this at the end, otherwise they will warp back to their old position when the party leader walks.  
 `resetSprites()`: Resets the sprites of all party members.  
-`resetSprite(chara)`: Resets the sprite of the specified character, where `chara` is either a string referring to a party member ID, or a Character instance.  
-`look(chara, dir)`: Makes the character face in the direction specified.  
-`walkTo(chara, x, y, speed, facing)`: Makes the character walk towards the specified coordinates. Returns a function to wait until the character reaches their intended position.  
-`setSprite(chara, sprite, speed)`: Sets the character's sprite to the specified path. If `speed` is defined, play the sprite's animation (automatically looping).  
+`resetSprite(chara)`: Resets the sprite of the specified character, where `chara` is either a string referring to the actor ID of a character, or a Character instance.  
+`look(chara, dir)`: Makes the character face in the direction specified. `chara` is either a string referring to the actor ID of a character or a Character instance, and `dir` is a string defining the direction to face.  
+`walkTo(chara, x, y, time, facing, keep_facing)`, `walkTo(chara, marker, time, facing, keep_facing)`: Makes the character walk towards the specified coordinates. `chara` is either a string referring to the actor ID of a character or a Character instance, `x` and `y` or `marker` define the intended position to approach, `time` is the amount of seconds it should take for the character to reach the specified position, `facing` is an optional string defining the direction they should face when they reach the destination, and `keep_facing` is an optional boolean determining whether the character should maintain their current facing direction while walking. Returns a function that waits until the character reaches its destination.  
+`walkToSpeed(chara, x, y, speed, facing, keep_facing)`, `walkToSpeed(chara, marker, speed, facing, keep_facing)`: Makes the character walk to the specified position at a specific speed. `chara` is either a string referring to the actor ID of a character or a Character instance, `x` and `y` or `marker` define the intended position to approach, `speed` is the speed in pixels per frame at 30fps the character should walk, `facing` is an optional string defining the direction they should face when they reach the destination, and `keep_facing` is an optional boolean determining whether the character should maintain their current facing direction while walking. Returns a function that waits until the character reaches its destination.  
+`setSprite(chara, sprite, speed)`: Sets the character's sprite to the specified path. `chara` is either a string referring to the actor ID of a character or a Character instance, `sprite` is the sprite path to set the sprite to (relative to the character's actor's `path`), and `speed` is an optional number that, if defined, will play the sprite at the specified speed (automatically looping).  
 `setAnimation(chara, anim)`: Sets the character's sprite to the specified animation (see `setAnimation()` for [sprites](Asset-Management#sprites-and-the-sprite-object) for detail about the animation argument). Returns a function that waits until the animation is finished, if it doesn't loop.  
 `spin(chara, speed)`: Spins the character.  
-`slideTo(chara, x, y, speed)`: Moves the character to the specified coordinates without changing facing direction. `speed` is an optional number defining how fast the character will move. Returns a function that waits until the character reaches their intended position.  
+`slideTo(obj, x, y, time, ease)`, `slideTo(obj, marker, time, ease)`: Moves an object to the specified position over a period of time. `time` is a number defining the amount of time the movement will take, and `ease` is an optional string defining the [ease type](https://hump.readthedocs.io/en/latest/timer.html#tweening-methods) to use for the movement. Returns a function that waits until the object reaches its destination.  
+`slideToSpeed(obj, x, y, speed)`, `slideToSpeed(obj, marker, speed)`: Moves an object to the specified position at a specific speed. `speed` is a number referring to how fast the object will approach its destination in pixels per frame at 30fps. Returns a function that waits until the object reaches its destination.  
+`jumpTo(chara, ...)`: Makes a character jump. `chara` is either a string referring to the actor ID of a character or a Character instance, and `...` correlates to the arguments for the Character's `jumpTo()` function (see [Characters](World-Objects#characters) for more detail). Returns a function that waits until the character finishes jumping.  
 `shakeCharacter(chara, x, y)`: Shakes the character. Returns a function that waits until the character stops shaking.  
 `shakeCamera(x, y)`: Shakes the camera. Returns a function that waits until the camera stops shaking.  
 `detachCamera()`: Makes the camera stop following the party leader.  
 `attachCamera(time)`: Makes the camera reattach to the party leader, panning to them. `time` is the number of seconds it will take for the camera to pan. Returns a function that waits until the camera finishes panning.  
-`attackCameraImmediate()`: Immediately attaches the camera to follow the party leader.  
+`attachCameraImmediate()`: Immediately attaches the camera to follow the party leader.  
 `panTo(...)`: Pans the camera. The function takes multiple possible kinds of arguments:
 * If the first two arguments are numbers, it will pan to the specified coordinates.  
 * If the first argument is a string, it will pan to a marker with that name.  
@@ -74,6 +78,7 @@ Cutscenes have several variables and functions available to them, as well as spe
 
 The argument after the previously used arguments refers to the time it will take for the camera to pan to its target, and the argument after that will be a function that gets called when the camera reaches its destination. Returns a function that will wait until the camera reaches its destination.  
 `setSpeaker(actor)`: Sets the specified actor to be the current speaker, used for textboxes. `actor` can refer to either an actor ID, a Character instance, or an actor's data.  
+`setTextboxTop(top)`: Sets whether textboxes should appear at the top of the screen or not, overriding the default behavior.  
 `text(text, portrait, actor, options)`: Creates a textbox, and automatically pauses the cutscene until the textbox has been advanced. `portrait` is an optional string referring to the face sprite used for the textbox, relative to either the current speaker's portrait path (if it has one defined in its actor) or `assets/sprites/face`, `actor` defines the actor that is speaking (overriding `setSpeaker()` if defined), and `options` is a table of extra information the textbox uses. `options` can contain the following fields:
 * `top`: If true, makes the textbox spawn at the top of the screen.  
 * `x`, `y`: If there's a portrait, `x` and `y` will offset the portrait's coordinates.  
@@ -108,7 +113,8 @@ The argument after the previously used arguments refers to the time it will take
 `resetSprites()`: Resets the sprites of all party members and enemies.  
 `setSprite(chara, sprite, speed)`: Sets the character's sprite to the specified path. `chara` is either a string referring to a party member or enemy ID, or a PartyBattler or EnemyBattler instance.  
 `setAnimation(chara, anim)`: Sets the battler's sprite to the specified animation (see `setAnimation()` for [sprites](Asset-Management#sprites-and-the-sprite-object) for detail about the animation argument). Returns a function that waits until the animation is finished, if it doesn't loop.  
-`moveTo(chara, x, y, speed)`: Moves the battler to the specified position. Returns a function that waits until the battler reaches their intended position.  
+`moveTo(battler, x, y, speed)`: Moves the battler to the specified position at a specific speed. `chara` is either a string referring to a party member or enemy ID, or a Battler instance, `x` and `y` are coordinates relative to the topleft of the screen, and `speed` is how fast the battler should move. Returns a function that waits until the battler reaches their intended position.  
+`slideTo(obj, x, y, time, ease)`: Moves the object to the specified position over a period of time. `x` and `y` are coordinates relative to the topleft of the screen, `time` is a number defining the amount of time the movement will take, and `ease` is an optional string defining the [ease type](https://hump.readthedocs.io/en/latest/timer.html#tweening-methods) to use for the movement. Returns a function that waits until the object reaches its intended position.  
 `shakeCharacter(chara, x, y)`: Shakes the battler. Returns a function that waits until the character stops shaking.  
 `shakeCamera(shake)`: Shakes the camera. Returns a function that waits until the camera stops shaking.  
 `setSpeaker(actor)`: Sets the specified actor to be the current speaker, used for textboxes (not for enemy dialogue).  
@@ -174,6 +180,8 @@ When creating a Text or DialogueText object, there are many variables and functi
 `canvas`: The [canvas](https://love2d.org/wiki/Canvas) being used to draw the text.  
 `timer`: A number that increases by 1 every frame at 30fps.  
 `text`: The string that the text was given.  
+`sprites`: A table of sprites spawned by the `image` modifier (see [Text modifiers](Cutscene#in-text-modifiers) below for more detail).  
+`autowrap`: Whether the text should automatically create newlines for the provided string. Defaults to true.  
 `draw_every_frame`: Whether the text should be drawn every frame, or if its canvas should be used instead. True if the text has a modifier that updates over time (such as when the text is shaking), but false otherwise for optimization purposes.  
 `state`: A table of values that the text uses to determine what the text should look like at each character. Commands usually function by changing a variable in `state`. The following is a list of values defined in `state`:  
 * `color`: A table of 4 values representing RGBA.  
@@ -224,7 +232,9 @@ The following is a list of all modifiers available when defining [text](Cutscene
 * `dark_menu`: Text with a dark purple shadow effect.  
 * `GONER`: Text with a glowy outline.  
 
+`font`: The name of the font for the text to use, relative to `assets/fonts`. Kristal implements the fonts `main`, `main_mono`, `main_mono_big`, `main_mono_small`, `plain`, `small`, `smallnumbers`, `bignumbers`, `console`, and `goldnumbers`. See [Fonts](Asset-Management#custom fonts) for more detail. If a second argument is defined, it will define the font size of the text.  
 `shake`: Makes the text shake. The argument is the intensity of the shaking.  
+`image`: Spawns a sprite at the position of the modifier. Takes up to 6 arguments: the sprite path of the image, relative to `assets/sprites`; the x and y offset of the image in pixels (defaulting to 0); the x and y scale of the image (defaulting to 1); and the speed the sprite should play at if it's a series of images (defaulting to 1/15).  
 
 ### DialogueText
 
