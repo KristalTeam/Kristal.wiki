@@ -39,7 +39,7 @@
 
 ## [**Party Members**](Party-Members)
 [Creating a party member](Party-Members#creating-a-party-member)  
-[Using functions](Party-Members#using-functions)  
+[Using and overriding functions](Party-Members#using-and-overriding-functions)  
 
 ## [**Items and Spells**](Items-and-Spells)
 [Types of Items](Items-and-Spells#types-of-items)  
@@ -74,7 +74,7 @@
 ## [**Encounters**](Encounters)
 [Making an encounter](Encounters#making-an-encounter)  
 [Game.battle functions](Encounters#gamebattle-functions)  
-[Battle states](Encounters#battle-states)  
+[Battle and PartyBattler states](Encounters#battle-and-partybattler-states)  
 
 ## [**Battlers and Enemy Creation**](Battlers-and-Enemy-Creation)
 [PartyBattlers and EnemyBattlers](Battlers-and-Enemy-Creation#partybattlers-and-enemybattlers)  
