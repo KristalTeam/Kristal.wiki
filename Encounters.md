@@ -38,7 +38,7 @@ Additionally, the following functions can be overridden (though it is not necess
 `onBattleEnd()`: Called when the battle ends.  
 `onTurnStart()`: Called when the player's turn starts.  
 `onTurnEnd()`: Called when the player has finished a turn.  
-`update(dt)`: Called every frame.  
+`update()`: Called every frame.  
 `drawBackground(fade)`: Called every frame, before anything has rendered. `fade` is a value between 0 and 1, representing the opacity of the background as it fades in from the overworld.  
 `draw(fade)`: Called every frame, after everything else has rendered. `fade` is a value between 0 and 1, equivalent to the opacity of the background.  
 `getEncounterText()`: Returns a string to set the encounter message as at the start of a turn. By default, this function randomly selects an enemy from the encounter and returns the result of their `getEncounterText()`.  
