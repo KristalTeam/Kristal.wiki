@@ -1,7 +1,7 @@
 *Relevant files: [item.lua](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/common/data/item.lua), [spell.lua](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/common/data/spell.lua), [inventory.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/inventory.lua)*
 
 # Types of Items
-There are multiple kinds of items available to make in Kristal. These types are `armor`, `weapon`, `item`, and `key`, and their files go in `scripts/data/items`. All items are created by extending the global `Item` class.
+There are multiple kinds of items available to make in Kristal. These types are `armor`, `weapon`, `item`, and `key`, and their files go in `scripts/data/items`. All dark world items are created by extending the global `Item` class, but light world equipment should be made by extending `LightEquipItem` instead (although they share all the same variables and functions).
 
 The following variables can be defined when creating the item:
 
@@ -23,49 +23,57 @@ The following variables can be defined when creating the item:
 `bonus_icon`: The sprite path used for the bonus name's icon.  
 `can_equip`: A table of values, with indexes referring to party member IDs, and values being a boolean determining whether the party member can equip it. For armors, this defaults to true for every party member; for weapons, this defaults to false for every party member.  
 `reactions`: A table of values, with indexes referring to party member IDs, and values being either a string, or another table. When it's a string, the associated party member will display this dialogue when given the item. When it's a table, the table must follow the same format as this table, with indexes being party IDs; when the associated party member is given the item, each party member will display their dialogue from this table.  
+`dark_item`: An optional string used by light world items to convert them into their dark counterpart upon entering a dark world.  
 
 In order for items (particularly consumables) to perform actions, functions must be overridden so they have behavior that gets run at certain events. All functions that occur during battles for items have the arguments `user` and `target`. `user` is the PartyBattler that is using the item, and `target` will be either a PartyBattler, an EnemyBattler, or `nil`, depending on what the item's `target` is. (Note that PartyBattler is not the same as PartyMember; the [Battlers page](Battlers-and-Enemy-Creation#partybattlers-and-enemybattlers) clarifies the difference between these.) The functions that are available for being called and overridden are:
 
-`getName()`, `getDescription()`, `getBattleDescription()`, `getBuyPrice()`, `getSellPrice()`, `getStatBonuses()`, `getBonusName()`, `getBonusIcon()`, `getReactions()`, `isSellable()`: Called to retrieve values. By default, returns their respective values.  
+`getName()`, `getDescription()`, `getBattleDescription()`, `getBuyPrice()`, `getSellPrice()`, `getStatBonuses()`, `getBonusName()`, `getBonusIcon()`, `getReactions()`, `isSellable()`, `getCheck()`: Called to retrieve values. By default, returns their respective values.  
 `getShopDescription()`: Called to retrieve the item's shop description. By default, it returns a string combining the type of item it is, and its `shop` variable.  
 `hasResultItem()`: Returns whether the item has `result_item` defined.  
 `createResultItem()`: Returns a new Item instance based on `result_item`.  
+`onEquip(character)`: Called when the item is equipped to a party member. `character` refers to a PartyMember instance, since this function is called in the overworld.  
+`onCheck()`: Called when the INFO option is selected on the item in the light world. By default, shows text displaying `getName()` and `getCheck()`.  
+`onToss()`: Called when the DROP option is selected on the item in the light world. If this function returns false, the item will not be dropped. By default, shows random text about dropping the item, and returns true.  
+`onWorldUse(character)`: Called when the item is consumed in the overworld.  
 `onBattleUse(user, target)`: Called when the item is consumed in battle.  
 `onBattleSelect(user, target)`: Called when the item is selected for use in battle.  
 `onBattleDeselect(user, target)`: Called when the item selection is undone in battle.  
 `onWorldUpdate(chara, dt)`: Called every frame during overworld gameplay, if the item is equipped to a party member. `chara` is the [Character](World-Objects#characters) instance that has the item equipped, and `dt` is the amount of time since the last update.  
 `onBattleUpdate(battler, dt)`: Called every frame during battle gameplay, if the item is equipped to a party member. `battler` is the [PartyBattler](Battlers-and-Enemy-Creation#partybattlers-and-enemybattlers) instance that has the item equipped, and `dt` is the amount of time since the last update.  
 `getBattleText(user, target)`: Returns a string used when the item is consumed in battle.  
-`onEquip(character)`: Called when the item is equipped to a party member. `character` refers to a PartyMember instance, since this function is called in the overworld.  
-`onWorldUse(character)`: Called when the item is consumed in the overworld.  
 `applyGoldBonus(gold)`: Returns how much gold the party will earn from a battle, taking in the current amount they'll receive as an argument. Useful if items affect how much gold the party should receive.  
 `canEquip(chara, slot_type, slot_index)`: Whether the specified party member is able to equip the item. `chara` is the [PartyMember](Party-Members) instance that is attempting to equip the item, `slot_type` is a string referring to the type of item it is, and `slot_index` is a number referring to the slot the item is being applied to. This function is sometimes called without `slot_type` or `slot_index` being passed in. By default, if the item is an armor, it will return true for all party members that do not specify otherwise; if the item is a weapon, it will return false for all party members unless specified otherwise.  
 `getReaction(user, reactor)`: Returns the reaction a party member will have to another party member using an item. `user` is the ID of the party member using the item, and `reactor` is the ID of the party member that is reacting. By default, returns a string based on `getReactions()`.  
 `getTypeName()`: Returns a string describing the type of the item. By default, it returns `Item`, `Key Item`, `Weapon`, or `Armor` if its type is one of those four, or `Unknown` otherwise.  
+`convertToLight(inventory)`: Returns whether the item should be converted to a new item upon entering the light world, or if it should be added to the Ball of Junk. `inventory` is the Inventory instance that will be used for the light world. If this function returns false, the item will be added to the Ball of Junk; if it returns true, the item will not be added to the Ball of Junk, and the item will not be readded upon reentering a dark world (useful if you need to add the item to the light world inventory manually); and if it returns either an Item instance or an Item ID, the specified item will be added to the light world inventory, and will convert back to its normal form upon reentering a dark world. By default, it returns false, adding the item to the Ball of Junk.  
+`convertToDark(inventory)`: Returns whether the item should be converted to a new item upon entering a dark world. `inventory` is the Inventory instance that will be used for the dark world. If this function returns either an Item instance or an Item ID, the specified item will be added to its corresponding storage; otherwise, no item will be automatically added. By default, if the item was formerly a dark world item, it will return that item; otherwise, it returns false.  
 `setFlag(flag, value)`: Sets a save data flag for the item to the specified value.  
 `addFlag(flag, amount)`: Adds to the value stored to the specific flag.  
 `getFlag(flag, default)`: Gets a save data flag for the item, returning `default` if the flag doesn't exist.  
 
-Additionally, there exists an extension of `Item` called `HealItem`. This functions the same as `Item`, but has an extra variable called `heal_amount` that heals the target of the item by that amount of health. Useful as shorthand for making healing consumables.
+Additionally, there are extensions of `Item` that can be used: `HealItem`, `TensionItem`, and `LightEquipItem`. HealItems and TensionItems are convenient Item extensions that exist to make creating healing items simple, and LightEquipItems are items that can be extended to create equippable items to be used in the light world. The following defines the variables and functions useful for each:
 
-# Default Items
+### HealItem
 
-Kristal has implemented many of Deltarune's items as items available for any mod to use. These item IDs are globally available, and can be used by anything that refers to items:
+`heal_amount`: The amount the party member should be healed by upon using the item.  
+`world_heal_amount`: An optional number defining the amount of health healed when used in the overworld.  
+`battle_heal_amount`: An optional number defining the amount of health healed when used during battles.  
+`heal_amounts`: An optional table of values, with each index referring to the ID of a [party member](Party-Members) and each value defining how much health that party member should be healed by upon using the item.  
+`world_heal_amounts`: An optional table of values, defining the amount of health a party member will be healed by when used in the overworld.  
+`battle_heal_amounts`: An optional table of values, defining the amount of health a party member will be healed by when used during battles.  
+`getHealAmount(id)`: Returns the amount the specified party member should be healed. `id` is a string referring to a party member ID. By default, returns the value defined in `heal_amounts` for the specified party member if it exists, and `heal_amount` otherwise.  
+`getWorldHealAmount(id)`: Returns the amount the specified party member should be healed when the item is used in the overworld. By default, returns the value defined in `world_heal_amounts` for the specified party member if it exists, then `world_heal_amount` if it is defined, then `getHealAmount()` otherwise.  
+`getBattleHealAmount(id)`: Returns the amount the specified party member should be healed when the item is used during battles. By default, returns the value defined in `battle_heal_amounts` for the specified party member if it exists, then `battle_heal_amount` if it is defined, then `getHealAmount()` otherwise.  
 
-### Items
-`dark_candy`, `darkburger`, `dd_burger`, `glowshard`, `manual`, `revivemint`, `tensionbit`
+### TensionItem
 
-### Key items
-`cell_phone`
+`tp_amount`: The TP percentage the player should receive when the item is consumed during battles.
+`getTensionAmount()`: Returns the TP percentage the player should receive when the item is consumed during battles. By default, returns `tp_amount`.  
 
-### Weapons
-`mane_ax`, `red_scarf`, `snow_ring`, `wood_blade`
-
-### Armors
-`amber_card`, `royal_pin`, `silver_watch`
+Kristal implements nearly all items from Deltarune by default: you can see which items exist in [Kristal's `data/items` folder](https://github.com/KristalTeam/Kristal/tree/main/data/items), and can use them the same way you'd use custom items.  
 
 # Inventory
-The Inventory is a class that keeps track of all items the party has for a save file. `Game.inventory` is a global reference to the current save file's inventory, and the default inventory of a mod can be set in the [mod.json](Mod-Information#modjson-and-modlua). Inventory has 5 tables, called "storages", by default: `items`, `key_items`, `weapons`, `armors`, and `storage`. The first 4 contain their respective items, and `storage` is an extra table where consumable items will go if the `items` storage is full.  
+The Inventory is a class that keeps track of all items the party has for a save file. `Game.inventory` is a global reference to the current inventory being used (either a dark world inventory or a light world one), and the default dark world inventory of a mod can be set in the [mod.json](Mod-Information#modjson-and-modlua). Inventory has 5 tables, called "storages", by default: `items`, `key_items`, `weapons`, `armors`, and `storage`. The first 4 contain their respective items, and `storage` is an extra table where consumable items will go if the `items` storage is full.  
 
 Inventory has the following variables and functions available for usage:
 
