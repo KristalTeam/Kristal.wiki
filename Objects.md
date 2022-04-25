@@ -63,6 +63,7 @@ All functions for objects require that you pass the object into them. While this
 `getPosition()`, `getSize()`, `getScale()`, `getColor()`, `getParallax()`, `getCutout()`, `getLayer()`: Functions used to get multiple values at once. Always returns each value individually, as opposed to a table of values (eg getColor() returns `r, g, b, a` as opposed to `{r,g,b}, a`).  
 `getOrigin()`, `getScaleOrigin()`, `getRotationOrigin()`: If the associated `origin_exact` is false, return the values as is; otherwise, returns values calculated from the exact origin values to get the relative proportional values.  
 `getOriginExact()`, `getScaleOriginExact()`, `getRotationOriginExact()`: If the associated `origin_exact` is true, return the values as is; otherwise, returns values calculates from the proportional origin values to get the relative pixel values.  
+`setParallaxOrigin(x, y)`: Sets the object's parallax origin to the specified position, in pixels relative to its parent. Allows for accurately defining the starting position of an object's parallax.  
 `getSpeed()`: Returns `physics.speed` if it is defined, then `physics.speed_x` and `physics.speed_y` if those are defined and `physics.speed` isn't, then 0 otherwise.  
 `getHitbox()`: Returns the coordinates and dimensions of the object's Hitbox if it exists.  
 `shiftOrigin(x, y)`: Moves the origin of the object while not moving the object itself.  
