@@ -47,7 +47,7 @@ Cutscenes have several variables and functions available to them, as well as spe
 `choice`: Refers to the number of the last choice made in a Choicebox.  
 `camera_target`: A table of 2 values, referring to the position the camera should be panning to. Should not be set directly, see `panTo()` below.  
 
-`getCharacter(id, index)`: Returns a [Character](World-Objects#characters) that has an actor with the specified ID. If `index` is defined, then it will return the `index`th number of that type of character (eg. if you have 3 Ralseis in your party and you call `cutscene:getCharacter("ralsei", 2)`, it will return the second Ralsei).  
+`getCharacter(id, index)`: Returns a [Character](World-Objects#characters) that has an actor with the specified ID. `id` is a string referring to an actor ID that the character uses, and `index` is an optional number that will specify which instance of the character to return (eg. if there are 3 Ralseis in the room and you call `cutscene:getCharacter("ralsei", 2)`, it will return the second Ralsei).  
 `getMarker(name)`: Returns the position of the marker with the specified name. See [Overworld](Overworld#markers) for more details.  
 `detachFollowers()`: Makes followers stop following the party leader.  
 `attachFollowers(return_speed)`: Makes followers start following the party leader. `return_speed` is a number defining how fast the followers should walk to their intended position. Returns a function to wait until the followers reach their intended positions.  
