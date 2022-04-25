@@ -61,7 +61,7 @@ You can define properties of a room by going into Map -> Map Properties and chan
 
 `name`: Name of the room used when the game is saved.  
 `music`: File path to the audio file used as music for the room, relative to `assets/music`.  
-`light`: A boolean property that defines whether the room is considered a light world room or not (affecting elements like UI). Off by default.
+`light`: A boolean property that defines whether the room is considered a light world room or not (affecting elements like inventory and UI). False by default.
 
 ## Step 5: Exporting
 Once your room is finished, you can export it for usage in Kristal. Go to File -> Export As, and export the file as a .lua file (see [below](Overworld#using-rooms-in-your-mod) for where to export it to). After you've done this once, you can then do File -> Export (Ctrl+E) to export the map without having to specify the location.
@@ -101,12 +101,15 @@ Map classes have a lot of variables and functions available; however, they are n
 `setFlag(flag, value)`: Sets a save data flag for the current room to the specified value. See [Save Data](Mod-Information#save-data) for more detail.  
 `getFlag(flag, default)`: Gets a save data flag for the current room, returning `default` if the flag doesn't exist.  
 `getMarker(name)`: Returns the coordinates of the marker with the specified name.  
+`getEvent(id)`: Returns an event with the specified ID.  
+`getEvents(id)`: Returns a table of all events with the specified ID.  
 
-Additionally, some functions can be extended for extra functionality:
+Additionally, some functions can be overridden for extra functionality:
 
 `load()`: Called when the map is first loaded. Responsible for loading everything in a room; make sure to call `super:load(self)` if overridden.  
-`unload()`: Called when the map is exited.  
-`update(dt)`: Called every frame, before any objects have been updated.  
+`onEnter()`: Called after the map has been fully loaded. Code that should be run upon entering a room should be called here.  
+`onExit()`: Called upon exiting a map.  
+`update()`: Called every frame, before any objects have been updated.  
 `draw()`: Called every frame, after all objects have been drawn.  
 `loadObject(name, data)`: Called for every object in the `objects` layer of a room. `name` is the name of the object, and `data` is a list of all of its properties. Returns the object that was loaded, if it loaded successfully. Responsible for loading all objects in a room; make sure to call `super:loadObject(self, name, data)` if overridden.  
 `onFootstep(chara, num)`: Called each time a [character](World-Objects#characters) takes a step. `chara` refers to the Character instance that is stepping, and `num` is a number that alternates between 1 and 2 each step.
@@ -116,33 +119,27 @@ Additionally, some functions can be extended for extra functionality:
 
 `map`: Refers to the Map instance for the currently loaded room.  
 `width`, `height`: The width and height of the current room, in pixels.  
-`camera`: The [Camera instance](https://hump.readthedocs.io/en/latest/camera.html) used for the room.  
-`camera_attached`: Whether the camera is currently panning to the party leader.  
+`camera`: The Camera instance used for the room. See [Camera](Overworld#camera) below for more detail.  
+`camera_attached_x`, `camera_attached_y`: Whether the camera is currently panning to the party leader in the specified axis.  
+`shake_x`, `shake_y`: The amount the camera should shake.  
+`fader`: A Fader instance used for the room.  
 `player`: The current Player instance. See [Characters](World-Objects#characters) for more detail.  
 `soul`: The current Soul instance, if the player is in a battle area.  
 `timer`: An instance of a [Timer](Utilities-and-Debugging#timer) object.  
-`layers`: A table of constants that refers to the layers of objects in the overworld. The indexes, from bottom to top, are:
-* `tiles`: 0
-* `objects`: 1
-* `below_soul`: 100
-* `soul`: 200
-* `above_soul`, `below_bullets`: 300
-* `bullets`: 400
-* `above_bullets`: 500
-* `below_ui`: 900
-* `ui`: 1000
-* `above_ui`: 1100
-
+`cutscene`: The current Cutscene instance if one is active.  
 
 `heal(target, amount)`: Heals a Character by the specified amount.  
 `hurtParty(amount)`: Hurts all party members by the specified amount.  
-`openMenu(menu)`: Sets the world state to `MENU` (locking overworld movement), and sets `World.menu` to the provided object. If `menu` is not defined, then a [DarkMenu](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/ui/darkmenu.lua) is created instead. Returns the `World.menu` object.  
+`openMenu(menu, layer)`: Sets the world state to `MENU` (locking overworld movement), and sets `World.menu` to the provided object. If `menu` is not defined, then it will use `createMenu()`. `layer` is an optional string or number referring to the layer the menu should display at (defaulting to [`WORLD_LAYERS["ui"]`](Utilities-and-Debugging#global-variables). Returns the `World.menu` object.  
 `closeMenu()`: Removes the current `World.menu` object, and sets the world state to `GAMEPLAY`.  
+`createMenu()`: Returns either a [DarkMenu](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/world/ui/dark/darkmenu.lua) or [LightMenu](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/world/ui/light/lightmenu.lua) instance, depending on whether the current map is light or not.  
 `showHealthBars()`: Shows the health bar UI for each party member at the bottom of the screen.  
 `hideHealthBars()`: Hides the health bar UI for each party member if it previously existed.  
 `startCutscene(group, id, ...)`, `showText(text, after)`: See [Starting Cutscenes](Cutscenes#starting-cutscenes).  
 `stopCutscene()`: Stops any currently playing cutscene.  
-`spawnObject(obj, layer)`: Adds an object to the world. `obj` refers to an instance of an object, and `layer` refers to a string representing an index from `layers`. If `layer` is not provided, the object will be set to the `objects` layer.  
+`hasCutscene()`: Returns whether a cutscene is currently active.  
+`spawnObject(obj, layer)`: Adds an object to the world. `obj` refers to an instance of an object, and `layer` is either a number or a string referring to the layer to set the object to (passed into `parseLayer()`). If `layer` is not provided, the object will be set to the `objects` layer.  
+`parseLayer(layer)`: Receives a string and converts it into a layer value for an object. This string can either refer to an index in [`WORLD_LAYERS`](Utilities-and-Debugging#global-variables), or a layer name in the room's Tiled layers system; for example, `objects` will give a layer at the same layer as the map's object's layer.  
 `spawnBullet(bullet, ...)`: Spawns an overworld bullet. See [Battle Areas](World-Objects#battle-areas-and-world-bullets) for more detail.  
 `spawnPlayer(x, y, chara)`, `spawnPlayer(marker, chara)`: Spawns a [party leader](World-Objects#player), removing the previous one if one existed. `x` and `y` refer to the coordinates that the player should spawn at, or `marker` refers to the marker the player should spawn at, and `chara` is either a string referring to an [actor](Actors) ID, or a table of actor data.  
 `spawnFollower(chara, options)`: Spawns a [follower](World-Objects#follower). `chara` is either a string referring to an actor ID, a table of actor data, or a Follower instance, and `options` is a table of extra information for spawning the follower. Returns the Follower instance. `options` can define the following fields:
@@ -153,10 +150,34 @@ Additionally, some functions can be extended for extra functionality:
 `removeFollower(chara)`: Removes a follower from the party. `chara` is either a string referring to the actor ID or the table of actor data for a current follower, or a current Follower instance.  
 `spawnParty(marker, party, extra, facing)`: Spawns the party. `marker` is either a string referring to a room marker or a table of 2 values referring to coordinates, `party` is an optional table of strings referring to party member IDs defining who should be in the party (defaulting to `Game.party`), `extra` is an optional table of actor IDs for extra followers to be spawned for the current room, and `facing` is an optional string defining which direction the party should be facing when spawning.  
 `spawnNPC(actor, x, y, properties)`: See [Events](World-Objects#events) for more detail.  
+`getCharacter(id, index)`: Returns a [Character](World-Objects#characters) instance that matches the specified ID. `id` is a string referring to an actor ID that the character uses, and `index` is an optional number that will specify which instance of the character to return (eg. if there are 3 Ralseis in the room and you call `cutscene:getCharacter("ralsei", 2)`, it will return the second Ralsei).  
+`getPartyCharacter(party)`: Returns the Character in the party that matches the specified party member. `party` is either a PartyMember instance or a string referring to a party member ID.  
 `getActorForParty(chara)`: Returns the actor of the provided [party member](Party-Members). If the room is a `light` room, and the party member has `lw_actor` defined, it will return that; otherwise, returns the party's `actor`.  
+`getEvent()`, `getEvents()`: See the respective [Map functions](Overworld#the-map-class) above.  
+`detachFollowers()`: Makes followers stop following the party leader.  
+`attachFollowers(return_speed)`: Makes followers start following the party leader. `return_speed` is a number defining how fast the followers should walk to their intended position.  
+`attachFollowersImmediate()`: Immediately makes all followers start following the party leader and move to their intended position.  
 `transition(...)`: Transitions to a new room. This function can take arguments in multiple different ways:
 * `map`, `x`, `y`, `facing`: `map` is either a string referring to a room ID or a Map instance, `x` and `y` are optional coordinates to spawn the party at (defaulting to the position of the `spawn` marker in the new room), and `facing` is an optional string to define the initial facing direction of the party.  
 * `map`, `marker`, `facing`: `map` is either a string referring to a room ID or a Map instance, `marker` is an optional string referring to a marker in the new room to spawn the party at, and `facing` is an optional string to define the initial facing direction of the party.  
 * `data`: `data` is a table defining properties of the transition, including the fields `map`, `x`, `y`, `marker`, and `facing`.  
 
-`transitionImmediate(...)`: Same as `transition()`, but does not fade the screen to and from black between the rooms.
+`transitionImmediate(...)`: Same as `transition()`, but does not fade the screen to and from black between the rooms.  
+
+# Camera
+
+Kristal implements a global `Camera` class that's used for overworld rendering. (The class is technically also used in battles, but since the camera doesn't move, it doesn't serve a purpose there.) All of camera's positional variables are relative to the topleft of the currently loaded room. Camera has some functions that may be useful to use:
+
+`getBounds()`: Returns the x, y, width and height of a rectangle defining the region the camera is locked to.  
+`setBounds(x, y, width, height)`: Sets the bounds of the region the camera is locked to. If no arguments are provided, the camera's bounds are reset to match the room width and height.  
+`getRect()`: Returns the x, y, width and height of the rectangle that the camera's view currently covers.  
+`getPosition()`: Returns the position of the camera. Its position is considered to be the center of the screen.  
+`setPosition(x, y)`: Sets the position of the camera, ensuring it stays within its bounds.  
+`getOffset()`: Returns the x and y offset the camera has from its position.  
+`setOffset(x, y)`: Sets the offset the camera will have from its current position.  
+`getZoom()`: Returns the zoom factor the camera is at (1 by default).  
+`setZoom(zoom)`: Sets the zoom factor of the camera.  
+`approach(x, y, approach)`: Approaches the x and y of the specified position by the specified amount while ensuring it stays within its bounds.  
+`approachLinear(x, y, approach)`: Approaches the specified position linearly by the specified amount while ensuring it stays within its bounds.  
+`panTo(x, y, time, ease, after)`, `panTo(marker, time, ease, after)`: Pans the camera to the specified position over a period of time. `x` and `y` are coordinates to move to, or `marker` is a [marker name](Overworld#markers) to move to the position of; `time` is the amount of time, in seconds, it will take to move to the destination, `ease` is an optional string defining the [ease type](https://hump.readthedocs.io/en/latest/timer.html#tweening-methods) to use for the movement, and `after` is an optional function that will be called once the camera reaches its destination.  
+`panToSpeed(x, y, speed, after)`, `panToSpeed(marker, speed, after)`: Pans the camera's x and y to the specified position at a specific speed. `x` and `y` are coordinates to move to, or `marker` is a marker name to move to the position of; `speed` is a number referring to how fast the object will approach its destination in pixels per frame at 30fps, and `after` is an optional function that will be called once the object reaches its destination.  
