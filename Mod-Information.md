@@ -3,7 +3,15 @@
 Files in Kristal mods need to follow a specific structure to be loaded properly. The following folders describe what kinds of files should go where.
 
 `assets`: All sprites and sounds go in this folder. This folder is subdivided into `fonts`, `music`, `sounds`, and `sprites`. _All_ textures go inside `assets/sprites`, regardless of how they're used (with the exception of `preview.png` and `icon.png`, which go in the mod base).  
-`scripts`: All code files go in this folder. This folder is subdivided into `battle`, `world`, `objects`, and `data`, which can have further subdivision. The rest of the wiki will detail where files go and how to use them.  
+`scripts`: All code files go in this folder. This folder is subdivided into `battle`, `world`, `shops`, `objects`, `drawfx`, `globals`, and `data`, which can have further subdivision. The rest of the wiki will detail where files go and how to use them, but this is a brief summary of each folder:
+* `battle`: Divided into `cutscenes`, `bullets`, `encounters`, `enemies`, and `waves`. Files defined in these folders will be used for making encounters and defining what happens in them.  
+* `world`: Divided into `cutscenes`, `events`, `bullets`, `maps`, and `tilesets`. Files defined in these folders will be used for making overworld rooms and objects that appear in them.  
+* `shops`: Files defined in this folder will each create a shop.  
+* `objects`: Files defined in this folder will create a global variable named after the file for the Object class that is defined.  
+* `drawfx`: Files defined in this folder will create a global variable named after the file for the DrawFX class that is defined.  
+* `globals`: Files defined in this folder will create global variables named after each file containing whatever data the file returns.  
+* `data`: Divided into `actors`, `party`, `items`, and `spells`. Files defined in these folders will define data that the mod can use to create objects that it may need.  
+
 `libraries`: All library mods go in this folder. Each library should be either a folder or a .zip. See [Libraries](Mod-Information#libraries) below for more detail.  
 
 Additionally, some files go in the mod base:
@@ -50,8 +58,8 @@ The following functions are functions that can be defined:
 `postInit(new_file)`: Called after the mod loads. `new_file` is a boolean that will be true if a new file has been loaded.  
 `save(data)`: Called when the game is saved. `data` is a table containing all [save data](Mod-Information#save-data) for the save. Editing `data` allows you to change save data before it's saved to the save file.  
 `load(data, new_file, index)`: Called when the game loads a save. `data` is a table containing all save data for the save, `new_file` is a boolean that will be true if a new file has been loaded, and `index` is the index of the file chosen, if the mod has save files; if it doesn't, then `index` will always be 1.  
-`preUpdate(dt)`: Called every frame, before anything else updates. If this returns `true`, then nothing else will update.  
-`postUpdate(dt)`: Called every frame, after everything else updates.  
+`preUpdate()`: Called every frame, before anything else updates. If this returns `true`, then nothing else will update.  
+`postUpdate()`: Called every frame, after everything else updates.  
 `preDraw()`: Called every frame, before anything else draws. If this returns `true`, then nothing else will draw.  
 `postDraw()`: Called every frame, after everything else draws.  
 `onKeyPressed(key)`: Called every time a key is pressed.  
@@ -155,4 +163,4 @@ The wiki will frequently denote global variables in paragraphs with code blocks,
 Majority of Kristal's global variables are Objects; hence, it is strongly recommended to familiarize yourself with the [Objects](Objects) page, as it defines all relevant functions and variables.
 
 ### Consistency across Framerates
-Kristal, unlike Deltarune, runs at an uncapped framerate; while Deltarune runs at a constant 30 FPS, Kristal can run at any FPS. In order to maintain consistency between framerates, Kristal implements a global `DTMULT` variable. This variable is updated every frame, and is equal to the difference of time between frames multiplied by 30. In other words, at 30 FPS, this value will be equal to 1; at 60 FPS, it will be equal to 0.5, etc. Multiplying changes of any values by `DTMULT` is necessary to ensure the change is consistent at any FPS.
+Kristal, unlike Deltarune, runs at an uncapped framerate; while Deltarune runs at a constant 30 FPS, Kristal can run at any FPS. In order to maintain consistency between framerates, Kristal implements global `DT` and `DTMULT` variables. `DT` represents the amount of time passed since the last update, and `DTMULT` is a value equal to `DT*30`, which is used to make objects move at an assumption of 30 FPS, to maintain consistency with Deltarune. When updating anything over a period of time, you should multiply the change values by `DTMULT`, so that the mod will behave consistently at any framerate (eg. to move an object horizontally at 4 pixels per frame at 30fps, you would do `obj.x = obj.x + 4*DTMULT`).  
