@@ -1,62 +1,109 @@
 *Relevant files: [event.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/event.lua), [events folder](https://github.com/SylviBlossom/kristal/tree/main/src/engine/game/world/events), [character.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/character.lua), [player.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/player.lua), [follower.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/follower.lua), [chaserenemy.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/chaserenemy.lua), [worldbullet.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/worldbullet.lua)*
 
 # Events
-Objects on the overworld are usually created as an extension of Event. They're created by the `objects` layer in maps: when a room loads, it will go through each shape on the object layer and attempt to load it. There are 3 different ways events can be loaded, and it attempts them in order (moving to the next method if one fails):  
-1: If the mod has a `loadObject()` function that returns an object for the shape's name (see [mod.lua](Mod-Information#modjson-and-modlua) for more detail)  
-2: If the mod has a .lua file with the same name as the shape in `scripts/world/events`  
-3: If Kristal has a default object with the shape's name (eg. "savepoint" or "transition")  
+Objects on the overworld are usually created as an extension of Event. They're created by the `objects` layer in maps: when a room loads, it will go through each shape on the object layer and attempt to load it. There are 4 different ways events can be loaded, and it attempts them in order (moving to the next method if one fails):  
+1: If the map has overridden `loadObject()` and returns an object for the shape's name (see [the Map class](Overworld#the-map-class) for more detail)  
+2: If the mod has a `loadObject()` function that returns an object for the shape's name (see [mod.lua](Mod-Information#modjson-and-modlua) for more detail)  
+3: If the mod has a .lua file with the same name as the shape in `scripts/world/events`  
+4: If Kristal has a default object with the shape's name (eg. "savepoint" or "transition")  
 
-The main method to create new events is to make a file for it in `scripts/world/events`. This file should extend Event (or one of its extensions, discussed below), taking in `data` as an argument. `data` is a table containing `name`, `x`, `y`, `center_x`, `center_y`, `width`, `height`, and `properties`, based on shapes in the map file for a room. `name` is the name of the shape, `x` and `y` refer to its topleft, `center_x` and `center_y` refer to its center if it has a `width` and `height`, `width` and `height` refer to its width and height if it exists, and `properties` is a table containing all custom properties defined by the shape.
+The main method to create new events is to make a file for it in `scripts/world/events`. This file should extend Event (or one of its extensions, discussed below), taking in `data` as an argument. `data` is a table defining the fields `name`, `x`, `y`, `center_x`, `center_y`, `width`, `height`, and `properties`, based on shapes in the map file for a room. `name` is the name of the shape, `x` and `y` refer to its topleft, `center_x` and `center_y` refer to its center if it has a `width` and `height`, `width` and `height` refer to its width and height if it exists, and `properties` is a table containing all custom properties defined by the shape.
 
-Events have some extra variables and functions that can be used to make overworld object creation more convenient. These are:
+Event objects have the following variables and functions available to be used and overridden:
 
 `solid`: If true, the event will be a solid to characters.  
-`world`: A reference to the current World instance.  
-`setFlag(flag, value)`: Sets a save data flag for the object to the specified value.  
-`getFlag(flag, default)`: Gets a save data flag for the object, returning default if the flag doesn't exist.  
+`world`: A reference to the current World instance. Defined after initiation.  
+`data`: The data table used to create the event. Defined after initiation.  
+`postLoad()`: Called after all events have been loaded.  
+`onInteract(chara, dir)`: Called when the player interacts with the event. `chara` is the Character instance interacting with the event, and `dir` is a string referring to the direction the player is facing.  
+`onCollide(chara)`: Called every frame a character is overlapping the event. `chara` is the Character instance colliding with the event.  
+`onEnter(chara)`: Called once when a character first enters the event. `chara` is the Character instance colliding with the event.  
+`onExit(chara)`: Called once when the character leaves the event's hitbox. `chara` is the Character instance exiting the event.  
+`getUniqueID()`: Returns a string unique to the event instance. This string will be consistent every time the room is loaded.  
+`setFlag(flag, value)`: Sets a save data flag for the object instance to the specified value.  
+`getFlag(flag, default)`: Gets a save data flag for the object instance, returning `default` if the flag doesn't exist.  
 
-Additionally, there are several extensions to Event that exist for conveniently making several common object types for the overworld. The following is a list of these classes, along with what name to give the shape in the `objects` layer of the map to automatically load one of these events. Some events take a `data` argument in their constructor; this refers to a table containing fields correlating to custom properties that can be defined for shapes in the map.
+Additionally, all events can define the following custom properties to define conditions for loading the event:
 
-`Transition(x, y, w, h, data)` (`transition`): Creates a transition to another room. The shape needs to be a rectangle, and should define the following custom properties:
+`flagcheck`: A string defining a flag name that must be true for the event to be loaded. If the string is prefixed with an `!` (eg. `!condition`), then the flag must instead be false to load the event.  
+`cond`: A string defining Lua code that will be checked; if the code results in a boolean whose value is true (eg. `Game.world.player.x < 100`), the object will be loaded.  
+
+# Existing Events
+
+There are several extensions to Event that exist for conveniently making several common object types from Deltarune. The following is a list of these classes, along with what name to give the shape in the `objects` layer of the map to automatically load one of these events, and a list of custom properties that can be defined in the map. Some events take a `properties` argument in their constructor; this refers to a table containing fields correlating to custom properties that can be defined for shapes in the map.
+
+`Transition(x, y, w, h, properties)` (`transition`): Creates a transition to another room. The shape needs to be a rectangle, and can define the following custom properties:
 * `x`, `y` OR `marker`: The position the player should spawn at in the new room. If `x` and `y` are defined as numbers, it refers to the coordinates in pixels from the topleft of the room; if `marker` is defined as a string, it refers to the position defined by a marker with that name.  
 * `map`: The ID of the map to load.  
 * `shop`: The ID of the shop to load. If this is defined, then the position defined by `x` and `y` or `marker` will refer to the position the player will be put when they exit the shop.  
 * `facing`: An optional property specifying the direction the party should face upon spawning in the new room. If undefined, the party will automatically face the direction they were looking when they entered the transition.  
 
-`Readable(text, x, y, w, h)` (`readable`): Creates a region that can be interacted with to start a text cutscene. When created through code, `text` should be a table of strings for dialogue. The shape needs to be a rectangle, and should define the following custom properties:
-* `text` OR `text1`, `text2`, etc: Strings for dialogue. If a series is defined with `text1`, `text2`, etc, then the cutscene will have multiple textboxes, one for each string.  
+`Script(x, y, w, h, properties)` (`script`): Creates a region that executes code upon being entered by the Player character. The shape needs to be a rectangle, and can define the following custom properties:
+* `cutscene`: The file path to the cutscene, relative to `scripts/world/cutscenes`. The cutscene function will receive the Script instance and the Character instance that activated it as arguments. See [Starting Cutscenes](Cutscenes#starting-cutscenes) for more detail.  
+* `script`: The file path to a script, relative to `scripts/world/scripts`. These files work similarly to cutscene files, but they do not take a Cutscene instance when called, instead only receiving the Script instance and the Character that activated it; they are intended for simpler code to be run. An example script file would be:
+```lua
+return function(script, chara)
+  chara:setFlag("booped_thing", true)
+end
+```
+* `setflag`: An optional string referring to the name of the flag to set when the script is activated.  
+* `setvalue`: An optional property defining what to set the flag determined by `setflag` to when the script is activated; if undefined, the flag will just be set to true.  
+* `once`: If true, the script will only be able to be activated once in a save file.  
 
-`Script(scene, x, y, w, h)` (`script`): Creates a region that starts a world cutscene, passing in the script object itself and the player that triggered it as arguments (see [Cutscenes](Cutscenes) for more detail). When created through code, `scene` should refer to the file path to a cutscene. The shape needs to be a rectangle, and should define the following custom properties:
-* `scene`: The file path to the cutscene, relative to `scripts/world/cutscenes`. The file must return a function, as opposed to a table of functions.  
+`Interactable(x, y, w, h, properties)` (`interactable`): Creates a region that can be interacted with to start cutscenes or text. The shape needs to be a rectangle, and can define the following custom properties:
+* `cutscene`: The file path to the cutscene, relative to `scripts/world/cutscenes`. The cutscene function will receive the Interactable instance, the Character instance that activated it, and the direction the character is facing as arguments. See [Starting Cutscenes](Cutscenes#starting-cutscenes) for more detail.  
+* `script`: The file path to a script, relative to `scripts/world/scripts`. The script will receive the Interactable instance, the Character instance that activated it, and the direction the character is facing as arguments.  
+* `text` OR `text1`, `text2`, ...: A string or series of strings defining text that will appear upon interacting with the event.  
+* `solid`: Whether the event has a solid hitbox or not.  
+* `setflag`: An optional string referring to the name of the flag to set when the script is activated.  
+* `setvalue`: An optional property defining what to set the flag determined by `setflag` to when the script is activated; if undefined, the flag will just be set to true.  
+* `once`: If true, the script will only be able to be activated once in a save file.  
 
-`InteractScript(scene, x, y, w, h)` (`interactscript`): Creates an event that can be interacted with to start a world cutscene, passing in the script object itself, the player that triggered it, and the facing direction of the player as arguments. When created through code, `scene` should refer to the file path to a cutscene. The shape needs to be a rectangle, and should define the following custom properties:
-* `scene`: The file path to the cutscene, relative to `scripts/world/cutscenes`. The file must return a function, as opposed to a table of functions.  
-
-`NPC(actor, x, y, data)` (`npc`): Creates an NPC. When created through code, `actor` should refer to the ID of the actor to use. The shape should be either a point or a rectangle, and should define the following custom properties:
+`NPC(actor, x, y, properties)` (`npc`): Creates an NPC. When created through code, `actor` should refer to the ID of the actor to use. The shape should be either a point or a rectangle, and can define the following custom properties:
 * `actor`: The ID of the actor to use.  
 * `sprite` OR `animation`: If `sprite` is defined, the NPC's sprite will be set to path specified. Otherwise, if `animation` is defined, the NPC's sprite will be set to the animation with the ID specified, if the actor has it defined.  
 * `facing`: An optional property, defining the initial facing direction of the NPC.  
+* `cutscene`: The file path to the cutscene, relative to `scripts/world/cutscenes`. The cutscene function will receive the Interactable instance, the Character instance that activated it, and the direction the character is facing as arguments. See [Starting Cutscenes](Cutscenes#starting-cutscenes) for more detail.  
+* `script`: The file path to a script, relative to `scripts/world/scripts`. The script will receive the Interactable instance, the Character instance that activated it, and the direction the character is facing as arguments.  
+* `text` OR `text1`, `text2`, ...: A string or series of strings defining text that will appear upon interacting with the event.  
 * `solid`: An optional property, defining whether the NPC is solid.  
-* `script` OR `text` OR `text1`, etc: Optional properties, defining cutscenes for the NPC. If `script` is defined, then interacting with the NPC will start a cutscene with the file path defined, relative to `scripts/world/cutscenes`, passing in the NPC itself, the player that triggered it, and the facing direction of the player as arguments. Otherwise, if `text` or a series of `text1`, `text2`, etc is defined, then interacting with the NPC will start a text cutscene.  
+* `setflag`: An optional string referring to the name of the flag to set when the script is activated.  
+* `setvalue`: An optional property defining what to set the flag determined by `setflag` to when the script is activated; if undefined, the flag will just be set to true.  
 
-`ChaserEnemy(actor, x, y, data)` (`enemy`): Creates an enemy that can be used to start an encounter. When created through code, `actor` should refer to the ID of the actor to use. The shape should be either a point or a rectangle, and should define the following custom properties:
+`ChaserEnemy(actor, x, y, properties)` (`enemy`): Creates an enemy that can be used to start an encounter. When created through code, `actor` should refer to the ID of the actor to use. The shape should be either a point or a rectangle, and can define the following custom properties:
 * `actor`: The ID of the actor to use.  
 * `encounter`: The ID of the encounter that this enemy will start upon collision.  
+* `group`: A string defining an arbitrary ID that multiple enemies in a room can have to define a group of enemies. If one enemy in a group is defeated, all of them will disappear from the room.  
 * `path`: An optional property, referring to the name of the path shape the enemy will follow.  
 * `speed`: If `path` is defined, this is a number referring to the speed that the enemy will move along the path.  
 * `progress`: If `path` is defined, this is a number between 0 and 1 referring to the distance along the path the enemy is.  
 * `chase`: An optional property, defining whether the enemy will chase the player when they see them.  
 * `chasedist`: If `chase` is true, this is a number defining the distance (in pixels) that the enemy can see the player from (defaulting to 200).  
-* `chasespeed`: If `chase` is true, this is a number defining the speed (in pixels per frame at 30fps) that the enemy will chase the player (defaulting to 9)
+* `chasespeed`: If `chase` is true, this is a number defining the speed (in pixels per frame at 30fps) that the enemy will chase the player (defaulting to 9)  
+* `aura`: If defined as false, the enemy will not have a glowing red aura around it.  
 
-`TreasureChest(x, y, data)` (`chest`): Creates a chest that can contain either money or an item. The shape should be either a point or a rectangle, and should define the following custom properties:
+`TreasureChest(x, y, properties)` (`chest`): Creates a chest that can contain either money or an item. The shape should be either a point or a rectangle, and can define the following custom properties:
 * `item` OR `money`: If `item` is defined, then interacting with the chest will give an item with the matching ID to the party. Otherwise, if `money` is defined, then interacting with the chest will give that amount of gold to the party.  
 
-`Savepoint(text, x, y)` (`savepoint`): Creates a savepoint. When created through code, `text` should be a table of strings for text. The shape must be a rectangle, and should define the following custom properties:
-* `text` OR `text1`, `text2`, etc: Strings for text to display upon interaction, before the save prompt. If a series is defined with `text1`, `text2`, etc, then the savepoint will have multiple textboxes, one for each string.  
+`Savepoint(x, y, properties)` (`savepoint`): Creates a savepoint. Extends `Interactable`, and has all properties that can be defined for it. The shape must be a rectangle, and can additionally define the following custom properties:
+* `marker`: If defined, the player will spawn at the specified marker when loading the game from this savepoint; otherwise, the player will spawn at the room's `spawn` marker.
 
 `Outline(x, y, w, h)` (`outline`): Creates a region that will cause characters inside it to display an outline that displays over other objects. The shape must be a rectangle, and does not need any custom properties defined.  
 `Silhouette(x, y, w, h)` (`silhouette`): Creates a region that will cause characters inside it to display a transparent silhouette that displays over other objects. The shape must be a rectangle, and does not need any custom properties defined.  
+`HideParty(x, y, w, h, alpha)` (`hideparty`): Creates a region that will fade the party's followers' alphas while the player is inside it. When created via code, `alpha` is a number between 0 and 1 defining the alpha the followers should be set to. The shape must be a rectangle, and can define the following custom properties:
+* `alpha`: An optional number defining the alpha the followers should be set to. Defaults to 0.  
+
+`SlideArea(x, y, w, h)` (`slidearea`): Creates a region that the party will slide down. The shape must be a rectangle, and does not need any custom properties defined.  
+`CameraTarget(x, y, w, h, properties)` (`cameratarget`): Creates a region that will pan the camera to a specific x and/or y while the player is inside it. The shape must be a rectangle, and can define the following custom properties:
+* `x`, `y` OR `marker`: The room position to pan the camera to.  
+* `lockx`, `locky`: Booleans determining whether the region should affect x and y, respectively. Defaults to true for both.  
+* `time`: The time the camera will take to pan to the specified position.  
+* `returntime`: The time the camera will take to return to the player after the player exits the region.  
+
+`SetFlagEvent(x, y, w, h, properties)` (`setflag`): Creates a region that will set a flag to a specified value. The shape must be a rectangle, and can define the following custom properties:
+* `flag`: The name of the flag to set.  
+* `value`: The value to set the flag to. Defaults to true if undefined.  
+* `once`: If true, the region will only be able to be activated once in a save file.  
 
 # Characters
 
