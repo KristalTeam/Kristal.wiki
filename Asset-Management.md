@@ -29,7 +29,14 @@ Alternatively, `anim` can be a function instead, with the format `function(sprit
 `pause()`: If an animation is playing, pause it.  
 `resume()`: If the animation was previously paused, resume it.  
 `setFrame(frame)`: If the sprite has multiple frames, set the frame to this number.  
-`setProgress(progress)`: If the sprite has multiple frames, set the frame to this fraction of the animation. For example, for an animation with 10 frames, `setProgress(0.3)` would set the animation to the 3rd frame.
+`setProgress(progress)`: If the sprite has multiple frames, set the frame to this fraction of the animation. For example, for an animation with 10 frames, `setProgress(0.3)` would set the animation to the 3rd frame.  
+
+# Custom Fonts
+
+Kristal's fonts are made using LÖVE2D's [ImageFont](https://love2d.org/wiki/ImageFontFormat) system. All font files should go in `assets/fonts`. Each font should have two files for it: a .png for the image the font should use, and a .json with the same name defining data for the font. The .json should define the following fields:
+
+`glyphs`: A string containing a list of the characters in the image, in order.  
+`lineSpacing`: A number defining the number of pixels between each newline in the font.  
 
 # Sounds and Music
 Sounds can be used via functions within the global `Assets` table. The `Assets` table is responsible for storing and using all assets loaded in Kristal mods. It is worth specifying that `Assets` is not a class, and thus, calling functions for it do not require passing in the table itself; in other words, you would call `Assets.getSound()` instead of `Assets:getSound()`. The functions relevant to using sounds are:
