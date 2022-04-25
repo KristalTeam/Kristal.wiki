@@ -117,15 +117,19 @@ The variables and functions used by characters are:
 `sprite`: The ActorSprite instance for the character.  
 `facing`: A string, being `right`, `down`, `left`, or `up`, referring to the facing direction of the character. Defaults to `down`.  
 `noclip`: Whether the character ignores collision.  
+`is_player`: A boolean stating whether the character is the party leader.  
 `setFlag(flag, value)`: Sets a save data flag for the character to the specified value.  
 `getFlag(flag, default)`: Gets a save data flag for the character, returning default if the flag doesn't exist.  
+`getPartyMember()`: If the character is part of the party, return the [PartyMember](Party-Members) instance associated with it.  
 `setActor(actor)`: Sets the character's actor. `actor` can be either a string referring to the ID of an actor, or a table of data to create an actor.  
 `setFacing(dir)`: Sets the character's facing direction to the string specified.  
-`moveTo(x, y)`: Moves the character to the specified position, relative to the topleft of the current room, in pixels.  
-`move(x, y, speed)`: Moves the character `x` pixels horizontally and `y` pixels vertically, multiplied by `speed` if provided.  
+`moveTo(x, y, keep_facing)`, `moveTo(marker, keep_facing)`: Moves the character to the specified position, relative to the topleft of the current room, in pixels. `keep_facing` is an optional boolean determining whether the character should maintain their current facing direction.  
+`move(x, y, speed, keep_facing)`: Moves the character `x` pixels horizontally and `y` pixels vertically, multiplied by `speed` if provided. `keep_facing` is an optional boolean determining whether the character should maintain their current facing direction.  
 `shake(x, y)`: Shakes the character's sprite.  
 `setSprite(sprite)`, `setCustomSprite(sprite, ox, oy)`, `resetSprite()`, `setAnimation(anim)`, `play(speed, loop, reset, on_finished)`: Shorthand for calling ActorSprite functions.  
-`jumpTo(x, y, speed, time, jump_sprite, land_sprite)`: Makes the character jump to the specified position, relative to the topleft of the room. `speed` is how high the character jumps, `time` is how long the jump takes, `jump_sprite` is an animation ID or sprite path to use for the jump animation, and `land_sprite` is an animation ID or sprite path to play when the character lands at the intended position.  
+`walkTo(x, y, time, facing, keep_facing)`, `walkTo(marker, time, facing, keep_facing)`: Makes the character walk to the specified position over a period of time. `time` is the amount of seconds it should talk for the character to reach the specified position, `facing` is an optional string defining the direction they should face when they reach the destination, and `keep_facing` is an optional boolean determining whether the character should maintain their current facing direction while walking.  
+`walkToSpeed(x, y, speed, facing, keep_facing)`, `walkToSpeed(marker, speed, facing, keep_facing)`: Makes the character walk to the specified position at a specific speed. `speed` is the speed in pixels per frame at 30fps the character should walk, `facing` is an optional string defining the direction they should face when they reach the destination, and `keep_facing` is an optional boolean determining whether the character should maintain their current facing direction while walking.  
+`jumpTo(x, y, speed, time, jump_sprite, land_sprite)`: Makes the character jump to the specified position, relative to the topleft of the room. `speed` is how high the character jumps, `time` is how long the jump takes in seconds, `jump_sprite` is an animation ID or sprite path to use for the jump animation, and `land_sprite` is an animation ID or sprite path to play when the character lands at the intended position.  
 `statusMessage(type, arg, color, kill)`: Spawns a DamageNumber at the character's position. `type` is the type of message, `arg` is an argument referring to data the type of message needs, `color` an optional field referring to the color of the message, and `kill` is an optional boolean defining whether other status messages should disappear when this one does. Returns the DamageNumber instance. See [Battlers](Battlers-and-Enemy-Creation#partybattlers-and-enemybattlers) for more detail.  
 `convertToFollower(index)`: Converts the character to a follower (see below), inserting it at `index` if defined, and at the end otherwise. Returns the new Follower instance.  
 `convertToPlayer()`: Converts the character to the new party leader. Returns the new Player instance.  
@@ -134,20 +138,25 @@ The variables and functions used by characters are:
 
 # Types of Characters
 
-Alongside the Character class exists multiple extensions of it. Each extension is responsible for handling specific functionality for different kinds of characters. The game handles the assignment of types automatically, and the `Character:convertTo...` functions can be used to change what type a Character is. Each of the following sections will describe an extension of Character, what it's responsible for, and the variables that can be changed for that specific extension.
+Alongside the Character class exists multiple extensions of it. Each extension is responsible for handling specific functionality for different kinds of characters. The game handles the assignment of types automatically, and the `Character:convertTo...` functions can be used to change what type a Character is. Each of the following sections will describe an extension of Character, what it's responsible for, and the variables and functions that can be used for it.
 
 ### Player
 
-The Player character is the party leader. This character is what the human player controls during overworld gameplay. It is also responsible for colliding with interacting with events, colliding with overworld bullets, and other important overworld activities. However, the Player doesn't necessarily need to have a PartyMember defined for it, as only characters listed in the mod's `party` table are actually considered part of the party. Players can be created through `Game.world:spawnPlayer(x, y, actor)`. By default, there only ever exists one Player instance at a time; spawning a new Player through the `World:spawnPlayer()` function gets rid of the old one.  
+The Player character is the party leader. This character is what the human player controls during overworld gameplay. It is also responsible for interacting with events, colliding with overworld bullets, and other important overworld activities. Players can be created through `Game.world:spawnPlayer(x, y, actor)`. By default, there only ever exists one Player instance at a time; spawning a new Player through the `World:spawnPlayer()` function gets rid of the old one.  
 
-`force_run`: If true, the player will always run, regardless of whether the run button is held or Auto Run is enabled.  
+The following variables and functions exist for Player:
+
+`force_run`: Whether the player is forced to run or not.  
+`alignFollowers(facing, x, y, dist)`: Sets the player's followers' intended positions be behind the player, in a line. `facing` is what direction the line should consider the player to be facing (eg. `right` will make the followers line up to the left of the player), `x` and `y` are optional numbers defining where the function should align the followers (defaulting to the player's position), and `dist` is how far behind the line should be behind the player.  
 
 ### Follower
 
-Followers are characters that follow the Player; by default, this refers to any party members that aren't the first one. Similarly to the player, they don't strictly need to have party member data defined for them; any character can be a follower if converted to one. Followers can be created through `Follower(actor, x, y, target)`, where `target` is a Player instance.
+Followers are characters that follow a Charaacter; by default, this refers to any party members that aren't the first one. They don't strictly need to have PartyMember data defined for them; any character can be a follower if converted to one. They also don't necessarily need to follow a Player. Followers can be created through `Follower(actor, x, y, target)`, where `target` is a Character instance.
 
-`index`: The placement of the follower in the list. The follower directly behind the player has an index of 1, and it increases for each follower.  
+`index`: The placement of the follower in the list. The follower directly behind the target character has an index of 1, and it increases for each follower.  
 `target`: The Player instance that the follower follows.
+`returnToFollowing(speed)`: If the follower was detached from the character, make the follower return to its intended position in the line. `speed` is how fast the follower should approach its intended position.  
+`getTarget()`: Returns the Character instance the follower is following, defaulting to `Game.world.player` if `target` is undefined.  
 
 ### ChaserEnemy
 
