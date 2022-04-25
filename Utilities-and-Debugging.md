@@ -85,6 +85,7 @@ end)
 `filter(tbl, filter)`: Takes a table and a `function(value)` that should return a bool. Returns a new table, containing the values from `tbl` that `filter(value)` returns true for.  
 `pick(tbl, filter)`: Returns a random value from `tbl`. If `filter` is provided, returns a random value from `tbl` filtered through `filter`.  
 `pickMultiple(tbl, amount, filter)`: Returns multiple random values from `tbl`, not returning the same value more than once. If `filter` is provided, it filters the table before choosing.  
+`shuffle(tbl)`: Returns a new table with the values of `tbl` in a random order.  
 `angle(x1, y1, x2, y2)`: Return the angle, in radians, between the points specified.  
 `angle(obj1, obj2)`: Returns the angle, in radians, between two objects.  
 `angleDiff(a, b)`: Returns the difference between 2 angles, accounting for wrap-around. Will be a value between `-pi` and `pi`.  
