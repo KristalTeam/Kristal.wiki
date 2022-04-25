@@ -37,6 +37,9 @@ Kristal's fonts are made using LÖVE2D's [ImageFont](https://love2d.org/wiki/Ima
 
 `glyphs`: A string containing a list of the characters in the image, in order.  
 `lineSpacing`: A number defining the number of pixels between each newline in the font.  
+`defaultSize`: An optional number defining the default size used for the font.  
+
+Instead of using an image, Kristal also supports using .ttf files. When using a .ttf file, it should still have a .json file with the same name, but the `glyphs` field is unnecessary for .ttf files.
 
 # Sounds and Music
 Sounds can be used via functions within the global `Assets` table. The `Assets` table is responsible for storing and using all assets loaded in Kristal mods. It is worth specifying that `Assets` is not a class, and thus, calling functions for it do not require passing in the table itself; in other words, you would call `Assets.getSound()` instead of `Assets:getSound()`. The functions relevant to using sounds are:
