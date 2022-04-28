@@ -1,4 +1,4 @@
-*Relevant files: [map.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/scripts/map.lua), [world.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world.lua)*
+*Relevant files: [map.lua](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/world/map.lua), [world.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world.lua)*
 
 # Making rooms
 
