@@ -157,12 +157,12 @@ Additionally, some functions can be overridden for extra functionality:
 `detachFollowers()`: Makes followers stop following the party leader.  
 `attachFollowers(return_speed)`: Makes followers start following the party leader. `return_speed` is a number defining how fast the followers should walk to their intended position.  
 `attachFollowersImmediate()`: Immediately makes all followers start following the party leader and move to their intended position.  
-`transition(...)`: Transitions to a new room. This function can take arguments in multiple different ways:
+`mapTransition(...)`: Transitions to a new room. This function can take arguments in multiple different ways:
 * `map`, `x`, `y`, `facing`: `map` is either a string referring to a room ID or a Map instance, `x` and `y` are optional coordinates to spawn the party at (defaulting to the position of the `spawn` marker in the new room), and `facing` is an optional string to define the initial facing direction of the party.  
 * `map`, `marker`, `facing`: `map` is either a string referring to a room ID or a Map instance, `marker` is an optional string referring to a marker in the new room to spawn the party at, and `facing` is an optional string to define the initial facing direction of the party.  
 * `data`: `data` is a table defining properties of the transition, including the fields `map`, `x`, `y`, `marker`, and `facing`.  
 
-`transitionImmediate(...)`: Same as `transition()`, but does not fade the screen to and from black between the rooms.  
+`loadMap(...)`: Same as `mapTransition()`, but occurs immediately, without fading the screen.  
 
 # Camera
 
