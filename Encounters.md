@@ -46,7 +46,7 @@ Additionally, the following functions can be overridden (though it is not necess
 `getNextWaves()`: Returns a table of strings referring to wave IDs. By default, this function calls `selectWave()` for each enemy, and returns a table of all results returned. `selectWave()` must be called on at least one enemy for waves to work properly; see [Waves](Enemy-Attacks#waves) for more detail.  
 `onDialogueEnd()`: Called after enemy dialogue finishes. Responsible for creating and starting the next wave, and setting the battle state to `DEFENDING` (see [Battle States](Encounters#battle-and-partybattler-states) below for more detail).  
 `onWavesDone()`: Called when a wave finishes. Responsible for ending the wave and starting the next turn, and setting the battle state to `DEFENDINGEND`.  
-`onStateChange(old, new)`: Called when the battle state changes. `old` is a string referring to the previous state, and `new` is a string referring to the newly set state. See [Battle States](Encounters#battle-and-partybattler-states) below for more detail.  
+`beforeStateChange(old, new)`: Called when the battle state changes. `old` is a string referring to the previous state, and `new` is a string referring to the newly set state. If this function returns true, `Game.battle:onStateChange()` won't be called, essentially overriding the behavior for that state. See [Battle States](Encounters#battle-and-partybattler-states) below for more detail.  
 `createSoul(x, y)`: Returns an instance of a Soul class. Called at the beginning of each wave. By default, returns `Soul(x, y)`, passing in the `x` and `y` provided. See [Soul](Enemy-Attacks#soul) for details about how to use this to implement custom soul types.  
 
 # `Game.battle` Functions
