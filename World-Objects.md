@@ -15,7 +15,7 @@ Event objects have the following variables and functions available to be used an
 `world`: A reference to the current World instance. Defined after initiation.  
 `data`: The data table used to create the event. Defined after initiation.  
 `postLoad()`: Called after all events have been loaded.  
-`onInteract(chara, dir)`: Called when the player interacts with the event. `chara` is the Character instance interacting with the event, and `dir` is a string referring to the direction the player is facing.  
+`onInteract(chara, dir)`: Called when the player interacts with the event. `chara` is the Character instance interacting with the event, and `dir` is a string referring to the direction the player is facing. If this function returns true, it will prevent the interaction input from interacting with any other events.
 `onCollide(chara)`: Called every frame a character is overlapping the event. `chara` is the Character instance colliding with the event.  
 `onEnter(chara)`: Called once when a character first enters the event. `chara` is the Character instance colliding with the event.  
 `onExit(chara)`: Called once when the character leaves the event's hitbox. `chara` is the Character instance exiting the event.  
