@@ -9,9 +9,7 @@ In Tiled, go to File -> New -> New Map (Ctrl+N), and create a new map with the r
 
 ![](https://raw.githubusercontent.com/SylviBlossom/kristal/main/docs/overworld/tiled_map_settings.png)
 
-Once this is done, you'll need to either create a new tileset or use an existing one. You can create a new tileset through File -> New -> New Tileset. Make Tile Width and Tile Height 40, and disable `Embed in map` if you want to reuse the tileset in multiple rooms. If you're using a tileset directly from Deltarune, you'll also need to change the Margin and Spacing to match the following image. Custom tileset images should go in `assets/sprites`.
-
-![](https://raw.githubusercontent.com/SylviBlossom/kristal/main/docs/overworld/tiled_tileset_settings.png)
+Once this is done, you'll need to either create a new tileset or use an existing one. You can create a new tileset through File -> New -> New Tileset. Make Tile Width and Tile Height 40, and disable `Embed in map` if you want to reuse the tileset in multiple rooms. If you want to use Deltarune tilesets, don't use directly exported sprites, as they are formatted differently; you can download properly formatted Deltarune tilesets [here](https://cdn.discordapp.com/attachments/617135933782884368/920025833622634586/DELTARUNE_Fixed_Tilesets.zip). Custom tileset images should go in `assets/sprites`.
 
 After clicking Save As, it will prompt you to save your tileset. Tilesets should be saved to `scripts/world/tilesets`. Additionally, make sure to export the tileset too, through File -> Export, and export a .lua file with the same name as the tileset file in `scripts/world/tilesets` as well.
 
