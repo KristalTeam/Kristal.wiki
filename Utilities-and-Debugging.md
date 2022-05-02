@@ -34,8 +34,9 @@ Kristal contains a Utils library with many functions that can be used to assist 
 
 `copy(table, deep)`: Returns a copy of a table. If `deep` is true, all tables within the table will be copies of themselves as well.  
 `dump(table)`: Returns a string detailing the contents of a table. Useful for debugging.  
-`split(string, sep, remove_empty)`: Splits `string` with `sep` as a separator, and returns a table of the new strings. If `remove_empty` is true, empty strings (`""`) won't be added to the table.  
+`split(str, sep, remove_empty)`: Splits `str` with `sep` as a separator, and returns a table of the new strings. If `remove_empty` is true, empty strings (`""`) won't be added to the table.  
 `join(tbl, sep, start, len)`: Joins a table of strings together into 1 string. `tbl` is the table of strings to combine, `sep` is an optional string that will be put between each string if defined, `start` is an optional number defining the index to start with, and `len` is an optional number defining how many values to combine before stopping.  
+`titleCase(str)`: Returns string `str` converted to Title Case.  
 `hook(target, name, func)`: Hooks a function, allowing you to add code to existing functions. `target` is the table that holds the function, `name` is the name of the function you're hooking, and `func` is the new function that you're replacing the old with, passing in the original function as the first argument. For example, if you want to hook Object.getRelativePos, you would do something like:
 ```lua
 Utils.hook(Object, "getRelativePos", function(orig, object, x, y, other)
