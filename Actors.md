@@ -44,8 +44,10 @@ The index for each animation is its ID, and animations can be played by referrin
 
 Additionally, a few functions can be overridden for Actors. These functions get called by various things, and can be used to run code at certain points. These functions are:
 
-`onWorldUpdate(chara, dt)`: Called every frame during overworld gameplay. `chara` is the [Character](World-Objects#characters) instance that is using the actor, and `dt` is how much time has passed since the last update call.  
+`onWorldUpdate(chara)`: Called every frame during overworld gameplay. `chara` is the [Character](World-Objects#characters) instance that is using the actor.  
 `onWorldDraw(chara)`: Called every frame during overworld drawing. `chara` is the Character instance that is using the actor.  
+`onBattleUpdate(battler)`: Called every frame during battle gameplay. `battler` is the [Battler](Battlers-and-Enemy-Creation) instance that is using the actor.  
+`onBattleDraw(battler)`: Called every frame during battle drawing. `battler` is the Battler instance that is using the actor.  
 `onTalkStart(text, sprite)`: Called at the beginning of dialogue text in [shops](Shops). `text` is the string of text that is being said, and `sprite` is the ActorSprite instance. Can be used to set the sprite's talking animation.  
 `onTalkEnd(text, sprite)`: Called when dialogue text finishes in shops. `text` is the string of text that is being said, and `sprite` is the ActorSprite instance. Can be used to set the sprite's animation back to its normal animation when the actor is done talking.  
 
