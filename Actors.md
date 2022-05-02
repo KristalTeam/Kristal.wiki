@@ -64,7 +64,7 @@ will create an actor with the ID `kris`. This allows you to override previously 
 `ActorSprite` is a class that extends Sprite. Objects that use actors use an ActorSprite for their `sprite` variable instead of a normal Sprite, and these ActorSprites will use Actors to store data for their animations. ActorSprites are useful for these objects because they have extra variables and functions that are commonly useful for actors:
 
 `actor`: The table of data corresponding to this actor.  
-`sprite`: The actor's Sprite instance that it changes the texture of.  
+`sprite`: The name of the sprite's current animation.  
 `directional`: Whether the current animation has facing directions.  
 `facing`: The facing direction of the actor, checked if `directional` is true. Defaults to `down`.  
 `shake_x`, `shake_y`: How much the sprite should shake visually.  
