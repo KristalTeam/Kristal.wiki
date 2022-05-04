@@ -1,4 +1,4 @@
-*Relevant files: [item.lua](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/common/data/item.lua), [spell.lua](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/common/data/spell.lua), [inventory.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/inventory.lua)*
+*Relevant files: [item.lua](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/common/data/item.lua), [spell.lua](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/common/data/spell.lua), [inventory.lua](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/common/inventory.lua)*
 
 # Types of Items
 There are multiple kinds of items available to make in Kristal. These types are `armor`, `weapon`, `item`, and `key`, and their files go in `scripts/data/items`. All dark world items are created by extending the global `Item` class, but light world equipment should be made by extending `LightEquipItem` instead (although they share all the same variables and functions).
