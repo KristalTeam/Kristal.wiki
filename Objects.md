@@ -85,6 +85,8 @@ All functions for objects require that you pass the object into them. While this
 * `skip`: A number defining how many of the positions in the path to skip over when starting.  
 * `snap`: If true, the object's position will be immediately set to the first position of the path; otherwise, the object's current position will be added to the path. Automatically true if `loop` is true.  
 
+`resetPhysics()`: Resets the `physics` table for the object to its default values.  
+`resetGraphicsTransform()`: Resets the `graphics` table for the object to its default values.  
 `setScreenPos(x, y)`: Sets the object's position relative to the topleft of the screen.  
 `getScreenPos()`: Gets the object's position relative to the topleft of the screen.  
 `localToScreenPos(x, y)`: Gets the screen position of a point specified, relative to the object.  
