@@ -93,7 +93,7 @@ The argument after the previously used arguments refers to the time it will take
 `closeText()`: Closes the current textbox if one exists.  
 `startEncounter(encounter, transition, enemy)`: Starts an [encounter](Encounters), and automatically pauses the cutscene until the encounter is finished. `encounter` can be either the ID of an encounter or an existing Encounter instance, `transition` is an optional boolean determining whether the game should transition into the encounter or start it immediately (defaulting to true), and `enemy` is an optional [ChaserEnemy instance](World-Objects#events) that will be moved to its starting position in the specified encounter.  
 `mapTransition(...)`: Calls [`World:mapTransition()`](Overworld#gameworld-functions) with the provided arguments. Returns a function that waits for the transition to finish.  
-`switchMap(...)`: Calls `World:loadMap()` with the provided arguments.  
+`loadMap(...)`: Calls `World:loadMap()` with the provided arguments.  
 `fadeOut(speed, options)`: Makes the screen fade out to black. `speed` is the time it will take to fade, and `options` is a table of extra information for the fade. `options` can define the following fields:  
 * `color`: A table of RGB of the color to fade to. Defaults to black.  
 * `alpha`: The alpha to fade to. Defaults to 1 (full opacity).  
