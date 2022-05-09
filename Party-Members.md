@@ -32,7 +32,7 @@ The following is a list of values that can be defined for PartyMember. Some valu
 `xact_color`: Color of the X-Action name.  
 `menu_icon`: Path to the sprite used to represent the party member in the Equip / Power overworld menus.  
 `head_icons`: Path to the sprite used as the icon in battle UI.  
-`name_sprite`: Path to the sprite used for the name of the party member in battle UI.  
+`name_sprite`: Path to the sprite used for the name of the party member in battle UI. If unprovided, it will default to using a custom font using the party member's `name`.  
 `weapon_icon`: Path to the sprite used for the weapon type for this party member.  
 `attack_sprite`: The path to the sprite used when the party member attacks.  
 `attack_sound`: The path to the sound effect used when the party member attacks.  
