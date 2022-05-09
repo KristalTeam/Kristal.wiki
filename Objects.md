@@ -71,6 +71,18 @@ All functions for objects require that you pass the object into them. While this
 `fadeOutAndRemove(speed)`: Sets `fade_to` to 0 and `fade` to the specified speed for the object's `graphics` table. When the object's alpha reaches 0, the object is removed.  
 `slideTo(x, y, time, ease, after)`, `slideTo(marker, time, ease, after)`: Moves the object to the specified position over a period of time. `x` and `y` are coordinates to move to, or `marker` is a [marker name](Overworld#markers) to move to the position of; `time` is the amount of time, in seconds, it will take to move to the destination, `ease` is an optional string defining the [ease type](https://hump.readthedocs.io/en/latest/timer.html#tweening-methods) to use for the movement, and `after` is an optional function that will be called once the object reaches its destination.  
 `slideToSpeed(x, y, speed, after)`, `slideToSpeed(marker, speed, after)`: Moves the object to the specified position by the specified speed. `x` and `y` are coordinates to move to, or `marker` is a marker name to move to the position of; `speed` is a number referring to how fast the object will approach its destination in pixels per frame at 30fps, and `after` is an optional function that will be called once the object reaches its destination.  
+`slidePath(path, options)`: Moves the object across a series of positions. `path` is either a table of tables with 2 values each, defining the coordinates of a point, or a string referring to a [map path](https://github.com/KristalTeam/Kristal/wiki/Overworld#paths), if the object is in the overworld. `options` is a table of data, defining information the path should use. The following is a list of fields that can be defined:
+* `time`: How long it should take the object to reach the end of the path, in seconds.  
+* `speed`: How fast the object should move along the path. Overrides `time` if defined.  
+* `loop`: Whether the path should loop back to its first position infinitely.  
+* `ease`: How the movement along the path should be [eased](https://hump.readthedocs.io/en/latest/timer.html#tweening-methods). Defaults to linear.  
+* `after`: A function that will be called when the object reaches the end of the path, if defined. Will not be called if `loop` is true.  
+* `move_func`: A function that, if defined, will be responsible for handling the movement of the object along the path, receiving the object being moved and the x and y of the position being moved to per frame as arguments.  
+* `relative`: If true, the specified path will be relative to the object's current position (eg. {0, 0} on the path will refer to the object's starting position).  
+* `reverse`: If true, the path will be reversed. Only works if `relative` is not true.  
+* `skip`: A number defining how many of the positions in the path to skip over when starting.  
+* `snap`: If true, the object's position will be immediately set to the first position of the path; otherwise, the object's current position will be added to the path. Automatically true if `loop` is true.  
+
 `setScreenPos(x, y)`: Sets the object's position relative to the topleft of the screen.  
 `getScreenPos()`: Gets the object's position relative to the topleft of the screen.  
 `localToScreenPos(x, y)`: Gets the screen position of a point specified, relative to the object.  
