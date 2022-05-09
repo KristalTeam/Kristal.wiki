@@ -37,11 +37,41 @@ If neither `preview.png` or `preview.lua` are provided, the mod loader will disp
 `party`: An array of strings, containing a list of party members that your mod starts with. Each string refers to the ID of a party member (see [Party Members](Party-Members) for more detail.).  
 `maxFollowers`: The max allowed followers in the party for the mod.  
 `inventory`: A dictionary defining arrays labeled `item`, `key`, `armor`, or `weapon`, with each array listing item IDs that the party should start with by default. See [Items](Items-and-Spells#types-of-items) for more detail.  
+`equipment`: A dictionary defining equipment that each party member starts with being equipped by default. Each index of the dictionary should refer to the ID of a party member, and each value should be a dictionary that can define a `weapon` string, and an `armor` array.  
 `chapter`: The chapter number of the mod. Used to change game behavior (eg. stats are changed, some sprites are different, etc).  
 `transition`: A boolean value that determines whether your mod will start with the Kris and Susie falling into the dark world. False by default.  
 `hidden`: If true, the mod will not appear in the mod list.  
 `hardReset`: Forces LÖVE to restart upon reloading the mod.  
-`config`: A table used to change configurable values for libraries installed in a mod. Each index in this table should refer to the ID of a library, and the value of each index should be a table defining specific indexes for that library's config. See [Libraries](Mod-Information#libraries) below for more detail.
+`config`: A table used to change configurable values for either Kristal or libraries installed in a mod. Each index in this table should refer to the ID of a library, and the value of each index should be a dictionary defining specific indexes for that library's config. See [Libraries](Mod-Information#libraries) below for more detail.  
+
+You can use the `config` table to alter many properties of the engine for your mod, as well. To do so, you would use `kristal` as the ID for the index of the `config` dictionary, like so:
+
+```json
+{
+  "id": "example_mod_id",
+  "config": {
+    "kristal": {
+      "ralseiStyle": 1
+    }
+  }
+}
+```
+
+The following is a list of all values that can be defined in Kristal's config:
+
+`susieStyle`: How Susie should look by default if used. Should be a number correlating to a Deltarune chapter (eg. 1 will make her have bangs over her eyes). Defaults to the mod.json's `chapter` value.  
+`ralseiStyle` How Ralsei should look by default if used. Should be a number correlating to a Deltarune chapter. Defaults to the mod.json's` chapter` value.  
+`growStronger`: Whether the party should level up when defeating enemies with violence, and display the "X became stronger" message. Defaults to false.  
+`growStrongerChara`: A string defining a character that will be named in the "X became stronger" message. If undefined, the message will be "You became stronger. Defaults to nil.  
+`smallSaveMenu`: Whether the smaller save menu from chapter 1 should be used. Defaults to true if `chapter` is 1, and false otherwise.  
+`partyActions`: Whether the party should have X-Actions in encounters by default. Defaults to false if `chapter` is 1, and true otherwise.  
+`mercyMessages`: Whether mercy percentages should appear above enemies when mercy is added. Defaults to false if `chapter` is 1, and true otherwise.  
+`mercyBar`: Whether enemies should have a mercy bar visible next to their health bar. Defaults to false if `chapter` is 1, and true otherwise.  
+`enemyBarPercentages`: Whether enemies' health and mercy bars should display percentage text. Defaults to false if `chapter` is 1, and true otherwise.  
+`speechBubble`: What [speech bubble style](https://github.com/KristalTeam/Kristal/tree/main/assets/bubbles) should be used for enemy textboxes by default. Defaults to `round` if `chapter` is 1, and `cyber` otherwise.  
+`enableStorage`: Whether the inventory should have a `storage` storage to place extra items in. Defaults to false if `chapter` is 1, and true otherwise.  
+`enemyAuras`: Whether enemies should emit a red aura around them in the overworld by default. Defaults to false if `chapter` is 1, and true otherwise.  
+`pushBlockInputLock`: Whether push blocks should lock player input while the block is moving. Defaults to true.  
 
 `mod.lua` is an optional file that will be run when the mod is loaded. It can define functions inside the global `Mod` class, which can be called later during specific Kristal functions. A basic mod.lua file looks something like this:
 
