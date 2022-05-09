@@ -30,6 +30,8 @@ The following is a list of all variables and functions that objects can use. Eve
 * `friction`: The amount the object's `speed_x`, `speed_y`, and `speed` will be reduced by per frame at 30fps.  
 * `gravity`: The amount the object's will accelerate towards `gravity_direction` per frame at 30fps. If `speed` is defined, then `gravity` will affect it; otherwise, `gravity` affects `speed_x` and `speed_y`.  
 * `gravity_direction`: The direction the object will accelerate towards, in radians, if `gravity` is not 0. If `speed` is defined, then `direction` will approach `gravity_direction` (or be set directly if it isn't yet defined); otherwise, `speed_x` and `speed_y` will accelerate towards the angle defined. Defaults to `math.pi / 2`, which is directly downwards.  
+* `move_target`: A table of data defining where the object is moving, if `slideTo()` or `slideToSpeed()` is used. Should not be set directly, see the mentioned functions below; however, it can be set to `nil` during a movement to cancel a movement.  
+* `move_path`: A table of data defining the path the object is moving on, if `slidePath()` is used. Should not be set directly, see the mentioned function below; however, it can be set to `nil` during a movement to cancel a movement.  
 
 `graphics`: A table of values that will be automatically used to alter the object's visual properties when it updates. The values that can be defined in it are:  
 * `fade`: How much the object's alpha will approach `fade_to` per frame at 30fps. By default, it is 0, and thus `fade_to` will not be approached.  
