@@ -43,7 +43,7 @@ The spawn point object used to indicate the starting position of the room when l
 All NPCs, items, events, and transitions go on this layer; basically everything that the player has a special interaction with (excluding [encounters](Encounters)). Its placement follows similar rules to markers, where either rectangles or points are valid; however, some objects, such as transitions, need to be rectangles. See [Events](World-Objects) for more detail.
 
 ### `paths`
-Defines paths that enemies and cutscenes can use to assist movement. Any shapes on this layer will define a path, with its name to be referenced by other objects.
+Defines paths that objects and cutscenes can use to assist movement. Any shapes on this layer will define a path, with its name to be referenced by other objects.
 
 ### `enemycollision`
 Defines solid collision for specifically enemies.
