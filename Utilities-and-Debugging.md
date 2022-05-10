@@ -154,12 +154,12 @@ Outside of the Utils library, Kristal also has several global variables that can
 
 `DEBUG_RENDER`: A boolean toggled by a debug keybind that enables showing hitboxes of bullets, the player, and the arena. Can be used in code to render things for debug purposes.
 
-# Debugging
+# Debug Shortcuts
+
 Enabling Debug Hotkeys in the main menu enables several debug keybinds to use for debugging and coding purposes. These include:  
 
 ### Common
 `Ctrl+M`: Pauses or resumes music.  
-`` ` ``: Opens a console that allows you to execute Lua code.  
 `Ctrl+R`: Makes a quicksave and reloads the mod, allowing you to reload any changes to code or assets.  
 `Ctrl+Shift+R`: Reloads the mod without making a quicksave.  
 `F1`: Toggles an FPS display.  
@@ -174,3 +174,23 @@ Enabling Debug Hotkeys in the main menu enables several debug keybinds to use fo
 `Ctrl+F`: Ends the current wave if one is active.  
 `Ctrl+B`: Kills every party member.  
 `Ctrl+J`: Shatters the player's soul if a wave is active.  
+
+# Debug Menus
+
+Beyond the previously listed shortcuts, Kristal also implements some larger, more general debug menus that can be used anywhere in a mod. By default, the shortcuts to open these are: `` ` `` for the console; `` Shift+` `` for the debug command menu; and `Ctrl+O` for the object selection menu, though these can all be rebinded in the Controls menu.
+
+### Console
+
+The console allows the user to input any Lua code they want and run it. Additionally, if the user prints a value, it will appear directly in the console. This can be used to quickly see the values of variables while debugging, or perform arbitrary code on the fly to test something.
+
+### Debug command menu
+
+This menu contains a list of commands that can run code that can be helpful for testing mods, such as starting an arbitrary cutscene or entering an encounter, or blowing up the player (helpful). Additionally, it's possible for mods to define their own debug commands, by using functions within the global `Kristal.DebugSystem` class instance. The following are functions that can be used to register debug commands:
+
+`registerOption(menu, name, description, func, state)`: Registers a debug command. `menu` is the ID of the submenu the command should be in (`"main"` refers to the main debug command menu), `name` is a string defining the name of the command that is displayed, `description` is a string defining the description that appears at the bottom of the screen when hovering over the command, `func` is the function that will be run when the command is selected, and `state` is the Game state that the command is allowed to be used in (being either `OVERWORLD`, `BATTLE`, `SHOP`, `GAMEOVER`, or `ALL`). `name` and `description` can alternatively be functions that return strings; this can be used to make names or descriptions that change depending on certain conditions.  
+`registerMenu(menu, name)`: Registers a submenu for debug commands. `menu` is the ID of the submenu to create, and `name` is either a string or a function that returns a string, defining the display name of the menu.  
+`appendBool(text, bool)`: Returns a string, combining the given `text` string with `(ON)` or `(OFF)` depending on the state of `bool`.  
+
+### Object selection
+
+This mode allows the user to click on objects to select them, which can display certain information about objects. Clicking and dragging an object will also move its position. The information that is displayed for an object is customizable, as well; see [`Object:getDebugInfo()`](Objects) for more detail.  
