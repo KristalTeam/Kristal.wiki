@@ -54,7 +54,7 @@
 [Game.world functions](Overworld#gameworld-functions)  
 
 ## [**World Objects**](World-Objects)
-[Events](World-Objects#events)  
+[Events and Controllers](World-Objects#events-and-controllers)  
 [Characters](World-Objects#characters)  
 [Types of Characters](World-Objects#types-of-characters)  
 [Battle areas and World bullets](World-Objects#battle-areas-and-world-bullets)
