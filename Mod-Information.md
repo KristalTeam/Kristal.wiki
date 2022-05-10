@@ -5,7 +5,7 @@ Files in Kristal mods need to follow a specific structure to be loaded properly.
 `assets`: All sprites and sounds go in this folder. This folder is subdivided into `fonts`, `music`, `sounds`, and `sprites`. _All_ textures go inside `assets/sprites`, regardless of how they're used (with the exception of `preview.png` and `icon.png`, which go in the mod base).  
 `scripts`: All code files go in this folder. This folder is subdivided into `battle`, `world`, `shops`, `objects`, `drawfx`, `globals`, and `data`, which can have further subdivision. The rest of the wiki will detail where files go and how to use them, but this is a brief summary of each folder:
 * `battle`: Divided into `cutscenes`, `bullets`, `encounters`, `enemies`, and `waves`. Files defined in these folders will be used for making encounters and defining what happens in them.  
-* `world`: Divided into `cutscenes`, `events`, `bullets`, `maps`, and `tilesets`. Files defined in these folders will be used for making overworld rooms and objects that appear in them.  
+* `world`: Divided into `cutscenes`, `scripts`, `events`, `bullets`, `maps`, and `tilesets`. Files defined in these folders will be used for making overworld rooms and objects that appear in them.  
 * `shops`: Files defined in this folder will each create a shop.  
 * `objects`: Files defined in this folder will create a global variable named after the file for the Object class that is defined.  
 * `drawfx`: Files defined in this folder will create a global variable named after the file for the DrawFX class that is defined.  
@@ -93,9 +93,17 @@ The following functions are functions that can be defined:
 `preDraw()`: Called every frame, before anything else draws. If this returns `true`, then nothing else will draw.  
 `postDraw()`: Called every frame, after everything else draws.  
 `onKeyPressed(key)`: Called every time a key is pressed.  
-`onRegistered()`: Called after all mod scripts have been loaded. There are also several similar functions that get called when specific categories of scripts have finished loading; these are:
+`onKeyReleased(key)`: Called every time a key is released.  
+`onTextInput(key)`: Called when text is inputted.  
+`onMousePressed(x, y, button, istouch, presses)`: Called when a mouse button is pressed. See [love.mousepressed](https://love2d.org/wiki/love.mousepressed) for more detail.  
+`onMouseMoved(x, y, dx, dy, istouch)`: Called every frame the mouse moves. See [love.mousemoved](https://love2d.org/wiki/love.mousemoved) for more detail.  
+`onMouseReleated(x, y, button, istouch, presses)`: Called when a mouse button is released. See [love.mousereleased](https://love2d.org/wiki/love.mousereleased) for more detail.  
+`onRegistered()`: Called after all mod scripts have been loaded. There are also several similar functions that get called when specific categories of scripts have finished loading. Each type of script is loaded in a particular order; the following is a list of the registered scripts and the functions that get called for them, in order:
+* `onRegisterGlobals()`  
 * `onRegisterObjects()`  
+* `onRegisterDrawFX()`  
 * `onRegisterActors()`  
+* `onRegisterPartyMembers()`  
 * `onRegisterItems()`  
 * `onRegisterSpells()`  
 * `onRegisterEncounters()`  
@@ -103,12 +111,22 @@ The following functions are functions that can be defined:
 * `onRegisterWaves()`  
 * `onRegisterBullets()`  
 * `onRegisterCutscenes()`  
+* `onRegisterEventScripts()`  
+* `onRegisterTilesets()`  
 * `onRegisterMaps()`  
+* `onRegisterEvents()`  
+* `onRegisterControllers()`  
+* `onRegisterShops()`  
 
+`registerDebugOptions(debug)`: Called when the DebugSystem class is created, to be used to create debug commands that can be used in-game (see [Debug Menus](Utilities-and-Debugging#debug-menus) for more detail). `debug` is the DebugSystem instance that should be used to register commands.  
+`regiserTextCommands(text)`: Called every time Text is created. `text` is the Text instance that is being created. See [`Text:registerCommand()`](Cutscenes#the-text-object) for more detail.  
 `loadObject(world, name, data)`: Called every time an overworld object loads. `world` refers to the current `Game.world` instance, `name` is the name of the object, and `data` is a table of the object's properties. Should return an object if it successfully loaded; otherwise, return `nil`. See [Events](World-Objects#Events) for more detail.  
 `getActionButtons(battler, types)`: Called for each party member when the game retrieves the list of action buttons for the member for battle. `battler` is an instance of the PartyBattler, and `types` is a table of strings referring to the list of actions the battler would normally have. Returning a table of strings will cause the battler passed into the function to have the action buttons specified by the table (eg. returning `{"act", "defend"}` if `battler.chara.id` is `kris` will make it so Kris only has ACT and DEFEND buttons in battles). This is not necessary for basic action bars; see [Party Members](Party-Members) for more detail.  
 `onFootstep(chara, num)`: Called each time a [character](World-Objects#characters) takes a step. `chara` refers to the Character instance that is stepping, and `num` is a number that alternates between 1 and 2 each step.  
 `onTextSound(sound, node)`: Called during dialogue text for character node in the text string. `sound` is a string referring to the sound path for the [character](World-Objects#characters) that is currently talking, and `node` is the current node for the text (see [Text Object](Cutscenes#the-text-object) for more detail). If this function returns true, sound will not be played automatically, and must be played manually in the function; this can be used to override sound behavior for certain characters by returning true if `sound` is their sound path.  
+`onShadowCrystal(item, light)`: Called when the player uses either a Shadow Crystal or Glass item in the overworld. `item` is the Item instance being used, and `light` is a boolean determining whether the party is in a light world or not. If this function returns true, then the default text will not display when using the item, allowing the coder to define custom text for their mod.  
+`onConvertToLight(inventory)`: Called when the player transitions from a dark world to a light world. `inventory` is the light world Inventory instance that is being created. `Game.inventory` will still refer to the dark world inventory when this is called. Can be used to add certain items to the player's light inventory based on the presence of items in their dark inventory.  
+`onConvertToDark(inventory)`: Called when the player transitions from a light world to a dark world. `inventory` is the dark world Inventory instance that is being created. `Game.inventory` will still refer to the light world inventory when this is called. Can be used to add certain items to the player's dark inventory based on the presence of items in their light inventory.  
 
 # Libraries
 
