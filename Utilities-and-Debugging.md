@@ -87,6 +87,7 @@ end)
 `pick(tbl, filter)`: Returns a random value from `tbl`. If `filter` is provided, returns a random value from `tbl` filtered through `filter`.  
 `pickMultiple(tbl, amount, filter)`: Returns multiple random values from `tbl`, not returning the same value more than once. If `filter` is provided, it filters the table before choosing.  
 `shuffle(tbl)`: Returns a new table with the values of `tbl` in a random order.  
+`reverse(tbl)`: Returns a new table with the values of `tbl` in reversed order.  
 `angle(x1, y1, x2, y2)`: Return the angle, in radians, between the points specified.  
 `angle(obj1, obj2)`: Returns the angle, in radians, between two objects.  
 `angleDiff(a, b)`: Returns the difference between 2 angles, accounting for wrap-around. Will be a value between `-pi` and `pi`.  
@@ -105,7 +106,7 @@ Outside of the Utils library, Kristal also has several global variables that can
 `DT`: The time that has elapsed since the last game update. Usually approximately equal to the framerate.  
 `DTMULT`: `DT` multiplied by 30 (the default FPS of Deltarune). At 30fps, this value will be approximately equal to 1. When changing values over the course of time, the change should be multiplied by `DTMULT` so that it's consistent across different framerates.  
 `COLORS`: A table of default colors available. Each index contains a table of 4 values, referring to R, G, B, and alpha of a color. The available colors are `aqua`, `black`, `blue`, `dkgray`, `fuchsia`, `gray`, `green`, `lime`, `ltgray`, `maroon`, `navy`, `olive`, `orange`, `purple`, `red`, `silver`, `teal`, `white`, and `yellow`.  
-`BATTLE_LAYERS`: A table of constants that refer to the layer values of objects. The indexes relevant to battles, from bottom to top, are:
+`BATTLE_LAYERS`: A table of constants that refer to the layer values of objects in battles. The indexes, from bottom to top, are:
 * `bottom`: -1000
 * `below_battlers`: -200
 * `battlers`: -100
@@ -118,6 +119,34 @@ Outside of the Utils library, Kristal also has several global variables that can
 * `above_soul`, `below_bullets`: 600
 * `bullets`: 700
 * `above_bullets`: 800
+* `top`: 1000  
+
+`WORLD_LAYERS`: A table of constants that refer to the layer values of objects in the overworld. The indexes, from bottom to top, are:
+* `bottom`: -100
+* `below_soul`: 100
+* `soul`: 200
+* `above_soul`, `below_bullets`: 300
+* `bullets`: 400
+* `above_bullets`, `below_ui`: 500
+* `ui`: 600
+* `above_ui`, `below_textbox`: 700
+* `textbox`: 800
+* `above_textbox`: 900
+* `top`: 1000
+
+`SHOP_LAYERS`: A table of constants that refer to the layer values of objects in shops. The indexes, from bottom to top, are:
+* `background`: -100
+* `below_shopkeeper`: 100
+* `shopkeeper`: 200
+* `above_shopkeeper`, `below_boxes: 300
+* `cover`: 400
+* `large_box`: 450
+* `left_box`: 500
+* `info_box`: 550
+* `right_box`: 600
+* `above_boxes`, `below_dialogue`: 700
+* `dialogue`: 800
+* `above_dialogue`: 900
 * `top`: 1000
 
 `PALETTE`: A table of colors used throughout the game. The colors defined are as follows:
@@ -136,6 +165,7 @@ Enabling Debug Hotkeys in the main menu enables several debug keybinds to use fo
 `F1`: Toggles an FPS display.  
 `F2`: Toggles VSync.  
 `F3`: Prints performance information to the console.  
+`F5`: Toggles speed-up for the game.  
 `F6`: Toggles `DEBUG_RENDER`, a global variable that can be checked in code. By default, `DEBUG_RENDER` is checked to render text describing the current gamestate and draw hitboxes for most objects.  
 
 ### Battle
