@@ -25,6 +25,8 @@ To make a new layer, go to the Layers tab (if it's not visible, enable it in Vie
 
 ![Location of New Layer Button](https://raw.githubusercontent.com/SylviBlossom/kristal/main/docs/overworld/tiled_layer_collision.png)
 
+When creating a layer, keep its position in mind: layers that are above others will also be visually above the layers below it in Kristal. This allows you to control the depth of layers; for example, if you want to have a tile layer that renders above the party, you can make a tile layer and make sure its position is above the `objects` layer in the order.
+
 Layers are usually used by applying the available shape tools. These tools are Insert Rectangle (R), Insert Point(I), Insert Ellipse (C), and Insert Polygon (P). Some layers or objects require specific shapes to function. By default, tools will not snap to any grid; you can hold Ctrl to snap to the tile grid, and Ctrl+Shift to snap to 1/4th tile grid.
 
 Additionally, most shapes placed will need properties changed or defined for them. To edit a shape's properties, select it if it's not selected (shapes will be automatically selected when you first place them), go to the Properties tab (if it's not visible, enable it in View -> Views and Toolbars -> Properties), and either change the field you need to change if it already exists, or right click in the Custom Properties section and select Add Property. Adding a property prompts you to choose the name of the property, as well as its type. Once it's added, you can edit it like any other properties.
@@ -40,7 +42,12 @@ Used to indicate significant points for rooms, such as room transition entry poi
 The spawn point object used to indicate the starting position of the room when loaded via entering the mod or from loading a save must be called `spawn`. All markers other than this initial spawn point can be named whatever you like; the name will be referenced later by other objects.
 
 ### `objects`
-All NPCs, items, events, and transitions go on this layer; basically everything that the player has a special interaction with (excluding [encounters](Encounters)). Its placement follows similar rules to markers, where either rectangles or points are valid; however, some objects, such as transitions, need to be rectangles. See [Events](World-Objects) for more detail.
+All [Events](World-Objects) go on this layer. Events are essentially what every significant object in the overworld is; buttons, cutscene scripts, NPCs, and transitions are all examples of Events. Thus, every map will likely need to define an `objects` layer. The party is also spawned on this layer, matching its depth. If there are multiple `objects` layers defined, the party will spawn on the `objects` layer that is above the `markers` layer (eg. in the image below, the party would spawn on the `objects_party` layer).
+
+![Layer Depth Example](https://raw.githubusercontent.com/KristalTeam/Kristal/main/docs/overworld/layer_depth.png)
+
+### `controllers`
+Similarly to `objects`, this layer is used to spawn controller objects that can control behavior in a room (see [Controllers](World-Objects) for more detail). The positioning of shapes does not matter on this layer, as controllers often do not need to know their own position.  
 
 ### `paths`
 Defines paths that objects and cutscenes can use to assist movement. Any shapes on this layer will define a path, with its name to be referenced by other objects.
@@ -53,6 +60,9 @@ Defines areas where bullets will spawn, triggering certain visual effects. See [
 
 ### `battleborder` (Tile Layer)
 Defines tiles that will appear during battle areas on the overworld. See [Battle Areas](World-Objects#battle-areas-and-world-bullets) for more detail.
+
+### `blockcollision`
+Defines areas where PushBlocks are not allowed to be pushed.
 
 ## Step 4: Properties
 You can define properties of a room by going into Map -> Map Properties and changing its properties or adding custom properties like you would for an object. Custom properties that can be defined are:
