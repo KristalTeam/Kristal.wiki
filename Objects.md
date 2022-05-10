@@ -50,7 +50,9 @@ The following is a list of all variables and functions that objects can use. Eve
 `visible`: Whether the object renders.  
 `draw_fx`: A table of visual effects to apply when rendering. See [DrawFX](Objects#drawfx) below for more detail.  
 `parent`: The parent of the object. Should not be changed directly, see `addChild()` and `removeChild()` below in [Functions](Objects#Functions).  
-`children`: A table of objects, if the object itself is a parent. Should not be changed directly, see `addChild()` and `removeChild()` below in [Functions](Objects#Functions).
+`children`: A table of objects, if the object itself is a parent. Should not be changed directly, see `addChild()` and `removeChild()` below in [Functions](Objects#Functions).  
+`debug_select`: Whether the object can be selected by the Object Selection debug menu (see [Debug Menus](Utilities-and-Debugging#debug-menus) for more detail). Defaults to true.  
+`debug_rect`: A table of 4 values, defining the x, y, width and height of a rectangle that will be used by the Object Selection debug menu.
 
 ## Functions
 All functions for objects require that you pass the object into them. While this could be done by doing `obj.move(obj, x, y, speed)`, Lua has simpler syntax for this, in the form of `obj:move(x, y, speed)`. Unless specified otherwise, _**all**_ functions for any objects on this wiki should be called in this way.
@@ -62,7 +64,7 @@ All functions for objects require that you pass the object into them. While this
 `setSpeed(x, y)`: If `x` and `y` are defined, set the object's `physics.speed_x` and `physics.speed_y` values to `x` and `y` respectively; if only `x` is defined, set the object's `physics.speed` to `x`; and if no variables are defined, set all of the object's physics speed variables to 0.  
 `setHitbox(x, y, width, height)`: Sets the object's `collider` to a new Hitbox with the provided values. See [Collision](Objects#collision) below for more detail.  
 `setLayer(layer)`: Sets the layer of the object. Must be used instead of changing `layer` directly.  
-`getPosition()`, `getSize()`, `getScale()`, `getColor()`, `getParallax()`, `getCutout()`, `getLayer()`: Functions used to get multiple values at once. Always returns each value individually, as opposed to a table of values (eg getColor() returns `r, g, b, a` as opposed to `{r,g,b}, a`).  
+`getPosition()`, `getSize()`, `getScale()`, `getColor()`, `getParallax()`, `getCutout()`, `getLayer()`, `canDebugSelect()`: Functions used to get values for the object. When returning multiple values, these always returns each value individually, as opposed to a table of values (eg getColor() returns `r, g, b, a` as opposed to `{r,g,b}, a`).  
 `getOrigin()`, `getScaleOrigin()`, `getRotationOrigin()`: If the associated `origin_exact` is false, return the values as is; otherwise, returns values calculated from the exact origin values to get the relative proportional values.  
 `getOriginExact()`, `getScaleOriginExact()`, `getRotationOriginExact()`: If the associated `origin_exact` is true, return the values as is; otherwise, returns values calculates from the proportional origin values to get the relative pixel values.  
 `setParallaxOrigin(x, y)`: Sets the object's parallax origin to the specified position, in pixels relative to its parent. Allows for accurately defining the starting position of an object's parallax.  
@@ -107,6 +109,7 @@ _A note for screen position functions: the screen position accounts for the wind
 `setParent(parent)`: Makes the object the child of the specified parent, and, if it had a parent previously, removes itself from that parent.  
 `isFullyActive()`: Returns whether the object and all of its parents are `active`.  
 `isFullyVisible()`: Returns whether the object and all of its parents are `visible`.  
+`getDebugRectangle()`: Returns a table of 4 values, defining the x, y, width and height of a rectangle that will be used by the Object Selection debug menu. By default, returns `debug_rect` if defined, and a rectangle fitting the object's width and height otherwise.  
 
 # Creating New Objects
 Kristal uses a class-based coding structure implementation in Lua, similar to languages like C#. To create a new instance of an existing class, you call that class's name like a function, passing in values matching what that class's Init function requires. For example, creating a new instance of an Object would be done with `Object(x, y, width, height)`. However, creating instances of just an Object is generally not helpful; instead, you'll generally want to make classes that _extend_ Object.
@@ -161,6 +164,16 @@ Other overridable functions are:
 `onRemove(parent)`: Called when the object is no longer a child of a parent (either as a result of the object being removed via `remove()`, or as a result of its parent being changed via a new `addChild(object)` or `removeChild(object)`). `parent` is the Object instance that the object is being removed from.  
 `onAddToStage(stage)`: Called when the object or any of its parents are added to a stage. `stage` is the Stage object that the object or its parents are parented to.  
 `onRemoveFromStage(stage)`: Called when the object or any of its parents stop being parented to a stage. `stage` is the Stage object that the object or its parents are being removed from.  
+`getDebugInfo()`: Returns a table of data that will be used by the [Object Selection menu](Utilities-and-Debugging#debug-menus) to display data about the object. Each value in this table is a string that will be displayed. When overriding this function, you will want to get the table used by the original instance of the function first, then insert values into it. For example, this is how the [Character](World-Objects#characters) object extends `getDebugInfo()`:
+
+```lua
+function Character:getDebugInfo()
+  local info = super:getDebugInfo(self)
+  table.insert(info, "Actor: " .. self.actor.name)
+  table.insert(info, "Noclip: " .. (self.noclip and "True" or "False"))
+  return info
+end
+```
 
 # Extra Notes
 Sometimes, extending classes will not work with the normal method of passing in the class itself. Circumstances like global variables not being created for a class, or indeterminate loading order of class files, can cause this. To extend a class from these circumstances, you'll want to pass the file path, relative to the current base folder for the class file, of the class you want to extend. For example, if you want an Object file to extend an object located at `scripts/objects/ZObject.lua`, you would call `Class("ZObject")`, since you can't guarantee that ZObject would load first.
