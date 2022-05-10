@@ -1,6 +1,6 @@
 *Relevant files: [event.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/event.lua), [events folder](https://github.com/SylviBlossom/kristal/tree/main/src/engine/game/world/events), [character.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/character.lua), [player.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/player.lua), [follower.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/follower.lua), [chaserenemy.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/chaserenemy.lua), [worldbullet.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/worldbullet.lua)*
 
-# Events
+# Events and Controllers
 Objects on the overworld are usually created as an extension of Event. They're created by the `objects` layer in maps: when a room loads, it will go through each shape on the object layer and attempt to load it. There are 4 different ways events can be loaded, and it attempts them in order (moving to the next method if one fails):  
 1: If the map has overridden `loadObject()` and returns an object for the shape's name (see [the Map class](Overworld#the-map-class) for more detail)  
 2: If the mod has a `loadObject()` function that returns an object for the shape's name (see [mod.lua](Mod-Information#modjson-and-modlua) for more detail)  
@@ -27,6 +27,15 @@ Additionally, all events can define the following custom properties to define co
 
 `flagcheck`: A string defining a flag name that must be true for the event to be loaded. If the string is prefixed with an `!` (eg. `!condition`), then the flag must instead be false to load the event.  
 `cond`: A string defining Lua code that will be checked; if the code results in a boolean whose value is true (eg. `Game.world.player.x < 100`), the object will be loaded.  
+
+Controllers are similar to events, but they have a few key differences; the primary distinction is that controllers are not visible objects in the overworld, and are simply responsible for "controlling" specific behavior in a room. They are also added to the generic `Game.world.controller` object, instead of `Game.world` directly.
+
+The process for making controllers is very similar to making a custom event. They still extend Event, but the functions to override and locations to place files are different:
+
+1: If the map has overridden `loadController()` and returns an object for the shape's name (see [the Map class](Overworld#the-map-class) for more detail)  
+2: If the mod has a `loadController()` function that returns an object for the shape's name (see [mod.lua](Mod-Information#modjson-and-modlua) for more detail)  
+3: If the mod has a .lua file with the same name as the shape in `scripts/world/controllers`  
+4: If Kristal has a default object with the shape's name (eg. "toggle")  
 
 # Existing Events
 
@@ -85,6 +94,9 @@ end
 `TreasureChest(x, y, properties)` (`chest`): Creates a chest that can contain either money or an item. The shape should be either a point or a rectangle, and can define the following custom properties:
 * `item` OR `money`: If `item` is defined, then interacting with the chest will give an item with the matching ID to the party. Otherwise, if `money` is defined, then interacting with the chest will give that amount of gold to the party.  
 
+`CyberTrashCan(x, y, properties)` (`cybertrash`): Creates a trash can that can contain either money or an item. The shape should be either a point or a rectangle, and can define the following custom properties:
+* `item` OR `money`: If `item` is defined, then interacting with the trash can will give an item with the matching ID to the party. Otherwise, if `money` is defined, then interacting with the trash can will give that amount of gold to the party.  
+
 `Savepoint(x, y, properties)` (`savepoint`): Creates a savepoint. Extends `Interactable`, and has all properties that can be defined for it. The shape must be a rectangle, and can additionally define the following custom properties:
 * `marker`: If defined, the player will spawn at the specified marker when loading the game from this savepoint; otherwise, the player will spawn at the room's `spawn` marker.
 
@@ -104,6 +116,44 @@ end
 * `flag`: The name of the flag to set.  
 * `value`: The value to set the flag to. Defaults to true if undefined.  
 * `once`: If true, the region will only be able to be activated once in a save file.  
+
+`Forcefield(x, y, w, h, properties)`: (`forcefield`): Creates an electric forcefield that can stop the player. The shape must be a rectangle, and can define the following custom properties:
+* `solid`: Whether the forcefield is solid or not. Defaults to true.  
+* `visible`: Whether the forcefield will always be visible, or only be visible when the player is close to it. Defaults to false, meaning it will be invisible from afar.  
+* `flag`: A string defining the flag to check the value of to determine whether the forcefield is active; when the condition is met, the forcefield will be active. If the string starts with `!`, the condition will be inverted.  
+* `inverted`: If true, the condition specified by `flag` must not be true for the forcefield to be active.  
+* `value`: If specified, the value retrieved by `flag` must be equal to whatever this value is.  
+
+`PushBlock(x, y, w, h, properties, sprite, solved_sprite)` (`pushblock`): A block that can be pushed on a grid by the player. When created via code, `sprite` and `solved_sprite` are strings correlating to their respective properties. The shape must be a rectangle, and can define the following custom properties:
+* `sprite`: A string defining the file path for the sprite that the block will use. Defaults to [`world/events/push_block`](https://github.com/KristalTeam/Kristal/blob/main/assets/sprites/world/events/push_block.png).  
+* `solvedsprite`: A string defining the file path for the sprite that the block can use when it is in a solved state (eg. on a TileButton). Defaults to `sprite` if defined, and [`world/events/push_block_solved`](https://github.com/KristalTeam/Kristal/blob/main/assets/sprites/world/events/push_block_solved.png) otherwise.  
+* `pushdist`: How many pixels the block will move when pushed. Defaults to 40, which is equivalent to 1 tile.  
+* `pushtime`: How long it takes for the block to be pushed. Defaults to 0.2 seconds.  
+* `pushsound`: A string defining the file path to the sound that will be used when the block is pushed. Defaults to `noise`.  
+* `lock`: Whether the block can no longer be pushed once it's in a solved state. Defaults to false.  
+
+`TileButton(x, y, w, h, properties, idle_sprite, pressed_sprite)` (`tilebutton`): A button that can be pressed by characters or blocks. When created via code, `idle_sprite` and `pressed_sprite` are strings correlating to the properties `sprite` and `pressedsprite`, respectively. The shape must be a rectangle, and can define the following custom properties:
+* `sprite`: A string defining the file path for the sprite that the tile will use. Defaults to [`world/events/glowtile/idle`](https://github.com/KristalTeam/Kristal/tree/main/assets/sprites/world/events/glowtile).  
+* `pressedsprite`: A string defining the file path for the sprite that the tile can use when it is in a pressed state. Defaults to `sprite` if defined, and [`world/events/glowtile/pressed`](https://github.com/KristalTeam/Kristal/blob/main/assets/sprites/world/events/glowtile/pressed.png) otherwise.  
+* `onsound`: An optional string defining the file path to the sound that will be played when something presses the button.  
+* `offsound`: An optional string defining the file path to the sound that will be played when the button stops being pressed.  
+* `blocks`: If true, the button will only be able to be activated by PushBlocks; otherwise, the button will be able to be activated by NPCs, Followers and the Player. Defaults to false.  
+* `group`: A string defining the group the tile is part of. The group is activated when all buttons with the same `group` property are pressed.  
+* `flag`: If defined, this flag will be set to true when the tile's group is activated.  
+* `cutscene`: If defined, this custscene will play when the tile's group is activated.  
+* `script`: If defined, this script will run when the tile's group is activated.  
+* `once`: If true, the flag / cutscene / script will only activate once in a save file.  
+* `keepdown`: If true, the button will remain pressed even when the object that pressed the button leaves it.  
+
+### Controllers
+
+Since controllers' positions and size do not typically matter, this section will not specify what type of shape the controller should be, as it can usually be any shape, with any position. The following is a list of default controllers in Kristal:
+
+`ToggleController(properties)` (`toggle`): Toggles the existence of any event in the map. It can define the following custom properties:
+* `flag`: A string defining the flag to check the value of to determine whether the selected event is active; when the condition is met, the event will exist. If the string starts with `!`, the condition will be inverted.  
+* `inverted`: If true, the condition specified by `flag` must not be true for the event to be active.  
+* `value`: If specified, the value retrieved by `flag` must be equal to whatever this value is.  
+* `target` OR `target1`, `target2`, ...: An Object property that defines the event that the controller refers to. If multiple targets are specified, all of them will be toggled by the same condition.  
 
 # Characters
 
