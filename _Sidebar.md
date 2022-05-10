@@ -30,7 +30,8 @@
 [External libraries](Utilities-and-Debugging#external-libraries)  
 [Utility functions](Utilities-and-Debugging#utility-functions)  
 [Global variables](Utilities-and-Debugging#global-variables)  
-[Debugging](Utilities-and-Debugging#debugging)  
+[Debug shortcuts](Utilities-and-Debugging#debug-shortcuts)  
+[Debug menus](Utilities-and-Debugging#debug-menus)  
 
 ## [**Actors**](Actors)
 [Making an actor](Actors#making-an-actor)  
