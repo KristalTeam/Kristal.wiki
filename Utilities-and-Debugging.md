@@ -185,7 +185,7 @@ The console allows the user to input any Lua code they want and run it. Addition
 
 ### Debug command menu
 
-This menu contains a list of commands that can run code that can be helpful for testing mods, such as starting an arbitrary cutscene or entering an encounter, or blowing up the player (helpful). Additionally, it's possible for mods to define their own debug commands, by using functions within the global `Kristal.DebugSystem` class instance. The following are functions that can be used to register debug commands:
+This menu contains a list of commands that can run code that can be helpful for testing mods, such as starting an arbitrary cutscene or entering an encounter, or blowing up the player (helpful). Additionally, it's possible for mods to define their own debug commands, by using functions within the `Kristal.DebugSystem` class. It's recommended to register debug commands in `Mod:registerDebugOptions()` (see [mod.lua](Mod-Information#modjson-and-modlua) for more detail). The following are functions that can be used to register debug commands:
 
 `registerOption(menu, name, description, func, state)`: Registers a debug command. `menu` is the ID of the submenu the command should be in (`"main"` refers to the main debug command menu), `name` is a string defining the name of the command that is displayed, `description` is a string defining the description that appears at the bottom of the screen when hovering over the command, `func` is the function that will be run when the command is selected, and `state` is the Game state that the command is allowed to be used in (being either `OVERWORLD`, `BATTLE`, `SHOP`, `GAMEOVER`, or `ALL`). `name` and `description` can alternatively be functions that return strings; this can be used to make names or descriptions that change depending on certain conditions.  
 `registerMenu(menu, name)`: Registers a submenu for debug commands. `menu` is the ID of the submenu to create, and `name` is either a string or a function that returns a string, defining the display name of the menu.  
@@ -193,4 +193,4 @@ This menu contains a list of commands that can run code that can be helpful for 
 
 ### Object selection
 
-This mode allows the user to click on objects to select them, which can display certain information about objects. Clicking and dragging an object will also move its position. The information that is displayed for an object is customizable, as well; see [`Object:getDebugInfo()`](Objects) for more detail.  
+This mode allows the user to click on objects to select them, which can display certain information about objects. Clicking and dragging an object will also move its position. The information that is displayed for an object is customizable, as well; see [`Object:getDebugInfo()`](Objects) for more detail. Additionally, when selecting an object, the debug console gains more features; referencing the variables `selected` or `_` will both refer to the currently selected object.
