@@ -62,7 +62,7 @@ The following is a list of all values that can be defined in Kristal's config:
 `susieStyle`: How Susie should look by default if used. Should be a number correlating to a Deltarune chapter (eg. 1 will make her have bangs over her eyes). Defaults to the mod.json's `chapter` value.  
 `ralseiStyle` How Ralsei should look by default if used. Should be a number correlating to a Deltarune chapter. Defaults to the mod.json's` chapter` value.  
 `growStronger`: Whether the party should level up when defeating enemies with violence, and display the "You became stronger" message. Defaults to false.  
-`growStrongerChara`: A string defining a character that will be named in the "X became stronger" message if they're in the party. If undefined, the message will always be "You became stronger. Defaults to nil.  
+`growStrongerChara`: A string defining a character that will be named in the "X became stronger" message if they're in the party. If undefined, the message will always be "You became stronger". Defaults to nil.  
 `smallSaveMenu`: Whether the smaller save menu from chapter 1 should be used. Defaults to true if `chapter` is 1, and false otherwise.  
 `partyActions`: Whether the party should have X-Actions in encounters by default. Defaults to false if `chapter` is 1, and true otherwise.  
 `mercyMessages`: Whether mercy percentages should appear above enemies when mercy is added. Defaults to false if `chapter` is 1, and true otherwise.  
