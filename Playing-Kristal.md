@@ -20,7 +20,7 @@ Once you have downloaded this, go into the .zip and move the folder that is insi
 
 #### Using git
 
-The second way of downloading Kristal code is slightly more complicated, but allows you to easily download new updates without needing to redownload the entire engine. For this method, you will need to install [Git](https://git-scm.com/download/win).
+The second way of downloading Kristal code is slightly more complicated, but allows you to easily download new changes to the code without needing to redownload the entire engine. For this method, you will need to install [Git](https://git-scm.com/download/win).
 
 Once you have Git installed, open Command Prompt, and navigate to the directory you want to install Kristal to (eg. your Downloads folder, or wherever you'd prefer); you can do this by typing `cd [full filepath]` into the console. After doing this, type `git clone https://github.com/KristalTeam/Kristal Kristal` into the console. This will create a `Kristal` folder in the directory you chose. Dragging this Kristal folder onto `love.exe` or `lovec.exe` will open Kristal.
 
