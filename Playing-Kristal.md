@@ -37,6 +37,8 @@ If you've downloaded Kristal's code directly, there is a method of making openin
 
 Opening this file will now launch Kristal, and you can make shortcuts to this file if desired.
 
+Additionally, if you're using Git to download Kristal updates, you can add a `git pull` line after the `@echo off` line in your .bat, which will make Kristal automatically update every time you launch it through the .bat file.
+
 # Installing and Playing Mods
 Mods can be installed in one of 2 places: inside the Kristal directory itself (at `kristal/mods`), or at the location where the game stores saves, either  `AppData/Roaming/LOVE/kristal/mods` or `AppData/Roaming/kristal/mods`, depending on whether the game is run as a .exe or through LOVE. The latter folder can be found by selecting "Open mods folder" on the main menu. To play a mod, download it and put its folder at one of those locations. You don't need to extract if it's a .zip.
 
