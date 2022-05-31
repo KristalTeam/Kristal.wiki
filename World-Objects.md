@@ -57,7 +57,7 @@ end
 ```
 * `setflag`: An optional string referring to the name of the flag to set when the script is activated.  
 * `setvalue`: An optional property defining what to set the flag determined by `setflag` to when the script is activated; if undefined, the flag will just be set to true.  
-* `once`: If true, the script will only be able to be activated once in a save file.  
+* `once`: If true, the script will only be able to be activated once in a save file. This is optional, and **defaults to true**.
 
 `Interactable(x, y, w, h, properties)` (`interactable`): Creates a region that can be interacted with to start cutscenes or text. The shape needs to be a rectangle, and can define the following custom properties:
 * `cutscene`: The file path to the cutscene, relative to `scripts/world/cutscenes`. The cutscene function will receive the Interactable instance, the Character instance that activated it, and the direction the character is facing as arguments. See [Starting Cutscenes](Cutscenes#starting-cutscenes) for more detail.  
