@@ -32,7 +32,7 @@ Waves also have the following variables and functions for usage:
 
 `timer`: An instance of a [timer from the hump libraries](https://hump.readthedocs.io/en/latest/timer.html). It is recommended to do actions based on this timer instead of `Game.battle.timer`, as the wave's timer will only update while the wave is active.  
 `bullets`: A table of all bullets added to the wave through `spawnBullet()`.  
-`objects`: A table of all objects added to the wave through either `spawnBullet()` or `spawnSprite()`.  
+`objects`: A table of all objects added to the wave through either `spawnBullet()`, `spawnSprite()`, or `spawnObject()`.  
 `encounter`: Refers to the instance of the encounter for the battle. Gets defined after `init()`, and thus cannot be used within that function.  
 `finished`: Whether the wave is finished or not. Can be set to true to manually end a wave.  
 `spawnBullet(bullet, ...)`: Spawns a bullet parented to `Game.battle`. `bullet` can be either an existing instance of a Bullet class, a string referring to a bullet ID (see [Bullets](Enemy-Attacks#bullets) below), or a path to a sprite for the new bullet to use. If `bullet` refers to a bullet ID, `...` will be passed into the `init()` function for the new bullet class; if `bullet` refers to a sprite path, the first two arguments of `...` refer to the coordinates of the bullet, relative to the topleft of the screen. After successfully spawning a bullet, it adds the bullet to the wave's `bullets` table. Returns the bullet if it succeeds in making one.  
@@ -45,8 +45,11 @@ Waves also have the following variables and functions for usage:
 
 Overriding functions is necessary for waves to work. Wave extends Object, meaning it has the usual overridable functions like `update()` and `draw()`. The following functions can be overridden:
 
-`onStart()`: Called when the attack starts. Anything that needs to be set up at the beginning should be done here, ***not in init()***.  
-`onEnd()`: Called when the attack ends.
+`onStart()`: Called when the attack starts, after the arena finishes transitioning. Any objects that need to be set up at the beginning (eg. bullets, sprites, timer loops, etc) should be done here, ***not in init()***, since the wave will not update until after `onStart()` is called.  
+`onEnd()`: Called when the attack ends, before the arena transitions out.  
+`canEnd()`: Returns whether the wave is allowed to end. Returns true by default. Can be overridden to prevent a wave from ending.  
+`onArenaEnter()`: Called when the arena is first created for a wave, before it transitions. If this returns true, the wave will begin updating immediately, instead of waiting for the arena to finish transitioning.  
+`onArenaExit()`: Called when the arena finishing transitioning after an attack ends.
 
 There are many, many valid ways to code a wave. To give some pointers, a few examples of how you could code a wave include:
 
