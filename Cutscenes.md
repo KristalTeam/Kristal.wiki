@@ -1,4 +1,4 @@
-*Relevant files: [cutscene.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/cutscene.lua), [worldcutscene.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/worldcutscene.lua), [battlecutscene.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/battle/battlecutscene.lua), [text.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/objects/text.lua), [dialoguetext.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/objects/dialoguetext.lua)*
+*Relevant files: [cutscene.lua](https://github.com/KristalTeam/Kristal/blob/main/src/engine/game/common/cutscene.lua), [worldcutscene.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/world/worldcutscene.lua), [battlecutscene.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/game/battle/battlecutscene.lua), [text.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/objects/text.lua), [dialoguetext.lua](https://github.com/SylviBlossom/kristal/blob/main/src/engine/objects/dialoguetext.lua)*
 
 # Making a Cutscene
 
