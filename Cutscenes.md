@@ -153,7 +153,7 @@ When starting a cutscene function, `...` will be passed into the function as ext
 
 The following is a list of functions that will start cutscenes:
 
-`World:startCutscene(group, id, ...)`: Starts a cutscene relative to `scripts/world/cutscenes`.
+`World:startCutscene(group, id, ...)`: Starts a cutscene relative to `scripts/world/cutscenes`.  
 `World:showText(text, after)`: Starts a cutscene that spawns textboxes. `text` is either a string, or a table of strings, of the dialogue to show, and `after` is an optional function that will be run after the cutscene if defined.  
 `Battle:startCutscene(group, id, ...)`: Starts a cutscene relative to `scripts/battle/cutscenes`.  
 `Battle:startActCutscene(group, id, dont_finish)`: Starts a cutscene that will set the state to the next action when finished, passing in the current action user and target into the cutscene function. By default, `dont_finish` is false, which will cause the current action to finish properly when the cutscene ends as well.  
