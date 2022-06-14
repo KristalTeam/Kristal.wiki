@@ -34,8 +34,8 @@ In order for items (particularly consumables) to perform actions, functions must
 `onEquip(character)`: Called when the item is equipped to a party member. `character` refers to a PartyMember instance, since this function is called in the overworld.  
 `onCheck()`: Called when the INFO option is selected on the item in the light world. By default, shows text displaying `getName()` and `getCheck()`.  
 `onToss()`: Called when the DROP option is selected on the item in the light world. If this function returns false, the item will not be dropped. By default, shows random text about dropping the item, and returns true.  
-`onWorldUse(character)`: Called when the item is consumed in the overworld.  
-`onBattleUse(user, target)`: Called when the item is consumed in battle.  
+`onWorldUse(character)`: Called when the item is used in the overworld (does not apply for equippable items).  
+`onBattleUse(user, target)`: Called when the item is used in battle.  
 `onBattleSelect(user, target)`: Called when the item is selected for use in battle.  
 `onBattleDeselect(user, target)`: Called when the item selection is undone in battle.  
 `onWorldUpdate(chara)`: Called every frame during overworld gameplay, if the item is equipped to a party member. `chara` is the [Character](World-Objects#characters) instance that has the item equipped.  
