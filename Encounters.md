@@ -36,8 +36,8 @@ Additionally, the following functions can be overridden (though it is not necess
 
 `onBattleStart()`: Called when the battle first starts.  
 `onBattleEnd()`: Called when the battle ends.  
-`onTurnStart()`: Called when the player's turn starts.  
-`onTurnEnd()`: Called when the player has finished a turn.  
+`onTurnStart()`: Called when the battle turn starts, when the player can select actions.  
+`onTurnEnd()`: Called when the battle turn ends, when the player is about to select actions, after waves.  
 `update()`: Called every frame.  
 `drawBackground(fade)`: Called every frame, before anything has rendered. `fade` is a value between 0 and 1, representing the opacity of the background as it fades in from the overworld.  
 `draw(fade)`: Called every frame, after everything else has rendered. `fade` is a value between 0 and 1, equivalent to the opacity of the background.  
