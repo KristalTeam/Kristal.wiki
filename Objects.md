@@ -104,7 +104,6 @@ _A note for screen position functions: the screen position accounts for the wind
 `removeFX(id)`: Removes the specified visual effect from the object if it has it. `id` can either be a string, referring to an effect ID, or an effect instance. See [Effects](Objects#effects) below for more detail.  
 `remove()`: Removes the object.  
 `explode(x, y, dont_remove)`: `x` and `y` are positions relative to the object, and `dont_remove` is a boolean determining whether the object should be removed, defaulting to false.  
-`tripleWheelieBackflipExplodeFroggits(count)`: Causes Lancer to do a triple wheelie backflip and explode into some number of Froggits. `count` is the amount of Froggits that should be created upon explosion.  
 `addChild(child)`: Makes the object the parent of the specified child.  
 `removeChild(child)`: Removes a child from an object.  
 `setParent(parent)`: Makes the object the child of the specified parent, and, if it had a parent previously, removes itself from that parent.  
