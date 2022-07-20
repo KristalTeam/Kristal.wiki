@@ -101,7 +101,7 @@ The argument after the previously used arguments refers to the time it will take
 * `global`: Whether the function should use the global `Game.fader` object or the map's `Game.world.fader` object. Defaults to true, using `Game.fader`.  
 
 `fadeIn(speed, options)`: Makes the screen fade back in if it was faded out previously. Takes the same arguments as `fadeOut()`.  
-`shopShop()`: Shows a miniature shop UI saying how much money and space you have.  
+`showShop()`: Shows a miniature shop UI saying how much money and space you have.  
 `hideShop()`: Hides the shop UI if it was shown previously.  
 
 ### Battle
