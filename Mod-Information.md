@@ -132,9 +132,19 @@ The following functions are functions that can be defined:
 
 Libraries are essentially small mods that other mods can use, to add objects or functions or any other types of custom stuff to the engine. Libraries can be added to mods by putting them in your mod's `libraries` folder. They are packaged the same way as normal mods, with `assets` and `scripts` folders being in the base folder of the library; the only difference is `mod.json` and `mod.lua` should be named `lib.json` and `lib.lua` for libraries.
 
-`lib.json` and `lib.lua` function differently from `mod.json` and `mod.lua` as well. `lib.lua` is mostly the same, with the only significant difference being that the `Mod` variable should be replaced with `Lib`.
+`lib.json` and `lib.lua` function differently from `mod.json` and `mod.lua` as well. Instead of using a global `Mod` or `Lib` variable when defining functions in `lib.lua`, you instead need to define your own table, like so:
 
-The changes to `lib.json` are much more significant, however. Most values defined in a mod's `mod.json` are irrelevant to libraries; the only values that should be defined in a `lib.json` are `id` and `config`. `id` is an optional string defining the ID of the library, defaulting to the library's folder's name if undefined. `config` is a table that defines values that mod users can configure for their own mod. Each index in this table defines the name of the value, and the value for each index defines the default value for the configuration if the mod using the library does not define it. Library config options can be later retrieved by using `Kristal.getLibConfig()` (see [Kristal functions](Mod-Information#game-and-kristal-variables-and-functions) below for more detail).
+```lua
+local Lib = {}
+
+function Lib:init()
+  print("library loaded")
+end
+
+return Lib
+```
+
+The changes to `lib.json` are much more significant, however. Most values defined in a mod's `mod.json` are irrelevant to libraries; the only values that should be defined in a `lib.json` are `id` and `config`. `id` is an optional string defining the ID of the library, defaulting to the library's folder's name if undefined. `config` is a table that defines values that mod users can configure for their own mod. Each index in this table defines the name of the value, and the value for each index defines the default value for the configuration if the mod using the library does not define it. Library config options can be later retrieved by using `Game:getConfig()` (see [Game functions](Mod-Information#game-and-kristal-variables-and-functions) below for more detail).
 
 # Save Data
 
@@ -156,6 +166,7 @@ Additionally, the `Game` table has the following functions available related to 
 
 `Game:setFlag(flag, value)`: Sets a save data flag to the specified value.  
 `Game:getFlag(flag, default)`: Gets a save data flag's value, returning `default` if the flag doesn't exist.  
+`Game:addFlag(flag, amount)`: Adds to the value of a flag (assuming an initial value of 0 if the flag is previously undefined). `amount` is the amount to add to the value, defaulting to 1.  
 `Game:saveQuick(...)`: Creates a quick save that can be reloaded. `...` refers to the position the player will spawn at when the quick save is loaded, and can be used in 2 different ways:
 * If `...` is a string, the player will spawn at a marker with the name specified. See [Overworld](Overworld) for more detail.  
 * If `...` is either a table with 2 numbers, or a series of 2 numbers, the player will spawn at the coordinates specified, in pixels from the topleft of the room.  
@@ -204,7 +215,7 @@ Some facets of Kristal modding are incredibly important to understanding how to 
 
 ### Global Tables and Classes
 The wiki will frequently denote global variables in paragraphs with code blocks, eg. `Object` or `Utils`. These global variables will likely refer to either a table, a [class](Utilities-and-Debugging#class), or an (extension of) [Object](Objects). These variables, unless otherwise specified, can be used globally within the code. Each type also has specific rules regarding how they can be used in code:
-* Tables, such as `Utils` or `Assets`, exist mostly to organize functions or data in an easily accessible manner. To call functions for them, you call the function without passing in the table itself (eg. `Utils.round()`).  
+* Tables, such as `Utils` or `Assets`, exist mostly to organize functions or data in an easily accessible manner. To call functions for them, you call the function without passing in the table itself, by using a `.` before the function (eg. `Utils.round()`).  
 * Classes, such as `Music` or `Encounter`, are simple classes that do not extend anything else. They do not contain any functions or variables other than the ones specified by the wiki (though sometimes the wiki will not document variables that are largely intended for internal Kristal use only). The variables themselves cannot be used to reference variables; instead, an instance needs to be created, through calling the variable as if it is a function (eg. `local mus = Music()`). This instance can then be used to call   
 * Objects, such as `Sprite` or `Bullet`, are special classes containing many functions and variables that can be used. See [Objects](Objects) for more details.
 
