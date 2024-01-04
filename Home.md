@@ -1,6 +1,6 @@
 # _This wiki is significantly outdated. For a more up-to-date wiki, see https://beta.kristal.cc/wiki developed by Nyako._
 
-That being said...
+But, if you still want to browse this wiki, then...
 
 # Welcome to the Kristal Github wiki!
 
