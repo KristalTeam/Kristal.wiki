@@ -1,4 +1,8 @@
-# Welcome to the Kristal wiki!
+# _This wiki is significantly outdated. For a more up-to-date wiki, see https://beta.kristal.cc/wiki developed by Nyako._
+
+That being said...
+
+# Welcome to the Kristal Github wiki!
 
 Kristal is a powerful [Deltarune](https://deltarune.com/) fangame and battle engine, made with [LÖVE](https://love2d.org/). Easily play and create custom Deltarune stories, using the [Lua](https://www.lua.org/) scripting language with an accurate battle and overworld engine!
 
