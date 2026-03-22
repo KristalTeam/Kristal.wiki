@@ -1,4 +1,4 @@
-# _This wiki is significantly outdated. For a more up-to-date wiki, see https://beta.kristal.cc/wiki developed by Nyako._
+# _This wiki is significantly outdated. For a more up-to-date wiki, see https://kristal.cc/wiki developed by Nyako._
 
 But, if you still want to browse this wiki, then...
 
